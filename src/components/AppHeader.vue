@@ -25,11 +25,11 @@ const overviewAnchors = [
 ]
 
 const serviceCategories = [
-  { id: 'ecommerce', title: 'E-commerce & online stores' },
-  { id: 'platforms', title: 'Web platforms & applications' },
-  { id: 'frontend', title: 'Front-end & full-stack' },
-  { id: 'design-ux', title: 'Design & user experience' },
-  { id: 'support', title: 'Support, SEO & growth' },
+  { id: 'ecommerce', title: 'E-commerce & online stores', slug: 'ecommerce-development' },
+  { id: 'platforms', title: 'Web platforms & applications', slug: 'web-platform-development' },
+  { id: 'frontend', title: 'Front-end & full-stack', slug: 'frontend-fullstack-development' },
+  { id: 'design-ux', title: 'Design & user experience', slug: 'design-ux-services' },
+  { id: 'support', title: 'Support, SEO & growth', slug: 'support-seo-growth' },
 ]
 
 function updateBurgerVisibility() {
@@ -153,7 +153,7 @@ watch(route, () => {
             <RouterLink
               v-for="cat in serviceCategories"
               :key="cat.id"
-              :to="{ path: '/services', hash: '#' + cat.id }"
+              :to="`/services/${cat.slug}`"
               class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
               @click="closeDropdowns()"
             >
@@ -272,7 +272,7 @@ watch(route, () => {
                 <RouterLink
                   v-for="cat in serviceCategories"
                   :key="cat.id"
-                  :to="{ path: '/services', hash: '#' + cat.id }"
+                  :to="`/services/${cat.slug}`"
                   class="block py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900"
                   @click="closeMenu"
                 >

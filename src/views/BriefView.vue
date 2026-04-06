@@ -9,6 +9,8 @@ const briefEmail = 'office@meowmatrix.eu'
 const currentStep = ref(1)
 const totalSteps = 7
 const submitted = ref(false)
+const isSubmitting = ref(false)
+const submitError = ref('')
 
 const form = ref({
   // Step 1: Project overview
@@ -106,18 +108,38 @@ function goToStep(step) {
   if (step >= 1 && step <= totalSteps) currentStep.value = step
 }
 
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault()
   if (!form.value.consent) return
-  // TODO: send to backend
-  submitted.value = true
-  currentStep.value = 1
-  form.value.consent = false
-  form.value.marketingConsent = false
+  submitError.value = ''
+  isSubmitting.value = true
+
+  try {
+    const response = await fetch('/api/send-brief.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form.value),
+    })
+
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || 'Failed to send brief.')
+    }
+
+    submitted.value = true
+    currentStep.value = 1
+    form.value.consent = false
+    form.value.marketingConsent = false
+  } catch (error) {
+    submitError.value = error?.message || 'Failed to send brief.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function submitAnother() {
   submitted.value = false
+  submitError.value = ''
 }
 </script>
 
@@ -605,7 +627,7 @@ function submitAnother() {
                 />
                 <span class="text-sm text-slate-700">
                   I have read the
-                  <RouterLink to="/#privacy" class="font-medium text-violet-600 underline hover:text-violet-700">Privacy Policy</RouterLink>
+                  <RouterLink to="/privacy-policy" class="font-medium text-violet-600 underline hover:text-violet-700">Privacy Policy</RouterLink>
                   and consent to the processing of my data so you can prepare the specification and contact me.
                   <span class="text-red-500">*</span>
                 </span>
@@ -647,13 +669,16 @@ function submitAnother() {
             <button
               type="submit"
               class="btn-primary order-1 sm:order-2 disabled:opacity-50 disabled:pointer-events-none"
-              :disabled="!form.consent"
+              :disabled="!form.consent || isSubmitting"
             >
-              Send brief
+              {{ isSubmitting ? 'Sending...' : 'Send brief' }}
               <span aria-hidden="true">↗</span>
             </button>
           </template>
         </div>
+        <p v-if="submitError" class="pb-4 text-sm font-medium text-red-600">
+          {{ submitError }}
+        </p>
       </form>
       </div>
       </template>

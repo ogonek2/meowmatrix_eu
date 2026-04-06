@@ -13,6 +13,8 @@ const firstInputRef = ref(null)
 const consent = ref(false)
 const marketingConsent = ref(false)
 const serviceInterest = ref('')
+const isSubmitting = ref(false)
+const submitError = ref('')
 const serviceOptions = [
   { value: '', label: 'Select an option' },
   { value: 'consultation', label: 'Free consultation / Discovery call' },
@@ -27,11 +29,36 @@ function close() {
   emit('close')
 }
 
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault()
   if (!consent.value) return
-  // TODO: send to backend; for now just close
-  close()
+  submitError.value = ''
+  isSubmitting.value = true
+
+  try {
+    const formData = new FormData(e.target)
+    const payload = Object.fromEntries(formData.entries())
+    payload.consent = consent.value
+    payload.marketing = marketingConsent.value
+
+    const response = await fetch('/api/send-consultation.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || 'Failed to send consultation request.')
+    }
+
+    e.target.reset()
+    close()
+  } catch (error) {
+    submitError.value = error?.message || 'Failed to send consultation request.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function handleBackdropClick(e) {
@@ -47,6 +74,7 @@ watch(() => props.open, (isOpen) => {
     consent.value = false
     marketingConsent.value = false
     serviceInterest.value = ''
+    submitError.value = ''
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handleKeydown)
     setTimeout(() => firstInputRef.value?.focus(), 100)
@@ -185,7 +213,7 @@ onBeforeUnmount(() => {
                 />
                 <span class="text-sm text-slate-700">
                   I have read the
-                  <RouterLink to="/#privacy" class="font-medium text-violet-600 underline hover:text-violet-700" @click="close">
+                  <RouterLink to="/privacy-policy" class="font-medium text-violet-600 underline hover:text-violet-700" @click="close">
                     Privacy Policy
                   </RouterLink>
                   and consent to the processing of my personal data so that you can respond to my request.
@@ -215,12 +243,15 @@ onBeforeUnmount(() => {
               <button
                 type="submit"
                 class="btn-primary order-1 sm:order-2 disabled:opacity-50 disabled:pointer-events-none"
-                :disabled="!consent"
+                :disabled="!consent || isSubmitting"
               >
-                Request consultation
+                {{ isSubmitting ? 'Sending...' : 'Request consultation' }}
                 <span aria-hidden="true" class="text-lg">↗</span>
               </button>
             </div>
+            <p v-if="submitError" class="text-sm font-medium text-red-600">
+              {{ submitError }}
+            </p>
           </form>
         </div>
       </div>

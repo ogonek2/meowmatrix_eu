@@ -2,11 +2,11 @@
 import { RouterLink } from 'vue-router'
 
 const serviceCategories = [
-  { id: 'ecommerce', title: 'E-commerce & online stores', short: 'Custom shops, marketplaces, B2B portals.' },
-  { id: 'platforms', title: 'Web platforms & applications', short: 'SaaS, dashboards, MVPs, APIs.' },
-  { id: 'frontend', title: 'Front-end & full-stack stack', short: 'Vue, React, Next.js, Nuxt, Laravel.' },
-  { id: 'design-ux', title: 'Design & user experience', short: 'UX, UI, e-commerce conversion.' },
-  { id: 'support', title: 'Support, SEO & growth', short: 'Maintenance, SEO, analytics.' },
+  { id: 'ecommerce', slug: 'ecommerce-development', title: 'E-commerce & online stores', short: 'Custom shops, marketplaces, B2B portals.' },
+  { id: 'platforms', slug: 'web-platform-development', title: 'Web platforms & applications', short: 'SaaS, dashboards, MVPs, APIs.' },
+  { id: 'frontend', slug: 'frontend-fullstack-development', title: 'Front-end & full-stack stack', short: 'Vue, React, Next.js, Nuxt, Laravel.' },
+  { id: 'design-ux', slug: 'design-ux-services', title: 'Design & user experience', short: 'UX, UI, e-commerce conversion.' },
+  { id: 'support', slug: 'support-seo-growth', title: 'Support, SEO & growth', short: 'Maintenance, SEO, analytics.' },
 ]
 </script>
 
@@ -26,7 +26,7 @@ const serviceCategories = [
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0" role="list">
         <li v-for="(cat, idx) in serviceCategories" :key="cat.id" class="list-none">
           <RouterLink
-            :to="{ path: '/services', hash: `#${cat.id}` }"
+            :to="`/services/${cat.slug}`"
             class="group flex flex-col rounded-2xl bg-slate-900 p-5 md:p-6 block"
           >
             <span class="font-display text-2xl font-bold tabular-nums text-white/30 group-hover:text-violet-400/60 transition-colors" aria-hidden="true">
