@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 // Replace with your Google Docs "Copy" or view link for the brief form
-const briefGoogleDocUrl = 'https://docs.google.com/document/d/YOUR_DOC_ID/copy'
+const briefGoogleDocUrl = 'https://docs.google.com/document/d/1J5BTBXNjQnvAhU0cQnVOg9Ly4iopfuMrOcxlCvoEnfo/copy'
 const briefEmail = 'office@meowmatrix.eu'
 
 const currentStep = ref(1)
