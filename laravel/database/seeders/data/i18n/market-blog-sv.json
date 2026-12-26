@@ -2,73 +2,185 @@
   {
     "source_key": "eu-market-article-ie-irish-online-store-selling-to-uk-and-eu",
     "slug": "irish-online-store-selling-to-uk-and-eu",
-    "title": "Irländsk webbutik som säljer till UK och EU",
-    "excerpt": "Gränsöverskridande checkout och leveransbudskap för irländska butiker.",
-    "content": "<p>Gränsöverskridande checkout och leveransbudskap för irländska butiker.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Irländsk webbutik som säljer till UK och EU | MEOWMATRIX",
-    "meta_description": "Gränsöverskridande checkout och leveransbudskap för irländska butiker."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "ie",
+      "europe"
+    ],
+    "title": "Sälja online från Irland till Storbritannien och EU: vad din webbshop behöver klara",
+    "excerpt": "Irländska små och medelstora företag som säljer online får en stor del av omsättningen från utlandet. Vad en webbshop behöver för kunder i Irland, UK och EU: valutor, momsvisning, leverans, betalningar och språk.",
+    "meta_title": "Onlineförsäljning Irland–UK–EU: krav på webbshop",
+    "meta_description": "Irländska online-SME: mycket försäljning utomlands. Valutor, moms, leverans, betalningar och språk för Irland, UK och EU.",
+    "content": "<p>Irland är en engelskspråkig EU-marknad med nära handelsband till Storbritannien. För många irländska näthandlare är utländska kunder inte ett sidoprojekt utan en stor del av intäkterna. Webbshoppen måste kännas lokal för en kund i Dublin, Belfast, London eller Berlin — och hantera olika valutor, leveransregler och förväntningar utan förvirring.</p>\n<p>Artikeln går igenom vad du bör planera när en irländsk butik säljer över gränserna.</p>\n<h2>Gränsöverskridande försäljning är stor inom irländsk e-handel</h2>\n<p>PayPal-undersökning, rapporterad av Business Plus maj 2026: cirka 44% av försäljningen från irländska SME med onlineförsäljning sker utanför Irland. Samma undersökning: 78% använder sociala kanaler för försäljning, och 80% av dem som redan säljer internationellt väntar sig ökad export de kommande 12 månaderna.</p>\n<p>Central Statistics Office: 37,5% av företag i Irland hade e-handelsförsäljning 2025. 85% av internetanvändare i Irland handlade online 2025 (CSO Household Digital Consumer Behaviour 2025).</p>\n<p>Budskapet: om en stor andel order kommer utomlands, designa shoppen för dessa kunder från början.</p>\n<h2>Valutor: euro och pund sterling</h2>\n<p>Kunder i Republiken Irland och euroområdet förväntar sig priser i euro. Kunder i UK och Nordirland förväntar sig pund sterling. Ser en brittisk kund bara euro måste hen räkna själv — många lämnar.</p>\n<p>Planera:</p>\n<p>- Prislistor per valuta, automatiskt omräknade eller manuellt för snygga prispunkter. - Tydlig valutaindikator, ingen överraskande valutväxling i checkout. - Betalningshantering för valutorna du säljer i. - Rapporter i admin: intäkter per valuta och land.</p>\n<h2>Moms, tull och leveransinformation</h2>\n<p>Gränsorder mellan Irland, UK och EU kan innebära olika moms, tulldeklarationer och fraktkostnader. Bekräfta med revisor eller tullrådgivare. På webbplatsen ska kunden se full kostnad före betalning:</p>\n<p>- Fraktkostnad och beräknad leveranstid per land. - Om tull eller skatt ingår eller betalas vid leverans. - Returregler för internationella order.</p>\n<p>Oväntade kostnader vid dörren är en vanlig orsak till vägrade leveranser och missnöjda kunder.</p>\n<h2>Betalningar och checkout</h2>\n<p>Irländska kunder är vana vid onlinebetalning: CSO rapporterar att 94% av internetanvändare i Irland använde internet- eller mobilbank 2025, inklusive PayPal, Revolut och Apple Pay. Erbjud betalmetoder per marknad och håll checkout kort på mobil.</p>\n<p>Användbart för gränsöverskridande butiker:</p>\n<p>- Landval i början — sätter valuta, leveransalternativ och betalmetoder. - Adressformat för irländska Eircodes, brittiska postnummer och EU-adresser. - Telefonfält som accepterar internationella format.</p>\n<h2>Produktinnehåll och sök</h2>\n<p>Även på engelskspråkiga marknader lönar sig omsorg om produktinnehåll:</p>\n<p>- Stavning och termer som din målgrupp förväntar sig, konsekvent. - Unika produktbeskrivningar i stället för leverantörstext. - Strukturerad data för produkter, priser och tillgänglighet. - Separata feeds per land om priser eller lager skiljer sig. Vår tjänst <a href=\"/services/google-shopping\">Google Shopping</a> om feeds och mätning.</p>\n<h2>Social commerce och egen butik</h2>\n<p>PayPal-undersökningen via Business Plus visar att sociala kanaler är viktiga för irländska SME. Social försäljning kan ge första orderna, men egen shop ger kontroll över kunddata, varumärke, återköp och SEO. Många varumärken kombinerar båda.</p>\n<h2>Plattformsval för en växande gränsöverskridande butik</h2>\n<p>En hostad plattform räcker för en standardkatalog. Egen eller headless-lösning blir värdefull vid landsspecifik prissättning, komplexa leveransregler, B2B-kunder eller integrationer med lager, bokföring eller fulfilment. Vår <a href=\"/services/ecommerce-development\">e-handelsutveckling</a> och artikeln <a href=\"/blog/how-to-automate-an-online-store\">automatisera en webbshop</a>.</p>\n<p>Exempel: <a href=\"/cases/noema-premium-medical-wear\">premium medical wear</a> för NOEMAmed och <a href=\"/cases/zmart-home-and-tech-marketplace\">home and tech marketplace</a> för Zmart.</p>\n<h2>Checklista för irländsk butik som säljer utomlands</h2>\n<p>1. Vilka länder ger order idag och vilka vill du växa i? 2. Vilka valutor visas och hur sätts priser? 3. Hur visas frakt, tull och returer per land? 4. Vilka betalmetoder förväntas per marknad? 5. Behövs separata produktfeeds per land? 6. Vilka system måste shoppen kopplas till? 7. Hur mäter du försäljning per land?</p>\n<h2>Hur MEOWMATRIX kan hjälpa</h2>\n<p>MEOWMATRIX är en ukrainsk produktstudio som arbetar med kunder i hela Europa. Vi bygger skräddarsydda webbshoppar, B2B-butiker och marknadsplatser på Laravel och Vue.js, med betalningar, leveransregler och admin anpassat till hur du säljer. Planerar du en shop för Irland, UK och EU? Se <a href=\"/services/ecommerce-development\">e-handelsutveckling</a> eller skicka en <a href=\"/brief\">projektbrief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-ie-choosing-web-development-partner-irish-business",
     "slug": "choosing-web-development-partner-irish-business",
-    "title": "Välja webbpartner för irländska företag",
-    "excerpt": "Frågor om scope, kodägande, SEO och support innan kickoff.",
-    "content": "<p>Frågor om scope, kodägande, SEO och support innan kickoff.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Välja webbpartner för irländska företag | MEOWMATRIX",
-    "meta_description": "Frågor om scope, kodägande, SEO och support innan kickoff."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "ie",
+      "europe"
+    ],
+    "title": "Välja webbutvecklingspartner: praktisk guide för irländska företag",
+    "excerpt": "Frågor innan du anlitar en webbyrå: omfattning, kodägande, SEO, tillgänglighet, support och kommunikation. Praktisk checklista för irländska företag.",
+    "meta_title": "Välja webbutvecklingspartner — guide för Irland",
+    "meta_description": "Frågor till webbyrå: scope, kodägande, SEO, tillgänglighet, support och kommunikation. Checklista för irländska företag.",
+    "content": "<p>Att välja vem som bygger din webbplats, webbshop eller plattform är ett affärsbeslut, inte bara ett tekniskt. Partnern påverkar hur snabbt du kan lansera, hur enkel platsen är att förvalta och vad det kostar att ändra senare. Irländska företag kan välja lokala byråer, frilansare och remote-team i Europa — rätt val beror på projektet.</p>\n<p>Guiden listar frågor som hjälper dig jämföra alternativ rättvist.</p>\n<h2>1. Börjar partnern med discovery?</h2>\n<p>Ett bra projekt börjar med frågor om mål, kunder och begränsningar. Kommer en offert utan diskussion om vad sajten ska uppnå är omfattningen troligen baserad på antaganden.</p>\n<p>Fråga: vad behöver ni veta innan uppskattning; hur definieras scope; får vi skriftlig offert med milstolpar. Vår process: discovery, arkitektur, bygg och launch — <a href=\"/how-we-work\">how we work</a>.</p>\n<h2>2. Passar teknikvalet projektet?</h2>\n<p>Marknadssajt, webbshop och kundportal har olika behov. Se <a href=\"/services/website-development\">website development</a> och <a href=\"/services/web-portal-development\">web portal development</a>.</p>\n<h2>3. Vem äger kod, design och konton?</h2>\n<p>Bekräfta skriftligt: ägande av källkod och design efter betalning; vem som äger domän, hosting och tredjepartskonton; adminåtkomst och dokumentation; licenser och plugins.</p>\n<h2>4. Tas SEO med under utveckling?</h2>\n<p>Titlar, meta, URL:er, redirects vid rebuild, hastighet, strukturerad data, sitemap, indexering vid launch. <a href=\"/services/seo-organic-growth\">SEO and organic growth</a>.</p>\n<h2>5. Hur kontrolleras kvalitet?</h2>\n<p><a href=\"/cases\">Case studies</a> och <a href=\"/blog/how-to-tell-a-poor-website-from-a-quality-one\">how to tell a poor website from a quality one</a>.</p>\n<h2>6. Kommunikation</h2>\n<p>En kontaktperson, uppdateringsfrekvens, tidszon (Irland = UK, en timme efter kontinentaleuropa).</p>\n<h2>7. Efter launch</h2>\n<p>Support, buggar, samma team för nya funktioner.</p>\n<h2>8. Realistiska tidsplaner</h2>\n<p><a href=\"/blog/honest-timelines-why-a-website-is-not-built-in-a-week\">Why a website is not built in a week</a>.</p>\n<h2>Arbeta med ukrainskt team från Irland</h2>\n<p>MEOWMATRIX — remote, engelska. Frågor: vem arbetar på projektet; databeskydd; kan vi prata före beslut. <a href=\"/faq\">FAQ</a>.</p>\n<h2>Checklista före signering</h2>\n<p>Scope, ägande, SEO/redirects, test, kommunikation, support, referenser.</p>\n<h2>Nästa steg</h2>\n<p>Skicka <a href=\"/brief\">project brief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-nl-online-store-netherlands-ideal-wero-checkout",
     "slug": "online-store-netherlands-ideal-wero-checkout",
-    "title": "Webbutik i Nederländerna: iDEAL, Wero och checkout",
-    "excerpt": "Hur nederländska butiker planerar iDEAL/Wero och tydliga leveransval.",
-    "content": "<p>Hur nederländska butiker planerar iDEAL/Wero och tydliga leveransval.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Webbutik i Nederländerna: iDEAL, Wero och checkout | MEOWMATRIX",
-    "meta_description": "Hur nederländska butiker planerar iDEAL/Wero och tydliga leveransval."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "nl",
+      "europe"
+    ],
+    "title": "Webbshoppar för nederländska kunder: iDEAL, Wero och en checkout som konverterar",
+    "excerpt": "Vad nederländska kunder förväntar sig i kassan: iDEAL, övergången till Wero, BNPL och gränsöverskridande köp. Praktisk checklista för webshop i Nederländerna.",
+    "meta_title": "Webbshop Nederländerna: iDEAL, Wero och checkout",
+    "meta_description": "Nederländska kunder: iDEAL, Wero, BNPL och cross-border. Checklista för webshop i NL.",
+    "content": "<p>Nederländerna är en av Europas mest mogna e-handelsmarknader. Kunder förväntar sig iDEAL, köper utomlands och handlar allt oftare på mobilen. Checkout och betalmetoder förtjänar lika mycket fokus som design.</p>\n<h2>Varför en välbyggd webshop lönar sig</h2>\n<p>Dutch Payments Association: €35,7 miljarder online 2025, 14 miljoner näthandlare, 44,8 miljoner gränsöverskridande köp (+9%). Eurostat 2025: 24,66% NL-företag med 10+ anställda hade webbförsäljning (EU 20,69%).</p>\n<h2>iDEAL är standard — och förändras</h2>\n<p>iDEAL var 71% av onlineköp 2025. Övergång till Wero från början av 2026; logo \"iDEAL | Wero\"; alla handlare senast slutet av 2027. Planera: PSP:s Wero-plan; checkout-etiketter; konfigurerbara betalmetoder; testa webhooks och refunds.</p>\n<h2>Andra betalvanor</h2>\n<p>Kort, autogiro, BNPL; 32% mobilbetalningar. Kort lista, snabb mobilcheckout, frakt och retur före betalningssteget. <a href=\"/blog/how-payment-systems-work-on-websites\">How payment systems work on websites</a>.</p>\n<h2>Cross-border</h2>\n<p>Separat innehåll, priser, moms, frakt och betalmetoder per land; hreflang från start.</p>\n<h2>Tillgänglighet</h2>\n<p>European Accessibility Act från 28 juni 2025 för webshoppar — bygg in tillgänglighet tidigt.</p>\n<h2>Custom, plattform eller headless?</h2>\n<p><a href=\"/cases/domexo-home-goods\">DOMEXO headless</a>, <a href=\"/cases/xo-store-brand-poland\">XO STORE Polen</a>, <a href=\"/services/ecommerce-development/development-b2b-ecommerce-store\">B2B online store</a>.</p>\n<h2>Checklista</h2>\n<p>Länder/språk; iDEAL→Wero; leverans; integrationer; tillgänglighet; admin; KPI:er.</p>\n<h2>MEOWMATRIX</h2>\n<p><a href=\"/services/ecommerce-development\">Custom e-commerce development</a> eller <a href=\"/brief\">project brief</a>.</p>\n<h3>FAQ</h3>\n<p><strong>Behövs iDEAL?</strong> Ja för de flesta B2C mot NL (71% 2025).</p>\n<p><strong>Wero?</strong> Övergång senast slutet 2027 — fråga er PSP.</p>\n<p><strong>Laravel-integration?</strong> Ja, via PSP, konfigurerbart.</p>"
   },
   {
     "source_key": "eu-market-article-nl-multilingual-donation-website-nonprofit-netherlands",
     "slug": "multilingual-donation-website-nonprofit-netherlands",
-    "title": "Flerspråkig donationswebb för nederländska nonprofits",
-    "excerpt": "EN/NL donationsflöden, återkommande gåvor och tillgänglighet.",
-    "content": "<p>EN/NL donationsflöden, återkommande gåvor och tillgänglighet.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Flerspråkig donationswebb för nederländska nonprofits | MEOWMATRIX",
-    "meta_description": "EN/NL donationsflöden, återkommande gåvor och tillgänglighet."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "nl",
+      "europe"
+    ],
+    "title": "Flerspråkiga donationswebbplatser för stiftelser i Nederländerna: vad du bör planera",
+    "excerpt": "Planera webbplats för stiftelse eller välgörenhet i NL: donationer online, flera språk, supporterkonton, CRM och transparent rapportering.",
+    "meta_title": "Donationswebbplats — stiftelser Nederländerna",
+    "meta_description": "Stiftelsewebb i NL: donationer, språk, konton, CRM och transparens.",
+    "content": "<p>En stiftelses webbplats ska förklara missionen, bygga förtroende, göra donation enkel och ofta tala flera språk. Många stiftelser i NL arbetar internationellt.</p>\n<h2>Börja med målgrupper</h2>\n<p>Donatorer, förmånstagare, volontärer/partners, institutioner — definiera vad varje grupp ska göra på sajten.</p>\n<h2>Donationer</h2>\n<p>Få steg; engångs/återkommande; föreslagna belopp; betalmetoder per land; bekräftelse och e-post; status endast efter betalning. iDEAL 71% i NL 2025.</p>\n<h2>Flerspråk utan dubbelarbete</h2>\n<p>Kopplade språkversioner, översatta URL/meta, hreflang, formulär och kvitton på besökarens språk. Case <a href=\"/cases/stichting-volya-nonprofit-foundation\">Stichting VOLYA nonprofit platform</a>.</p>\n<h2>Konton och roller</h2>\n<p><a href=\"/blog/which-websites-need-a-personal-account-business-guide\">Which websites need a personal account</a>; <a href=\"/services/web-portal-development\">web portal development</a> när konton är centrala.</p>\n<h2>CRM-koppling</h2>\n<p><a href=\"/blog/what-is-an-api-and-how-it-works-digitalisation-explained\">What is an API</a>; GDPR och refunds.</p>\n<h2>Transparens och tillgänglighet</h2>\n<p><a href=\"/services/cms-development\">CMS</a>; cookies och integritet.</p>\n<h2>Checklista brief</h2>\n<p>Målgrupper; språk; donationstyper; konton; CRM; redaktion; dokument.</p>\n<h2>MEOWMATRIX</h2>\n<p><a href=\"/cases/stichting-volya-nonprofit-foundation\">Stichting VOLYA</a>, <a href=\"/services/website-development\">website development</a>, <a href=\"/brief\">project brief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-pl-online-store-poland-blik-parcel-lockers-allegro",
     "slug": "online-store-poland-blik-parcel-lockers-allegro",
-    "title": "Webbutik i Polen: BLIK, paketboxar och Allegro",
-    "excerpt": "Praktisk guide till polsk e-handel: BLIK, paketboxar och den egna butiken bredvid Allegro.",
-    "content": "<p>Praktisk guide till polsk e-handel: BLIK, paketboxar och den egna butiken bredvid Allegro.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Webbutik i Polen: BLIK, paketboxar och Allegro | MEOWMATRIX",
-    "meta_description": "Praktisk guide till polsk e-handel: BLIK, paketboxar och den egna butiken bredvid Allegro."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "pl",
+      "europe"
+    ],
+    "title": "Webbshoppar i Polen: BLIK, paketboxar och försäljning vid sidan av Allegro",
+    "excerpt": "Vad polska nätkunder förväntar sig: BLIK, leverans till paketboxar och mobil checkout. Planera en webbshop i Polen tillsammans med marknadsplatser som Allegro.",
+    "meta_title": "Webbshop Polen: BLIK, paketboxar och Allegro",
+    "meta_description": "Polska kunder: BLIK, paketboxar, mobil checkout. Webbshop i Polen bredvid Allegro.",
+    "content": "<p>Polen är en av de största e-handelsmarknaderna i Centraleuropa. Kunder betalar ofta med BLIK, hämtar i paketboxar och börjar på Allegro. Din shop måste passa dessa vanor.</p>\n<h2>Betalningar: BLIK</h2>\n<p>e-biznes.pl: 1,4 miljarder BLIK e-handelstransaktioner 2025 (+20%), PLN 219 miljarder, 20,7 miljoner användare. BLIK, pay-by-link, kort, pay-later; status och refunds. <a href=\"/blog/how-payment-systems-work-on-websites\">How payment systems work on websites</a>.</p>\n<h2>Leverans: paketboxar</h2>\n<p>Val av box/punkt i checkout, integrationer med transportörer. <a href=\"/blog/how-to-automate-an-online-store\">How to automate an online store</a>.</p>\n<h2>Allegro och egen shop</h2>\n<p>Eurostat 2025: webbförsäljning, marknadsplatser, egen site. Synka lager och order.</p>\n<h2>Språk och förtroende</h2>\n<p>Polska texter, złoty, lokal returinfo. Notis MEOWMATRIX: bekräfta vem som levererar polsk copy.</p>\n<h2>Mobil checkout och case XO STORE</h2>\n<p><a href=\"/cases/xo-store-brand-poland\">XO STORE sustainable fashion e-commerce in Poland</a>.</p>\n<h2>Checklista</h2>\n<p>BLIK; paketbox; Allegro; språk; mobil; integrationer; kanalmätning.</p>\n<h2>MEOWMATRIX</h2>\n<p><a href=\"/services/ecommerce-development\">E-commerce development</a> eller <a href=\"/brief\">project brief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-pl-ukrainian-brand-selling-online-in-poland-website-checklist",
     "slug": "ukrainian-brand-selling-online-in-poland-website-checklist",
-    "title": "Checklista för ukrainska varumärken som säljer i Polen",
-    "excerpt": "Vad ukrainska team behöver på webbplatsen innan de säljer online i Polen.",
-    "content": "<p>Vad ukrainska team behöver på webbplatsen innan de säljer online i Polen.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Checklista för ukrainska varumärken som säljer i Polen | MEOWMATRIX",
-    "meta_description": "Vad ukrainska team behöver på webbplatsen innan de säljer online i Polen."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "pl",
+      "europe"
+    ],
+    "title": "Starta onlineförsäljning i Polen: webbchecklista för ukrainska varumärken",
+    "excerpt": "Sälja online i Polen från Ukraina? Checklista: polskt innehåll, priser i złoty, BLIK, paketboxar, leverans, returer och SEO.",
+    "meta_title": "Online i Polen — checklista för ukrainska varumärken",
+    "meta_description": "Sälja i Polen från Ukraina: polskt innehåll, złoty, BLIK, paketboxar, leverans, returer, SEO.",
+    "content": "<p>Polen är en naturlig nästa marknad: stor e-handelspublik och ukrainsk diaspora (846 095 med tillfälligt skydd 31 okt 2026 enligt Eurostat).</p>\n<h2>1. Målgrupp</h2>\n<p>Polska kunder; ukrainare i Polen; EU på engelska.</p>\n<h2>2. Lokalisering</h2>\n<p>Produkter, złoty, checkout/e-post, retur, format. Granska texter med modersmålstalare.</p>\n<h2>3. Betalningar</h2>\n<p>BLIK 1,4 mrd transaktioner 2025; krav från PSP.</p>\n<h2>4–8</h2>\n<p>Paketboxar; returer/EU-rättigheter; polsk SEO (<a href=\"/services/seo-organic-growth\">SEO</a>, <a href=\"/blog/what-is-seo-and-how-to-optimise-it\">what is SEO</a>, <a href=\"/services/google-shopping\">Google Shopping</a>); förtroende; drift och <a href=\"/blog/essential-ecommerce-features-technical-minimum-for-sales\">essential e-commerce features</a>.</p>\n<p>Case <a href=\"/cases/xo-store-brand-poland\">XO STORE</a>.</p>\n<h2>MEOWMATRIX</h2>\n<p><a href=\"/services/ecommerce-development\">E-commerce development</a> eller <a href=\"/brief\">project brief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-se-swedish-ecommerce-checkout-swish-invoice-delivery",
     "slug": "swedish-ecommerce-checkout-swish-invoice-delivery",
-    "title": "Svensk e-handel: Swish, faktura och leverans",
-    "excerpt": "Checkout-mönster för svenska butiker med Swish och faktura.",
-    "content": "<p>Checkout-mönster för svenska butiker med Swish och faktura.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "Svensk e-handel: Swish, faktura och leverans | MEOWMATRIX",
-    "meta_description": "Checkout-mönster för svenska butiker med Swish och faktura."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "se",
+      "europe"
+    ],
+    "title": "E-handel i Sverige: checkout, Swish, faktura och leveransalternativ",
+    "excerpt": "Vad svenska nätkunder förväntar sig: Swish, fakturabetalning, tydlig leverans och mobil hastighet. Planeringsguide för webbshop i Sverige.",
+    "meta_title": "E-handel Sverige: Swish, faktura och leverans",
+    "meta_description": "Svenska kunder: Swish, faktura, leverans och snabb mobil checkout. Planera webbshop för Sverige.",
+    "content": "<p>Svenska nätkunder är erfarna och har tydliga preferenser. Checkout ska matcha dem — annars lämnar kunden.</p>\n<h2>Marknad</h2>\n<p>PostNord E-barometer: rekord 2025 (+10%), SEK 153 miljarder online. Eurostat: 31,24% svenska företag med 10+ anställda hade webbförsäljning.</p>\n<h2>Swish och faktura</h2>\n<p>PostNord våren 2025: faktura vanligare i Sverige än övriga Norden (Klarna); Swish fortfarande mest föredragen. Erbjud Swish, faktura/pay-later, kort. Fråga PSP om metoder, refunds och status.</p>\n<h2>Leverans</h2>\n<p>Höga fraktkostnader driver avbrutna köp; visa alternativ och pris tidigt, flera metoder, leveranstid, retur. <a href=\"/blog/how-to-integrate-delivery-on-a-food-ecommerce-website\">Integrating delivery on an e-commerce website</a>.</p>\n<h2>Checkout och hastighet</h2>\n<p>Gästcheckout, få fält, tydliga fel, inga överraskningskostnader. <a href=\"/blog/why-website-speed-affects-sales-every-second-costs-money\">Why website speed affects sales</a>.</p>\n<h2>Språk</h2>\n<p>Svenska texter för lokala butiker; hreflang för övriga Norden. MEOWMATRIX: bekräfta internt svensk copywriting.</p>\n<h2>Plattform eller custom</h2>\n<p><a href=\"/services/ecommerce-development\">E-commerce development</a>. <a href=\"/cases/vesela-varenychka-ecommerce\">Vesela Varenychka</a>, <a href=\"/cases/mtoys-toys-ecommerce\">Mtoys</a>.</p>\n<h2>Checklista och MEOWMATRIX</h2>\n<p>Swish/faktura; leverans; retur; mobil; språk; integrationer; abandonment. <a href=\"/brief\">Project brief</a>.</p>"
   },
   {
     "source_key": "eu-market-article-se-b2b-customer-portal-swedish-companies-nordic-sales",
     "slug": "b2b-customer-portal-swedish-companies-nordic-sales",
-    "title": "B2B-kundportal för svenska bolag",
-    "excerpt": "Hur nordiska B2B-team strukturerar priser, ordrar och faser i portalen.",
-    "content": "<p>Hur nordiska B2B-team strukturerar priser, ordrar och faser i portalen.</p><p>Artikeln ger marknadskontext för team som bygger med MEOWMATRIX.</p>",
-    "meta_title": "B2B-kundportal för svenska bolag | MEOWMATRIX",
-    "meta_description": "Hur nordiska B2B-team strukturerar priser, ordrar och faser i portalen."
+    "author": "MEOWMATRIX",
+    "is_featured": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "is_active": true,
+    "sort_order": 10,
+    "published_at": "2026-12-26T10:00:00+00:00",
+    "category_slug": "insights",
+    "tags": [
+      "se",
+      "europe"
+    ],
+    "title": "B2B-kundportaler för svenska företag som säljer i Norden",
+    "excerpt": "Hur en B2B-portal hjälper grossister och tillverkare: kundpriser, snabb ordering, orderhistorik, roller och integrationer. Guide för svenska och nordiska B2B-säljare.",
+    "meta_title": "B2B-portaler — svenska företag i Norden",
+    "meta_description": "B2B-kundportal: kundpriser, snabb order, historik, roller och integrationer för Sverige och Norden.",
+    "content": "<p>Svenska tillverkare och grossister säljer till företagskunder med egna priser, villkor och dokument. En B2C-webbshop passar sällan — en B2B-kundportal gör det.</p>\n<h2>B2B vs B2C</h2>\n<p><a href=\"/blog/b2b-vs-b2c-websites-differences-and-hybrid-models\">B2B vs B2C websites</a>.</p>\n<h2>Funktioner</h2>\n<p>Konton och roller (<a href=\"/cases/foxy-books-book-club-platform\">Foxy Books</a>); kundpriser och kataloger; snabbåterbeställning; lager/leverans/dokument; ERP/CRM (<a href=\"/blog/what-crm-systems-are-and-what-they-do\">CRM systems</a>).</p>\n<h2>Flera nordiska länder</h2>\n<p>Språk, valutor (SEK, NOK, DKK, EUR), moms och leverans per land.</p>\n<h2>Faktura och etapper</h2>\n<p>Discovery → kärnportal → integrationer → expansion.</p>\n<h2>Checklista brief</h2>\n<p>Kundtyper; prissättning; system; språk/valutor; dokument; godkännanden; första release.</p>\n<h2>MEOWMATRIX</h2>\n<p><a href=\"/services/web-portal-development\">Web portal development</a>, <a href=\"/services/ecommerce-development/development-b2b-ecommerce-store\">B2B online store</a>, <a href=\"/brief\">project brief</a>.</p>"
   }
 ]
