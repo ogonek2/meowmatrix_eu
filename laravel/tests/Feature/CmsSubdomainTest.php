@@ -135,6 +135,7 @@ class CmsSubdomainTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
 
         $this->post('/admin/login', [
+            'cms_locale' => 'en',
             'email' => $user->email,
             'password' => 'password-password',
         ])->assertRedirect('/admin');
