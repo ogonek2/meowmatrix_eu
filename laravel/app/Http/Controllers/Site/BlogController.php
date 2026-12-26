@@ -26,6 +26,20 @@ class BlogController extends Controller
         $posts = $query->paginate(12)->withQueryString();
         $categories = BlogCategory::query()->active()->ordered()->withCount(['posts' => fn ($q) => $q->published()])->get();
 
+        $canonicalQuery = [];
+        if (is_string($categorySlug) && $categorySlug !== '') {
+            $canonicalQuery['category'] = $categorySlug;
+        }
+        if ($posts->currentPage() > 1) {
+            $canonicalQuery['page'] = $posts->currentPage();
+        }
+        $canonical = '/blog'.($canonicalQuery !== [] ? '?'.http_build_query($canonicalQuery) : '');
+
+        $title = 'Web Development Blog for European Teams | MEOWMATRIX';
+        if ($posts->currentPage() > 1) {
+            $title = 'Blog — page '.$posts->currentPage().' | MEOWMATRIX';
+        }
+
         return view('site.blog.index', [
             'posts' => $posts,
             'categories' => $categories,
@@ -35,9 +49,11 @@ class BlogController extends Controller
                 ['label' => 'Blog', 'url' => route('blog.index')],
             ],
             'seo' => [
-                'title' => 'Web Development Blog for European Teams | MEOWMATRIX',
+                'title' => $title,
                 'description' => 'Practical guides on UX, conversion, technical SEO, architecture and full-stack delivery for European product teams.',
-                'canonical' => '/blog',
+                'canonical' => $canonical,
+                'rel_prev' => $posts->previousPageUrl(),
+                'rel_next' => $posts->nextPageUrl(),
             ],
         ]);
     }

@@ -25,5 +25,7 @@
         <p class="text-mist-300">No case studies published yet.</p>
     @endforelse
 </section>
-<div class="container-page pb-16">{{ $items->links() }}</div>
+@if($items->hasPages())
+    <div class="container-page pb-16">{{ $items->links('vendor.pagination.zzz') }}</div>
+@endif
 @endsection

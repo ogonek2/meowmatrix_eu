@@ -14,7 +14,16 @@ if (! function_exists('media_public_url')) {
             return $path;
         }
 
-        return Storage::disk('public')->url(ltrim($path, '/'));
+        // Root-relative so images work regardless of APP_URL host/port
+        // (absolute Storage::url() can point at http://localhost while the
+        // site is served from 127.0.0.1:8000, which blanks team photos).
+        $relative = Storage::disk('public')->url(ltrim($path, '/'));
+        if (Str::startsWith($relative, ['http://', 'https://'])) {
+            $parts = parse_url($relative);
+            $relative = ($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : '');
+        }
+
+        return $relative;
     }
 }
 
@@ -36,5 +45,93 @@ if (! function_exists('contains_cyrillic')) {
         }
 
         return (bool) preg_match('/[\x{0400}-\x{04FF}]/u', $value);
+    }
+}
+
+if (! function_exists('team_safe_accent')) {
+    /**
+     * Map CMS accent colors onto the approved ZZZ asphalt palette
+     * (gray / black / white / yellow, minimal red, a little purple).
+     * Never returns near-black accents that disappear on dark cards.
+     */
+    function team_safe_accent(?string $color): string
+    {
+        $fallback = '#f5c518';
+        if (! is_string($color) || ! preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $color)) {
+            return $fallback;
+        }
+
+        $hex = ltrim($color, '#');
+        if (strlen($hex) === 3) {
+            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        }
+        $hex = strtolower($hex);
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+        $max = max($r, $g, $b);
+        $min = min($r, $g, $b);
+        $luma = (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) / 255;
+
+        // Near-black / too dark for role text + badge on asphalt cards
+        if ($luma < 0.28 || $max < 48) {
+            return $fallback;
+        }
+
+        // Already yellow / gold
+        if ($r > 180 && $g > 150 && $b < 120) {
+            return '#'.$hex;
+        }
+
+        // Soft / light purple (allowed sparingly)
+        if ($b > $r && $b > $g && $r > 120 && $luma > 0.45) {
+            return '#bba9e9';
+        }
+
+        // Pink / magenta → yellow (palette-first; purple reserved for soft lilac)
+        if ($r > 160 && $b > 100 && $g < 120) {
+            return $fallback;
+        }
+
+        // Blue / cyan → yellow (blue is outside palette)
+        if ($b > $r + 20 && $b > $g) {
+            return $fallback;
+        }
+
+        // Red / rose → minimal approved red (only when clearly red-dominant)
+        if ($r > 170 && $r > $g + 40 && $r > $b + 40) {
+            return '#e11d48';
+        }
+
+        // Neutrals: light gray / white
+        if ($max - $min < 28) {
+            if ($luma > 0.82) {
+                return '#f4f4f5';
+            }
+            if ($luma > 0.45) {
+                return '#a1a1aa';
+            }
+
+            return $fallback;
+        }
+
+        return $fallback;
+    }
+}
+
+if (! function_exists('team_accent_ink')) {
+    /** Ink color for text sitting on a team accent badge/chip. */
+    function team_accent_ink(string $accent): string
+    {
+        $hex = ltrim($accent, '#');
+        if (strlen($hex) === 3) {
+            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        }
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+        $luma = (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) / 255;
+
+        return $luma > 0.55 ? '#0a0a0b' : '#ffffff';
     }
 }

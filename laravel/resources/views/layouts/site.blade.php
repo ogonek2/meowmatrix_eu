@@ -22,6 +22,12 @@
     <meta name="description" content="{{ $description }}">
     <meta name="robots" content="{{ $robots }}">
     <link rel="canonical" href="{{ $canonical }}">
+    @if(!empty($seo['rel_prev']))
+        <link rel="prev" href="{{ $seo['rel_prev'] }}">
+    @endif
+    @if(!empty($seo['rel_next']))
+        <link rel="next" href="{{ $seo['rel_next'] }}">
+    @endif
     <link rel="alternate" hreflang="en" href="{{ $canonical }}">
     <link rel="alternate" hreflang="x-default" href="{{ config('meowmatrix.hreflang.x-default') ? rtrim(config('meowmatrix.hreflang.x-default'), '/').'/' : $canonical }}">
     @if(!empty(config('meowmatrix.hreflang.uk')))

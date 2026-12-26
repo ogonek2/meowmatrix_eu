@@ -43,7 +43,7 @@
 
 @if($posts->hasPages())
     <div class="container-page pb-16">
-        {{ $posts->links() }}
+        {{ $posts->links('vendor.pagination.zzz') }}
     </div>
 @endif
 @endsection
