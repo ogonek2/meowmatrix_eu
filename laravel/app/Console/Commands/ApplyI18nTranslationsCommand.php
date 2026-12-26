@@ -137,6 +137,12 @@ class ApplyI18nTranslationsCommand extends Command
                 }
             }
 
+            // Drop null/empty values so shared base fields (e.g. EN slug) stay intact.
+            $fields = array_filter(
+                $fields,
+                static fn ($value) => $value !== null && $value !== ''
+            );
+
             if ($fields === []) {
                 continue;
             }

@@ -50,9 +50,14 @@ trait HasTranslations
         }
 
         foreach ($this->getTranslationFields($locale) as $key => $value) {
-            if (in_array($key, $this->translatableAttributes(), true)) {
-                $this->setAttribute($key, $value);
+            if (! in_array($key, $this->translatableAttributes(), true)) {
+                continue;
             }
+            // Keep base attribute when translation is empty (e.g. shared EN slug).
+            if ($value === null || $value === '') {
+                continue;
+            }
+            $this->setAttribute($key, $value);
         }
 
         return $this;
