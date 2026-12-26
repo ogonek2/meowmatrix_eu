@@ -37,7 +37,7 @@ class MarketHostsTest extends TestCase
         $response = $this->get('http://pl.meowmatrix.eu/');
 
         $response->assertOk();
-        $response->assertSee('studio for Poland');
+        $response->assertSee('selling in Poland');
         $response->assertSee('BLIK');
         $response->assertSee('rel="canonical"', false);
         $response->assertSee('pl.meowmatrix.eu', false);

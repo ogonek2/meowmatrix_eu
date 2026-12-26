@@ -69,8 +69,10 @@ Safe guarantees:
 
 - Does **not** truncate tables or wipe `form_submissions`, media, team, or unrelated CMS edits.
 - Services are **updated by `source_key`** (intentional EN rewrite + slug rename).
-- Demos / articles are **insert-only** by `source_key` (re-runs skip existing rows).
+- Market blog articles are **insert-only** by `source_key` (re-runs skip existing rows).
+- Demo cases are **upserted** by `source_key`: missing rows are created; existing seeded demos refresh image paths, demo labels, and concept copy (committed under `public/images/demos/`).
 - Redirects are upserted; one-hop chains are collapsed to the final target.
+- Country homepage intros live in `config/meowmatrix.php` (`markets.*.copy`) — deploy the code release for those copy fixes.
 
 ## Verify after deploy
 

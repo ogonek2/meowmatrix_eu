@@ -50,8 +50,17 @@ class ApplyEuContentRefreshTest extends TestCase
         $this->assertGreaterThanOrEqual(12, Portfolio::query()->where('is_demo', true)->count());
         $this->assertGreaterThanOrEqual(8, BlogPost::query()->whereNotNull('markets')->count());
 
-        // Idempotent second run
+        $demo = Portfolio::query()->where('source_key', 'demo-portfolio-pl-1')->first();
+        $this->assertNotNull($demo);
+        $this->assertNotEmpty($demo->image);
+        $this->assertStringContainsString('images/demos/', (string) $demo->image);
+
+        // Idempotent second run still syncs demo images
         Artisan::call('meowmatrix:apply-eu-content-refresh');
         $this->assertSame(12, Portfolio::query()->where('is_demo', true)->count());
+        $this->assertSame(
+            'images/demos/demo-pl-nordknit-store.jpg',
+            Portfolio::query()->where('source_key', 'demo-portfolio-pl-1')->value('image')
+        );
     }
 }

@@ -40,7 +40,7 @@ class ApplyEuContentRefreshCommand extends Command
         $stats = [
             'services_updated' => 0,
             'redirects_upserted' => 0,
-            'demos_created' => 0,
+            'demos_upserted' => 0,
             'articles_created' => 0,
         ];
 
@@ -50,7 +50,7 @@ class ApplyEuContentRefreshCommand extends Command
                 $stats['redirects_upserted'] = $this->applyRedirects($dry);
             }
             if (! $this->option('skip-demos')) {
-                $stats['demos_created'] = $this->applyDemos($dry);
+                $stats['demos_upserted'] = $this->applyDemos($dry);
             }
             if (! $this->option('skip-articles')) {
                 $stats['articles_created'] = $this->applyArticles($dry);
@@ -209,21 +209,51 @@ class ApplyEuContentRefreshCommand extends Command
     private function applyDemos(bool $dry): int
     {
         $rows = IdempotentSeeder::loadJson('portfolio-demos.json');
-        $created = 0;
+        $touched = 0;
 
         foreach ($rows as $row) {
             $sourceKey = $row['source_key'] ?? null;
             if (! $sourceKey) {
                 continue;
             }
-            if (Portfolio::query()->where('source_key', $sourceKey)->exists()) {
+
+            $image = $row['image_url'] ?? ($row['image'] ?? null);
+            $existing = Portfolio::query()->where('source_key', $sourceKey)->first();
+
+            if ($existing) {
+                // Sync seeded demo visuals/copy without wiping admin-owned non-demo cases.
+                if (! $existing->is_demo && ! $existing->seeded) {
+                    continue;
+                }
+                if ($dry) {
+                    $touched++;
+
+                    continue;
+                }
+                $existing->fill([
+                    'description' => $row['description'] ?? $existing->description,
+                    'content' => $row['content'] ?? $existing->content,
+                    'image' => $image ?: $existing->image,
+                    'challenges' => $row['challenges'] ?? $existing->challenges,
+                    'solutions' => $row['solutions'] ?? $existing->solutions,
+                    'results' => $row['results'] ?? $existing->results,
+                    'demo_label' => $row['demo_label'] ?? ($existing->demo_label ?: 'Demo / concept project'),
+                    'demo_disclaimer' => $row['demo_disclaimer'] ?? $existing->demo_disclaimer,
+                    'meta_description' => $row['meta_description'] ?? $existing->meta_description,
+                    'is_demo' => true,
+                    'markets' => $row['markets'] ?? $existing->markets,
+                ]);
+                $existing->save();
+                $touched++;
+
                 continue;
             }
+
             if (Portfolio::query()->where('slug', $row['slug'] ?? '')->exists()) {
                 continue;
             }
             if ($dry) {
-                $created++;
+                $touched++;
 
                 continue;
             }
@@ -234,7 +264,7 @@ class ApplyEuContentRefreshCommand extends Command
                 'slug' => $row['slug'],
                 'description' => $row['description'] ?? null,
                 'content' => $row['content'] ?? null,
-                'image' => $row['image_url'] ?? ($row['image'] ?? null),
+                'image' => $image,
                 'category' => $row['category'] ?? null,
                 'client_name' => $row['client_name'] ?? null,
                 'challenges' => $row['challenges'] ?? null,
@@ -253,10 +283,10 @@ class ApplyEuContentRefreshCommand extends Command
                 'meta_description' => $row['meta_description'] ?? null,
                 'seeded' => true,
             ]);
-            $created++;
+            $touched++;
         }
 
-        return $created;
+        return $touched;
     }
 
     private function applyArticles(bool $dry): int

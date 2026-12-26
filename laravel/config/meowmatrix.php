@@ -60,10 +60,10 @@ return [
             'delivery' => ['Parcel lockers (Paczkomaty)', 'courier APIs', 'pickup points'],
             'marketplaces' => ['Allegro alongside your own store', 'own D2C storefront'],
             'copy' => [
-                'home_eyebrow' => 'Web & product studio for Poland',
-                'home_lede' => 'English-language delivery with Polish market context: BLIK-ready checkouts, parcel lockers, Allegro-aware catalog thinking, and PLN-friendly store operations for brands selling in Poland.',
+                'home_eyebrow' => 'Web studio for the Polish market',
+                'home_lede' => 'We design and build stores and product sites for brands selling in Poland — with BLIK checkout, parcel lockers, and room to grow beside Allegro.',
                 'home_title' => 'Web Development for Poland | MEOWMATRIX',
-                'home_description' => 'Build e-commerce, portals and marketing sites for the Polish market — BLIK, parcel lockers, Allegro context, and clear English collaboration with a Ukrainian product studio.',
+                'home_description' => 'E-commerce, portals and marketing sites for Poland: BLIK, parcel lockers, Allegro-aware storefronts, and clear English collaboration with a Ukrainian product studio.',
             ],
         ],
         'nl' => [
@@ -79,10 +79,10 @@ return [
             'delivery' => ['Dutch carriers', 'EU cross-border shipping options'],
             'marketplaces' => ['Own storefront', 'Bol.com as a channel when relevant'],
             'copy' => [
-                'home_eyebrow' => 'Web & product studio for the Netherlands',
-                'home_lede' => 'Ship sites and stores that fit Dutch buyers: iDEAL / Wero-aware checkout planning, clear multilingual options, and accessibility-minded delivery for Netherlands-based teams and foundations.',
+                'home_eyebrow' => 'Web studio for the Dutch market',
+                'home_lede' => 'We build sites and stores for Dutch teams and foundations — iDEAL-ready checkout, clear multilingual pages, and accessibility treated as part of the craft.',
                 'home_title' => 'Web Development for the Netherlands | MEOWMATRIX',
-                'home_description' => 'E-commerce, donation platforms and product sites for Dutch and EU audiences — iDEAL/Wero context, multilingual UX, and Laravel-based delivery.',
+                'home_description' => 'E-commerce, donation platforms and product sites for Dutch and EU audiences — iDEAL and Wero-aware checkout, multilingual UX, Laravel delivery.',
             ],
         ],
         'ie' => [
@@ -98,10 +98,10 @@ return [
             'delivery' => ['Ireland domestic', 'UK + EU cross-border shipping patterns'],
             'marketplaces' => ['Own storefront', 'Google Shopping / comparison channels'],
             'copy' => [
-                'home_eyebrow' => 'Web & product studio for Ireland',
-                'home_lede' => 'Native-English collaboration for Irish businesses selling at home and across the UK/EU — cross-border checkout, delivery expectations, and storefronts that stay maintainable.',
+                'home_eyebrow' => 'Web studio for Irish businesses',
+                'home_lede' => 'We partner with Irish companies selling at home and into the UK and EU — practical checkout, clear delivery options, and storefronts your team can keep updating.',
                 'home_title' => 'Web Development for Ireland | MEOWMATRIX',
-                'home_description' => 'Custom websites and e-commerce for Irish teams selling in Ireland, the UK and the EU — clear English delivery from a Ukrainian product studio.',
+                'home_description' => 'Custom websites and e-commerce for Irish teams selling in Ireland, the UK and the EU — English collaboration with a Ukrainian product studio.',
             ],
         ],
         'se' => [
@@ -117,10 +117,10 @@ return [
             'delivery' => ['Swedish carriers', 'Nordic delivery options'],
             'marketplaces' => ['Own storefront', 'Nordic channel strategy'],
             'copy' => [
-                'home_eyebrow' => 'Web & product studio for Sweden',
-                'home_lede' => 'English-language builds with Swedish commerce context: Swish and invoice-friendly checkout planning, delivery choice, and B2B portals for Nordic-selling companies.',
+                'home_eyebrow' => 'Web studio for the Swedish market',
+                'home_lede' => 'We build commerce and B2B portals for companies selling in Sweden and across the Nordics — Swish and invoice checkout, sensible delivery choice, SEK-aware operations.',
                 'home_title' => 'Web Development for Sweden | MEOWMATRIX',
-                'home_description' => 'E-commerce and B2B portals for Swedish and Nordic markets — Swish/invoice checkout context, SEK-aware operations, Laravel delivery.',
+                'home_description' => 'E-commerce and B2B portals for Swedish and Nordic markets — Swish, invoice payments, delivery options, Laravel delivery.',
             ],
         ],
     ],

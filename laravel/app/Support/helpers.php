@@ -14,10 +14,16 @@ if (! function_exists('media_public_url')) {
             return $path;
         }
 
+        // Committed public assets (e.g. /images/demos/*.jpg) live under public/
+        $trimmed = ltrim($path, '/');
+        if (Str::startsWith($trimmed, ['images/', 'fonts/', 'build/'])) {
+            return '/'.$trimmed;
+        }
+
         // Root-relative so images work regardless of APP_URL host/port
         // (absolute Storage::url() can point at http://localhost while the
         // site is served from 127.0.0.1:8000, which blanks team photos).
-        $relative = Storage::disk('public')->url(ltrim($path, '/'));
+        $relative = Storage::disk('public')->url($trimmed);
         if (Str::startsWith($relative, ['http://', 'https://'])) {
             $parts = parse_url($relative);
             $relative = ($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : '');
