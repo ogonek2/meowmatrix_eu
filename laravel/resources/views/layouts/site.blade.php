@@ -49,8 +49,7 @@
         ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}
     </script>
 </head>
-<body class="min-h-screen flex flex-col">
-    {{-- flex + main grow keeps footer/cookie from colliding with short pages --}}
+<body class="flex min-h-screen flex-col text-ink-950">
     @include('partials.site-header')
     <main class="flex-1">
         @yield('content')

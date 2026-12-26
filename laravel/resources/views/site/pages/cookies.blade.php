@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('content')
-<article class="container-page prose prose-invert max-w-3xl py-16 md:py-24">
+<article class="container-page prose max-w-3xl py-16 md:py-24 prose-headings:font-extrabold prose-headings:text-ink-950 prose-a:text-accent">
     <h1>Cookie Policy</h1>
     <p class="text-mist-300">Last updated: December 2026</p>
     <h2>Necessary cookies</h2>

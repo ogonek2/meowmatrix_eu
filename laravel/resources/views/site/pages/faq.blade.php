@@ -1,15 +1,15 @@
 @extends('layouts.site')
 
 @section('content')
-<section class="container-page py-16 md:py-24">
+<section class="container-page py-14 md:py-20">
     <p class="eyebrow">FAQ</p>
     <h1 class="display mt-4">Frequently asked questions</h1>
 </section>
-<section class="container-page space-y-3 pb-24">
+<section class="container-page space-y-3 pb-20 md:pb-24">
     @forelse($faqs as $faq)
         <details class="panel">
-            <summary class="cursor-pointer text-lg font-semibold text-white">{{ $faq->question }}</summary>
-            <div class="prose prose-invert mt-3 max-w-none text-mist-300">{!! $faq->answer !!}</div>
+            <summary class="cursor-pointer text-lg font-semibold text-ink-950">{{ $faq->question }}</summary>
+            <div class="prose-site mt-3 max-w-none text-mist-300">{!! $faq->answer !!}</div>
         </details>
     @empty
         <p class="text-mist-300">FAQ entries will appear after seeding.</p>

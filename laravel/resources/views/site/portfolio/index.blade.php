@@ -1,28 +1,28 @@
 @extends('layouts.site')
 
 @section('content')
-<section class="container-page py-16 md:py-24">
+<section class="container-page py-14 md:py-20">
     <p class="eyebrow">Portfolio</p>
     <h1 class="display mt-4">Case studies</h1>
     <p class="lede mt-6">Real projects — not invented stats. Selected work across commerce, platforms and brand experiences.</p>
 </section>
-<section class="container-page grid gap-5 pb-24 md:grid-cols-2">
+<section class="container-page grid gap-5 pb-20 md:grid-cols-2 md:pb-24">
     @forelse($items as $item)
-        <a href="{{ route('cases.show', $item->slug) }}" class="group overflow-hidden rounded-2xl border border-white/10 bg-ink-900 transition hover:-translate-y-1 hover:border-accent/40">
+        <a href="{{ route('cases.show', $item->slug) }}" class="image-tile group aspect-[16/11]">
             @if($item->imageUrl())
-                <img src="{{ $item->imageUrl() }}" alt="" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
+                <img src="{{ $item->imageUrl() }}" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
             @else
-                <div class="aspect-[16/10] bg-gradient-to-br from-accent/35 to-card-teal/25"></div>
+                <div class="h-full w-full bg-mist-200"></div>
             @endif
-            <div class="p-6">
-                <p class="font-mono text-xs uppercase tracking-wider text-accent">{{ $item->client_name ?: $item->category }}</p>
-                <h2 class="mt-2 text-2xl font-bold text-white">{{ $item->title }}</h2>
-                <p class="mt-3 text-sm text-mist-300">{{ \Illuminate\Support\Str::limit(strip_tags($item->description), 140) }}</p>
-            </div>
+            <span class="image-tile-arrow" aria-hidden="true">↗</span>
+            <span class="image-tile-copy">
+                <span class="block text-xl font-extrabold text-white md:text-2xl">{{ $item->title }}</span>
+                <span class="mt-1 block text-sm text-white/80">{{ $item->client_name ?: $item->category }}</span>
+            </span>
         </a>
     @empty
         <p class="text-mist-300">No case studies published yet.</p>
     @endforelse
 </section>
-<div class="container-page pb-20">{{ $items->links() }}</div>
+<div class="container-page pb-16">{{ $items->links() }}</div>
 @endsection
