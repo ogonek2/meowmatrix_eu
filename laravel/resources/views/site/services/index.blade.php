@@ -13,7 +13,7 @@
         <article class="service-row">
             <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                 <div class="flex max-w-3xl gap-4">
-                    <span class="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/70 text-accent backdrop-blur-sm">
+                    <span class="service-icon-badge" aria-hidden="true">
                         @include('partials.service-icon', ['name' => $service->icon, 'class' => 'h-6 w-6'])
                     </span>
                     <div>

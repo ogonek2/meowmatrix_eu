@@ -3,7 +3,7 @@
 @section('content')
 <section class="container-page py-14 md:py-18">
     @include('partials.breadcrumbs')
-    <div class="mb-4 inline-flex h-14 w-14 items-center justify-center bg-accent text-ink-950" style="border:2px solid #000; box-shadow:3px 3px 0 0 #000">
+    <div class="service-icon-badge service-icon-badge--lg mb-4" aria-hidden="true">
         @include('partials.service-icon', ['name' => $service->icon, 'class' => 'h-7 w-7'])
     </div>
     <h1 class="display mt-2 max-w-4xl">{{ $service->title }}</h1>

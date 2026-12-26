@@ -68,7 +68,7 @@
         <div class="grid gap-4 md:grid-cols-2">
             @forelse($services as $service)
                 <a href="{{ route('services.show', $service->slug) }}" class="service-row group flex gap-5">
-                    <span class="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/70 text-accent shadow-sm backdrop-blur-sm">
+                    <span class="service-icon-badge" aria-hidden="true">
                         @include('partials.service-icon', ['name' => $service->icon, 'class' => 'h-6 w-6'])
                     </span>
                     <span>
