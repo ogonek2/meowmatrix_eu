@@ -8,7 +8,7 @@
                 Ukrainian product studio working with clients across Europe. Strategy, design and engineering in one orbit.
             </p>
             <p class="mt-4 text-sm text-mist-100">
-                <a class="font-medium hover:text-accent" href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a>
+                <a class="font-medium hover:text-accent" href="mailto:{{ contact_email() }}">{{ contact_email() }}</a>
             </p>
         </div>
         <div>
@@ -29,7 +29,6 @@
                 <li><a class="hover:text-accent" href="{{ route('terms') }}">Terms of service</a></li>
                 <li><a class="hover:text-accent" href="{{ route('cookies') }}">Cookie policy</a></li>
                 <li><a class="hover:text-accent" href="{{ config('meowmatrix.digital_url') }}" hreflang="uk">meowmatrix.digital</a></li>
-                <li><a class="hover:text-accent" href="{{ config('meowmatrix.telegram_manager') }}" rel="noopener">Telegram</a></li>
             </ul>
         </div>
     </div>

@@ -3,8 +3,8 @@
 return [
     'site_url' => env('SITE_URL', env('APP_URL', 'https://meowmatrix.eu')),
     'site_name' => env('SITE_NAME', 'MEOWMATRIX'),
-    'contact_email' => env('CONTACT_EMAIL', 'office@meowmatrix.eu'),
-    'telegram_manager' => env('TELEGRAM_MANAGER', 'https://t.me/meowmatrix_manager'),
+    /** Public company contact email (Google Workspace). Prefer site_settings.contact_email when set. */
+    'contact_email' => env('CONTACT_EMAIL', 'office@honbadger.com'),
     'instagram_url' => env('INSTAGRAM_URL', 'https://www.instagram.com/meowmatrix.digital/'),
     'digital_url' => env('DIGITAL_SITE_URL', 'https://meowmatrix.digital'),
     'ua_site_url' => env('UA_SITE_URL', 'https://meowmatrix.com.ua'),

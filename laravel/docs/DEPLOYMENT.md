@@ -97,7 +97,46 @@ On hosts where a **static** `public/robots.txt` already exists, Apache will serv
 
 ## Forms
 
-Submissions are stored in `form_submissions` in the EU database first. Telegram is optional and best-effort.
+Submissions are stored in `form_submissions` in the EU database first. Optional Telegram bot notify to staff (`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`) is internal only — not a public contact channel.
+
+## Public contact details (live EU CMS DB)
+
+Public contact is **email + feedback form only** (`office@honbadger.com`). No company phone, Telegram, WhatsApp, or Viber links on the site.
+
+### What the live CMS may already store
+
+| Location | Key / column | Typical value after seed | Used by public site? |
+| --- | --- | --- | --- |
+| `site_settings` | `key = 'contact_email'` | JSON `{"value":"office@meowmatrix.eu"}` (older seeds) | Yes — `contact_email()` prefers this over `.env` |
+| `site_settings` | `key = 'company_tagline'` | Marketing tagline | Not used for contact UI |
+| `.env` / config | `CONTACT_EMAIL` | Fallback if the setting is missing | Yes (fallback) |
+| `users.email` | Admin login | `ADMIN_EMAIL` | **Do not change** for this task |
+
+Team member LinkedIn/GitHub/portfolio URLs are personal profiles, not company messengers. Form submission `phone` fields are visitor-provided, not company numbers.
+
+### Safe targeted update (no reseed)
+
+On the live EU app host (same DB for `meowmatrix.eu` and `cms.meowmatrix.eu`):
+
+```bash
+cd /path/to/laravel
+
+# 1) Update only the contact_email setting (creates the row if missing)
+php artisan tinker --execute="
+\App\Models\SiteSetting::putValue('contact_email', ['value' => 'office@honbadger.com']);
+echo \App\Models\SiteSetting::getValue('contact_email')['value'] ?? 'missing';
+"
+
+# 2) Align env fallback (optional but recommended)
+# In .env: CONTACT_EMAIL=office@honbadger.com
+php artisan config:clear
+# If you use config:cache in production, rebuild it after editing .env:
+# php artisan config:cache
+```
+
+Verify: homepage footer and `/privacy` show `office@honbadger.com`; page source Organization JSON-LD `email` / `contactPoint.email` match; no `t.me`, WhatsApp, Viber, or `tel:` company links in footer/header.
+
+**Do not** run a full `db:seed` to “fix” contact — seeders skip existing keys and would leave stale values in place.
 
 ## Media
 

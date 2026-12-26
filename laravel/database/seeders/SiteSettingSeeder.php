@@ -11,7 +11,7 @@ class SiteSettingSeeder extends Seeder
     {
         $defaults = [
             'company_tagline' => ['value' => 'Ukrainian product studio working with clients across Europe'],
-            'contact_email' => ['value' => 'office@meowmatrix.eu'],
+            'contact_email' => ['value' => 'office@honbadger.com'],
         ];
 
         foreach ($defaults as $key => $payload) {

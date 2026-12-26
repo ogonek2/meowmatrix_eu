@@ -64,20 +64,19 @@
             'name' => $siteName,
             'legalName' => $siteName,
             'url' => site_url('/'),
-            'email' => config('meowmatrix.contact_email'),
+            'email' => contact_email(),
             'logo' => site_url('/images/badger-logo.png'),
             'image' => site_url('/images/og-default.png'),
             'description' => 'Ukrainian product studio helping European teams ship websites, platforms and growth-ready applications.',
             'areaServed' => ['EU', 'EEA', 'United Kingdom'],
             'sameAs' => array_values(array_filter([
                 config('meowmatrix.instagram_url'),
-                config('meowmatrix.telegram_manager'),
                 config('meowmatrix.digital_url'),
             ])),
             'contactPoint' => [[
                 '@'.'type' => 'ContactPoint',
                 'contactType' => 'sales',
-                'email' => config('meowmatrix.contact_email'),
+                'email' => contact_email(),
                 'availableLanguage' => ['English', 'Ukrainian'],
             ]],
         ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}

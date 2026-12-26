@@ -14,6 +14,6 @@
     <h2>Liability</h2>
     <p>To the fullest extent permitted by law, we are not liable for indirect or consequential losses arising from use of this website.</p>
     <h2>Contact</h2>
-    <p><a href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a></p>
+    <p><a href="mailto:{{ contact_email() }}">{{ contact_email() }}</a></p>
 </article>
 @endsection

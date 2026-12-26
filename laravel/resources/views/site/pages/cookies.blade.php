@@ -9,6 +9,6 @@
     <h2>Optional analytics</h2>
     <p>Analytics cookies or scripts load only after you press <strong>Accept</strong> on the consent banner. Choosing <strong>Reject</strong> keeps the site fully usable without optional tracking.</p>
     <h2>Managing preferences</h2>
-    <p>Clear site cookies in your browser to see the banner again, or contact <a href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a>.</p>
+    <p>Clear site cookies in your browser to see the banner again, or contact <a href="mailto:{{ contact_email() }}">{{ contact_email() }}</a>.</p>
 </article>
 @endsection

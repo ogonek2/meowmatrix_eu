@@ -44,6 +44,29 @@ if (! function_exists('cms_url')) {
     }
 }
 
+if (! function_exists('contact_email')) {
+    /**
+     * Public company contact email. Prefers the EU CMS site_settings row
+     * (key contact_email) so live can update without reseeding; falls back to
+     * CONTACT_EMAIL / config. Does not affect CMS admin login users.email.
+     */
+    function contact_email(): string
+    {
+        $fromDb = \App\Models\SiteSetting::getValue('contact_email');
+        if (is_array($fromDb)) {
+            $nested = $fromDb['value'] ?? null;
+            if (is_string($nested) && filter_var($nested, FILTER_VALIDATE_EMAIL)) {
+                return $nested;
+            }
+        }
+        if (is_string($fromDb) && filter_var($fromDb, FILTER_VALIDATE_EMAIL)) {
+            return $fromDb;
+        }
+
+        return (string) config('meowmatrix.contact_email', 'office@honbadger.com');
+    }
+}
+
 if (! function_exists('contains_cyrillic')) {
     function contains_cyrillic(?string $value): bool
     {

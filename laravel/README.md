@@ -87,8 +87,9 @@ npm ci && npm run build
 | Variable | Purpose |
 |---|---|
 | `DB_*` | EU CMS database only |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional seeder admin (prefer `admin:create`) |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional form notifications |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional seeder admin (prefer `admin:create`) — not the public contact address |
+| `CONTACT_EMAIL` | Public company email (default `office@honbadger.com`; CMS `site_settings.contact_email` overrides when set) |
+| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional **staff** form notifications (not shown on the public site) |
 | `SITE_URL` / `CANONICAL_HOST` | Canonical SEO URLs |
 | `CMS_URL` / `CMS_HOST` | EU CMS subdomain (`CMS_HOST` empty = local `/admin`) |
 | `GA_MEASUREMENT_ID` | Optional; only after cookie Accept |

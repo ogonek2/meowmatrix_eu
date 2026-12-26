@@ -59,8 +59,8 @@
                     >{{ $item['label'] }}</a>
                 @endforeach
             </nav>
-            <a href="mailto:{{ config('meowmatrix.contact_email') }}" class="nav-drawer-email">
-                {{ config('meowmatrix.contact_email') }}
+            <a href="mailto:{{ contact_email() }}" class="nav-drawer-email">
+                {{ contact_email() }}
             </a>
         </div>
     </div>
