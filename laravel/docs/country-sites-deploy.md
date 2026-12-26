@@ -95,12 +95,15 @@ Safe guarantees:
 
 ```bash
 php artisan migrate --force
-php artisan meowmatrix:apply-i18n-translations --only-missing
+# Prefer --repair-defects when updating already-seeded locales (fixes MiauMatrix / broken HTML / prior seed copy).
+php artisan meowmatrix:apply-i18n-translations --repair-defects
 php artisan cache:clear
 php artisan view:clear
 ```
 
-`--only-missing` writes translation fields that are still empty and leaves existing CMS edits, including English source rows, unchanged. Do not run a full `db:seed`.
+`--repair-defects` fills empty translation fields, replaces values that still contain known seed defects (for example `MiauMatrix` / `MiauwMatrix` / placeholder tokens), and replaces fields that still match the previous shipped seed baseline. Genuine CMS edits that differ from that baseline are left unchanged. English source rows are never overwritten. Do not run a full `db:seed`.
+
+`--only-missing` only fills empty fields and never updates existing translations.
 
 - Market default locales (no URL prefix): `pl`→Polish, `nl`→Dutch, `se`→Swedish, `ie`/`eu`→English.
 - Other languages use `/{locale}/...` on the same host.
