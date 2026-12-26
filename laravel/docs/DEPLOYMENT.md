@@ -95,6 +95,17 @@ On hosts where a **static** `public/robots.txt` already exists, Apache will serv
 1. **Remove** `laravel/public/robots.txt` on the server so the dynamic route wins.
 2. Confirm apex and CMS robots behaviour as above.
 
+## Google Analytics 4
+
+Set `GA_MEASUREMENT_ID=G-XXXXXXXX` in the **public** site `.env` (reads as `config('meowmatrix.analytics.ga_id')`). Leave empty to disable.
+
+- Injected only from `layouts/site.blade.php` (never admin / CMS host).
+- gtag loads only after `mm_cookie_consent=accepted` (returning visitors + `mm:cookies-accepted`).
+- Consent Mode v2: advertising consents stay `denied`; `analytics_storage` granted after Accept.
+- Optional `generate_lead` on successful forms — no personal fields.
+
+After setting the ID: `php artisan config:clear` (or rebuild `config:cache`).
+
 ## Forms
 
 Submissions are stored in `form_submissions` in the EU database first. Optional Telegram bot notify to staff (`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`) is internal only — not a public contact channel.

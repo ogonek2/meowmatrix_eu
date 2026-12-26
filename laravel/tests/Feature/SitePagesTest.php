@@ -121,6 +121,8 @@ class SitePagesTest extends TestCase
         $this->get('/faq')->assertOk()->assertSee('Do you work with EU clients?');
         $this->get('/privacy-policy')->assertOk();
         $sitemap = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
+        // short_open_tag-safe XML declaration (not a raw <?xml Blade tag)
+        $sitemap->assertSee('<?xml version="1.0" encoding="UTF-8"?>', false);
         $sitemap->assertSee('blog/how-seo-supports-european-startups', false);
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
         $this->get('/does-not-exist-xyz')->assertNotFound();

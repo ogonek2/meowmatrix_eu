@@ -92,7 +92,7 @@ npm ci && npm run build
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional **staff** form notifications (not shown on the public site) |
 | `SITE_URL` / `CANONICAL_HOST` | Canonical SEO URLs |
 | `CMS_URL` / `CMS_HOST` | EU CMS subdomain (`CMS_HOST` empty = local `/admin`) |
-| `GA_MEASUREMENT_ID` | Optional; only after cookie Accept |
+| `GA_MEASUREMENT_ID` | Optional GA4 id; gtag only after cookie Accept (Consent Mode v2) |
 | `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML meta token |
 
 Never commit real secrets. Never deploy `.env` inside a publicly reachable folder other than values loaded by PHP.

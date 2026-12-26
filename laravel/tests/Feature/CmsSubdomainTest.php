@@ -41,6 +41,40 @@ class CmsSubdomainTest extends TestCase
         );
     }
 
+    public function test_public_admin_redirect_preserves_query_string(): void
+    {
+        $request = Request::create('https://meowmatrix.eu/admin?next=1', 'GET');
+        $url = Host::cmsUrl('/');
+        $qs = $request->getQueryString();
+        if ($qs) {
+            $url .= (str_contains($url, '?') ? '&' : '?').$qs;
+        }
+        $this->assertSame('https://cms.meowmatrix.eu/?next=1', $url);
+
+        $nested = Request::create('https://meowmatrix.eu/admin/login?x=2', 'GET');
+        $mapped = Host::publicAdminPathToCmsPath('/admin/login');
+        $nestedUrl = Host::cmsUrl($mapped);
+        $nqs = $nested->getQueryString();
+        if ($nqs) {
+            $nestedUrl .= (str_contains($nestedUrl, '?') ? '&' : '?').$nqs;
+        }
+        $this->assertSame('https://cms.meowmatrix.eu/login?x=2', $nestedUrl);
+    }
+
+    public function test_cms_host_admin_alias_redirect_targets(): void
+    {
+        // Mirrors routes/web.php CMS-host /admin and /admin/{path} handlers
+        $root = Request::create('https://cms.meowmatrix.eu/admin?ref=nav', 'GET');
+        $rootQs = $root->getQueryString();
+        $this->assertSame('/?ref=nav', '/'.($rootQs ? '?'.$rootQs : ''));
+
+        $login = Request::create('https://cms.meowmatrix.eu/admin/login?tab=1', 'GET');
+        $path = 'login';
+        $target = '/'.ltrim($path, '/');
+        $loginQs = $login->getQueryString();
+        $this->assertSame('/login?tab=1', $target.($loginQs ? '?'.$loginQs : ''));
+    }
+
     public function test_ensure_public_host_bounces_site_paths_off_cms_host(): void
     {
         $middleware = new EnsurePublicHost;

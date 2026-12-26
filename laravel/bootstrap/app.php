@@ -11,6 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Readable by public JS for GA gating (must stay plaintext)
+        $middleware->encryptCookies(except: [
+            'mm_cookie_consent',
+        ]);
+
         $middleware->append([
             \App\Http\Middleware\ConfigureHostUrls::class,
             \App\Http\Middleware\ForceHttpsAndCanonicalHost::class,

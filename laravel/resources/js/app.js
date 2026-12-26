@@ -1,6 +1,8 @@
 import './bootstrap';
+import { initAnalytics, trackGenerateLead } from './analytics';
 
 document.addEventListener('DOMContentLoaded', () => {
+    initAnalytics();
     initMobileNav();
     initCookieBanner();
     initConsultationModal();
@@ -215,6 +217,7 @@ function initAjaxForms() {
                     status.textContent = data.message || 'Saved. We will get back to you soon.';
                     status.classList.add('text-emerald-400', 'is-ok');
                 }
+                trackGenerateLead(form);
                 form.reset();
                 form.dispatchEvent(new CustomEvent('mm:form-success', { detail: data }));
             } catch (err) {

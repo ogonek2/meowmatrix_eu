@@ -54,6 +54,22 @@
     <meta name="twitter:image" content="{{ $ogImage }}">
 
     <link rel="icon" href="/images/badger-logo.png" type="image/png">
+    @php($gaId = trim((string) config('meowmatrix.analytics.ga_id', '')))
+    @if($gaId !== '')
+        <meta name="mm-ga-id" content="{{ $gaId }}">
+        {{-- Consent Mode v2 defaults before any tag load; gtag.js loads only after cookie Accept --}}
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500
+            });
+        </script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 
@@ -96,7 +112,14 @@
         </script>
     @endisset
 </head>
-<body class="flex min-h-screen flex-col">
+<body
+    class="flex min-h-screen flex-col"
+    @if(request()->cookie(config('meowmatrix.cookie.name', 'mm_cookie_consent')) === 'accepted')
+        data-mm-cookies="accepted"
+    @elseif(request()->cookie(config('meowmatrix.cookie.name', 'mm_cookie_consent')) === 'rejected')
+        data-mm-cookies="rejected"
+    @endif
+>
     @include('partials.site-header')
     <main class="flex-1">
         @yield('content')
