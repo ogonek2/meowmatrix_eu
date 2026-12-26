@@ -16,8 +16,8 @@ class BriefController extends Controller
     {
         return view('site.brief', [
             'seo' => [
-                'title' => 'Project Brief Form | Technical Specification Intake',
-                'description' => 'Fill out the MEOWMATRIX project brief to start your technical specification, analysis, and delivery plan.',
+                'title' => __('Project Brief Form | Technical Specification Intake'),
+                'description' => __('Fill out the MEOWMATRIX project brief to start your technical specification, analysis, and delivery plan.'),
                 'canonical' => '/brief',
             ],
         ]);

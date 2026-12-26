@@ -120,4 +120,24 @@ class LocaleRoutingTest extends TestCase
         $response->assertSee('Polski');
         $response->assertSee('English');
     }
+
+    public function test_brief_document_title_is_localized(): void
+    {
+        $this->get('http://meowmatrix.eu/brief')
+            ->assertOk()
+            ->assertSee('<title>Project Brief Form | Technical Specification Intake</title>', false);
+
+        $this->get('http://pl.meowmatrix.eu/brief')
+            ->assertOk()
+            ->assertSee('<title>Formularz briefu projektu | Przyjęcie specyfikacji technicznej</title>', false)
+            ->assertDontSee('Project Brief Form | Technical Specification Intake', false);
+
+        $this->get('http://nl.meowmatrix.eu/brief')
+            ->assertOk()
+            ->assertSee('<title>Projectbriefformulier | Intake technische specificatie</title>', false);
+
+        $this->get('http://se.meowmatrix.eu/brief')
+            ->assertOk()
+            ->assertSee('<title>Projektbriefformulär | Intag av teknisk specifikation</title>', false);
+    }
 }
