@@ -24,8 +24,14 @@ return [
     ],
 
     /**
+     * Content languages available on every public market host.
+     * Default locale per market has no URL prefix (preserves existing paths).
+     */
+    'locales' => ['en', 'pl', 'nl', 'sv'],
+
+    /**
      * Country / region hosts. Shared EU database; content filtered by markets JSON
-     * where set. Language stays English with local business context.
+     * where set. Each host exposes en/pl/nl/sv with a market default_locale.
      */
     'markets' => [
         'eu' => [
@@ -33,6 +39,7 @@ return [
             'host' => env('CANONICAL_HOST', 'meowmatrix.eu'),
             'label' => 'Europe',
             'short_label' => 'EU',
+            'default_locale' => 'en',
             'hreflang' => 'en',
             'og_locale' => 'en_GB',
             'currency' => 'EUR',
@@ -52,8 +59,9 @@ return [
             'host' => env('MARKET_HOST_PL', 'pl.meowmatrix.eu'),
             'label' => 'Poland',
             'short_label' => 'PL',
-            'hreflang' => 'en-PL',
-            'og_locale' => 'en_PL',
+            'default_locale' => 'pl',
+            'hreflang' => 'pl',
+            'og_locale' => 'pl_PL',
             'currency' => 'PLN',
             'currency_label' => 'złoty (PLN)',
             'payments' => ['BLIK', 'cards', 'PayU / Przelewy24-style gateways', 'deferred where relevant'],
@@ -71,8 +79,9 @@ return [
             'host' => env('MARKET_HOST_NL', 'nl.meowmatrix.eu'),
             'label' => 'Netherlands',
             'short_label' => 'NL',
-            'hreflang' => 'en-NL',
-            'og_locale' => 'en_NL',
+            'default_locale' => 'nl',
+            'hreflang' => 'nl',
+            'og_locale' => 'nl_NL',
             'currency' => 'EUR',
             'currency_label' => 'euro (EUR)',
             'payments' => ['iDEAL', 'Wero transition awareness', 'cards', 'BNPL where relevant'],
@@ -90,6 +99,7 @@ return [
             'host' => env('MARKET_HOST_IE', 'ie.meowmatrix.eu'),
             'label' => 'Ireland',
             'short_label' => 'IE',
+            'default_locale' => 'en',
             'hreflang' => 'en-IE',
             'og_locale' => 'en_IE',
             'currency' => 'EUR',
@@ -109,8 +119,9 @@ return [
             'host' => env('MARKET_HOST_SE', 'se.meowmatrix.eu'),
             'label' => 'Sweden',
             'short_label' => 'SE',
-            'hreflang' => 'en-SE',
-            'og_locale' => 'en_SE',
+            'default_locale' => 'sv',
+            'hreflang' => 'sv',
+            'og_locale' => 'sv_SE',
             'currency' => 'SEK',
             'currency_label' => 'krona (SEK)',
             'payments' => ['Swish', 'invoice / buy-now-pay-later patterns', 'cards'],

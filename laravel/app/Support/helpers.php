@@ -43,10 +43,10 @@ if (! function_exists('site_url')) {
             if ($host !== ''
                 && ! \App\Support\Host::isCmsRequest()
                 && \App\Support\Market::isPublicHost($host)) {
-                return \App\Support\Market::urlFor(
-                    \App\Support\Market::code(),
-                    $path
-                );
+                $market = \App\Support\Market::code();
+                $localized = \App\Support\Locale::pathFor($path, \App\Support\Locale::code(), $market);
+
+                return \App\Support\Market::urlFor($market, $localized);
             }
         }
 
@@ -58,9 +58,29 @@ if (! function_exists('site_url')) {
 }
 
 if (! function_exists('market_url')) {
-    function market_url(string $code, string $path = '/'): string
+    function market_url(string $code, string $path = '/', ?string $locale = null): string
     {
-        return \App\Support\Market::urlFor($code, $path);
+        $locale ??= \App\Support\Locale::defaultForMarket($code);
+        $localized = \App\Support\Locale::pathFor($path, $locale, $code);
+
+        return \App\Support\Market::urlFor($code, $localized);
+    }
+}
+
+if (! function_exists('locale_route')) {
+    /**
+     * @param  mixed  $parameters
+     */
+    function locale_route(string $name, mixed $parameters = [], bool $absolute = true, ?string $locale = null): string
+    {
+        return \App\Support\Locale::route($name, $parameters, $absolute, $locale);
+    }
+}
+
+if (! function_exists('locale_url')) {
+    function locale_url(string $path = '/', ?string $locale = null, ?string $market = null): string
+    {
+        return \App\Support\Locale::urlFor($path, $locale, $market);
     }
 }
 

@@ -7,66 +7,90 @@ use App\Models\BlogPost;
 use App\Models\Portfolio;
 use App\Models\Service;
 use App\Models\TeamMember;
+use App\Support\Locale;
+use App\Support\Market;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
-        $urls = [
-            ['loc' => site_url('/'), 'priority' => '1.0'],
-            ['loc' => site_url('/services'), 'priority' => '0.9'],
-            ['loc' => site_url('/cases'), 'priority' => '0.8'],
-            ['loc' => site_url('/blog'), 'priority' => '0.8'],
-            ['loc' => site_url('/team'), 'priority' => '0.7'],
-            ['loc' => site_url('/how-we-work'), 'priority' => '0.7'],
-            ['loc' => site_url('/brief'), 'priority' => '0.7'],
-            ['loc' => site_url('/faq'), 'priority' => '0.6'],
-            ['loc' => site_url('/privacy-policy'), 'priority' => '0.3'],
-            ['loc' => site_url('/terms-of-service'), 'priority' => '0.3'],
-            ['loc' => site_url('/cookie-policy'), 'priority' => '0.3'],
+        $market = Market::code();
+        $urls = [];
+
+        $logicalPages = [
+            ['path' => '/', 'priority' => '1.0'],
+            ['path' => '/services', 'priority' => '0.9'],
+            ['path' => '/cases', 'priority' => '0.8'],
+            ['path' => '/blog', 'priority' => '0.8'],
+            ['path' => '/team', 'priority' => '0.7'],
+            ['path' => '/how-we-work', 'priority' => '0.7'],
+            ['path' => '/brief', 'priority' => '0.7'],
+            ['path' => '/faq', 'priority' => '0.6'],
+            ['path' => '/privacy-policy', 'priority' => '0.3'],
+            ['path' => '/terms-of-service', 'priority' => '0.3'],
+            ['path' => '/cookie-policy', 'priority' => '0.3'],
         ];
 
+        foreach ($logicalPages as $page) {
+            foreach (Locale::codes() as $locale) {
+                $urls[] = [
+                    'loc' => Locale::urlFor($page['path'], $locale, $market),
+                    'priority' => $page['priority'],
+                ];
+            }
+        }
+
         foreach (Service::query()->active()->roots()->ordered()->with('children')->get() as $service) {
-            $urls[] = [
-                'loc' => site_url('/services/'.$service->slug),
-                'lastmod' => optional($service->updated_at)->toAtomString(),
-                'priority' => '0.8',
-            ];
+            foreach (Locale::codes() as $locale) {
+                $urls[] = [
+                    'loc' => Locale::urlFor('/services/'.$service->slug, $locale, $market),
+                    'lastmod' => optional($service->updated_at)->toAtomString(),
+                    'priority' => '0.8',
+                ];
+            }
             foreach ($service->children as $child) {
                 if (! $child->is_active) {
                     continue;
                 }
+                foreach (Locale::codes() as $locale) {
+                    $urls[] = [
+                        'loc' => Locale::urlFor('/services/'.$service->slug.'/'.$child->slug, $locale, $market),
+                        'lastmod' => optional($child->updated_at)->toAtomString(),
+                        'priority' => '0.7',
+                    ];
+                }
+            }
+        }
+
+        foreach (Portfolio::query()->active()->forMarket()->ordered()->get() as $case) {
+            foreach (Locale::codes() as $locale) {
                 $urls[] = [
-                    'loc' => site_url('/services/'.$service->slug.'/'.$child->slug),
-                    'lastmod' => optional($child->updated_at)->toAtomString(),
+                    'loc' => Locale::urlFor('/cases/'.$case->slug, $locale, $market),
+                    'lastmod' => optional($case->updated_at)->toAtomString(),
                     'priority' => '0.7',
                 ];
             }
         }
 
-        foreach (Portfolio::query()->active()->forMarket()->ordered()->get() as $case) {
-            $urls[] = [
-                'loc' => site_url('/cases/'.$case->slug),
-                'lastmod' => optional($case->updated_at)->toAtomString(),
-                'priority' => '0.7',
-            ];
-        }
-
         foreach (BlogPost::query()->published()->forMarket()->ordered()->get() as $post) {
-            $urls[] = [
-                'loc' => site_url('/blog/'.$post->slug),
-                'lastmod' => optional($post->updated_at)->toAtomString(),
-                'priority' => '0.6',
-            ];
+            foreach (Locale::codes() as $locale) {
+                $urls[] = [
+                    'loc' => Locale::urlFor('/blog/'.$post->slug, $locale, $market),
+                    'lastmod' => optional($post->updated_at)->toAtomString(),
+                    'priority' => '0.6',
+                ];
+            }
         }
 
         foreach (TeamMember::query()->active()->where('show_on_detail_page', true)->ordered()->get() as $member) {
-            $urls[] = [
-                'loc' => site_url('/team/'.$member->slug),
-                'lastmod' => optional($member->updated_at)->toAtomString(),
-                'priority' => '0.5',
-            ];
+            foreach (Locale::codes() as $locale) {
+                $urls[] = [
+                    'loc' => Locale::urlFor('/team/'.$member->slug, $locale, $market),
+                    'lastmod' => optional($member->updated_at)->toAtomString(),
+                    'priority' => '0.5',
+                ];
+            }
         }
 
         $xml = view('site.sitemap', compact('urls'))->render();

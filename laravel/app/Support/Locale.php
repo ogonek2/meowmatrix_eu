@@ -1,0 +1,279 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/**
+ * Public-site locales (content language), distinct from Market (country host).
+ *
+ * URL rule: the market's default locale has no path prefix (preserves existing
+ * URLs). Other locales use /{locale}/... on the same host.
+ */
+final class Locale
+{
+    public const EN = 'en';
+
+    public const PL = 'pl';
+
+    public const NL = 'nl';
+
+    public const SV = 'sv';
+
+    /**
+     * @return list<string>
+     */
+    public static function codes(): array
+    {
+        return [self::EN, self::PL, self::NL, self::SV];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function labels(): array
+    {
+        return [
+            self::EN => 'English',
+            self::PL => 'Polski',
+            self::NL => 'Nederlands',
+            self::SV => 'Svenska',
+        ];
+    }
+
+    public static function label(?string $code = null): string
+    {
+        $code ??= self::code();
+
+        return self::labels()[$code] ?? strtoupper((string) $code);
+    }
+
+    public static function isValid(?string $code): bool
+    {
+        return is_string($code) && in_array($code, self::codes(), true);
+    }
+
+    /**
+     * Default content locale for a market host code (eu/pl/nl/ie/se).
+     */
+    public static function defaultForMarket(?string $marketCode = null): string
+    {
+        $marketCode ??= Market::code();
+        $configured = config('meowmatrix.markets.'.$marketCode.'.default_locale');
+
+        if (self::isValid(is_string($configured) ? $configured : null)) {
+            return $configured;
+        }
+
+        return match ($marketCode) {
+            'pl' => self::PL,
+            'nl' => self::NL,
+            'se' => self::SV,
+            default => self::EN,
+        };
+    }
+
+    public static function code(?Request $request = null): string
+    {
+        $request ??= request();
+
+        $fromRequest = $request->attributes->get('mm_locale');
+        if (self::isValid(is_string($fromRequest) ? $fromRequest : null)) {
+            return $fromRequest;
+        }
+
+        $app = app()->getLocale();
+        if (self::isValid($app)) {
+            return $app;
+        }
+
+        return self::defaultForMarket();
+    }
+
+    public static function set(string $locale, ?Request $request = null): void
+    {
+        if (! self::isValid($locale)) {
+            return;
+        }
+
+        $request ??= request();
+        $request->attributes->set('mm_locale', $locale);
+        app()->setLocale($locale);
+    }
+
+    /**
+     * Strip a leading /{locale} segment when it is a known locale code.
+     *
+     * @return array{0: string|null, 1: string} [localeOrNull, pathWithoutLocale]
+     */
+    public static function stripPrefix(string $path): array
+    {
+        $path = '/'.ltrim($path, '/');
+        if ($path === '/') {
+            return [null, '/'];
+        }
+
+        $segments = explode('/', trim($path, '/'));
+        $first = $segments[0] ?? '';
+        if (! self::isValid($first)) {
+            return [null, $path === '' ? '/' : $path];
+        }
+
+        array_shift($segments);
+        $rest = $segments === [] ? '/' : '/'.implode('/', $segments);
+
+        return [$first, $rest];
+    }
+
+    /**
+     * Prefixed path for a locale on the current (or given) market.
+     * Default market locale → unprefixed path.
+     */
+    public static function pathFor(string $logicalPath, ?string $locale = null, ?string $marketCode = null): string
+    {
+        $logicalPath = '/'.ltrim($logicalPath, '/');
+        if ($logicalPath === '//') {
+            $logicalPath = '/';
+        }
+
+        [$maybeLocale, $stripped] = self::stripPrefix($logicalPath);
+        if ($maybeLocale !== null) {
+            $logicalPath = $stripped;
+        }
+
+        // Static assets are never locale-prefixed
+        $trimmed = ltrim($logicalPath, '/');
+        if (str_starts_with($trimmed, 'images/')
+            || str_starts_with($trimmed, 'storage/')
+            || str_starts_with($trimmed, 'build/')
+            || str_starts_with($trimmed, 'fonts/')
+            || str_starts_with($trimmed, 'vendor/')) {
+            return $logicalPath === '/' ? '/' : $logicalPath;
+        }
+
+        $locale ??= self::code();
+        $default = self::defaultForMarket($marketCode);
+
+        if ($locale === $default) {
+            return $logicalPath === '/' ? '/' : $logicalPath;
+        }
+
+        if ($logicalPath === '/') {
+            return '/'.$locale;
+        }
+
+        return '/'.$locale.$logicalPath;
+    }
+
+    /**
+     * Absolute URL for a logical path in a locale on a market host.
+     */
+    public static function urlFor(string $logicalPath, ?string $locale = null, ?string $marketCode = null): string
+    {
+        $marketCode ??= Market::code();
+        $locale ??= self::code();
+        $path = self::pathFor($logicalPath, $locale, $marketCode);
+
+        return Market::urlFor($marketCode, $path);
+    }
+
+    /**
+     * Logical path of the current request (locale prefix removed).
+     */
+    public static function currentLogicalPath(?Request $request = null): string
+    {
+        $request ??= request();
+        $path = $request->getPathInfo() ?: '/';
+        [, $logical] = self::stripPrefix($path);
+
+        return $logical;
+    }
+
+    /**
+     * Language switcher links on the current market host.
+     *
+     * @return list<array{code:string,label:string,url:string,current:bool}>
+     */
+    public static function switcherLinks(?Request $request = null): array
+    {
+        $request ??= request();
+        $logical = self::currentLogicalPath($request);
+        $qs = $request->getQueryString();
+        $suffix = $qs ? '?'.$qs : '';
+        $current = self::code($request);
+        $market = Market::code($request);
+        $links = [];
+
+        foreach (self::codes() as $code) {
+            $links[] = [
+                'code' => $code,
+                'label' => self::label($code),
+                'url' => self::urlFor($logical, $code, $market).$suffix,
+                'current' => $code === $current,
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
+     * BCP47 / hreflang value for a market + content locale pair.
+     */
+    public static function hreflang(string $marketCode, string $locale): string
+    {
+        return match (true) {
+            $marketCode === 'eu' && $locale === self::EN => 'en',
+            $marketCode === 'pl' && $locale === self::PL => 'pl',
+            $marketCode === 'nl' && $locale === self::NL => 'nl',
+            $marketCode === 'se' && $locale === self::SV => 'sv',
+            $marketCode === 'ie' && $locale === self::EN => 'en-IE',
+            default => $locale.'-'.strtoupper($marketCode === 'eu' ? 'GB' : $marketCode),
+        };
+    }
+
+    /**
+     * Resolve a named site route for the active (or given) locale.
+     *
+     * @param  mixed  $parameters
+     */
+    public static function route(string $name, mixed $parameters = [], bool $absolute = true, ?string $locale = null): string
+    {
+        $locale ??= self::code();
+        $default = self::defaultForMarket();
+
+        if ($locale === $default) {
+            return route($name, $parameters, $absolute);
+        }
+
+        $prefixed = $locale.'.'.$name;
+        if (Route::has($prefixed)) {
+            return route($prefixed, $parameters, $absolute);
+        }
+
+        // Fallback: build from unprefixed route then rewrite path
+        $url = route($name, $parameters, $absolute);
+        $parts = parse_url($url);
+        $path = $parts['path'] ?? '/';
+        $rebuilt = self::pathFor($path, $locale);
+        $base = ($parts['scheme'] ?? 'https').'://'.($parts['host'] ?? '').(isset($parts['port']) ? ':'.$parts['port'] : '');
+
+        return $base.$rebuilt.(isset($parts['query']) ? '?'.$parts['query'] : '').(isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
+    }
+
+    /**
+     * Register public site routes once without prefix and once per locale prefix.
+     */
+    public static function registerPublicRoutes(): void
+    {
+        $file = base_path('routes/site.php');
+
+        require $file;
+
+        foreach (self::codes() as $locale) {
+            Route::prefix($locale)
+                ->as($locale.'.')
+                ->group($file);
+        }
+    }
+}

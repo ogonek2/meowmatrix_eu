@@ -1,39 +1,40 @@
 @php
     $navItems = [
-        ['route' => 'services.*', 'url' => route('services.index'), 'label' => 'Services'],
-        ['route' => 'cases.*', 'url' => route('cases.index'), 'label' => 'Cases'],
-        ['route' => 'blog.*', 'url' => route('blog.index'), 'label' => 'Blog'],
-        ['route' => 'team.*', 'url' => route('team.index'), 'label' => 'Team'],
-        ['route' => 'how-we-work', 'url' => route('how-we-work'), 'label' => 'How we work'],
-        ['route' => 'faq', 'url' => route('faq'), 'label' => 'FAQ'],
-        ['route' => 'brief', 'url' => route('brief'), 'label' => 'Brief'],
+        ['route' => 'services.*', 'url' => locale_route('services.index'), 'label' => __('Services')],
+        ['route' => 'cases.*', 'url' => locale_route('cases.index'), 'label' => __('Cases')],
+        ['route' => 'blog.*', 'url' => locale_route('blog.index'), 'label' => __('Blog')],
+        ['route' => 'team.*', 'url' => locale_route('team.index'), 'label' => __('Team')],
+        ['route' => 'how-we-work', 'url' => locale_route('how-we-work'), 'label' => __('How we work')],
+        ['route' => 'faq', 'url' => locale_route('faq'), 'label' => __('FAQ')],
+        ['route' => 'brief', 'url' => locale_route('brief'), 'label' => __('Brief')],
     ];
 @endphp
 <header class="site-header" data-site-header>
     <div class="header-bar">
-        <a href="{{ route('home') }}" class="brand" aria-label="MEOWMATRIX home">
+        <a href="{{ locale_route('home') }}" class="brand" aria-label="MEOWMATRIX home">
             @include('partials.brand-logo', ['compact' => true])
         </a>
 
-        <nav class="header-nav" aria-label="Primary">
+        <nav class="header-nav" aria-label="{{ __('Primary') }}">
             @foreach($navItems as $item)
                 <a
-                    class="header-nav-link {{ request()->routeIs($item['route']) ? 'is-active' : '' }}"
+                    class="header-nav-link {{ request()->routeIs($item['route']) || request()->routeIs('*.'.$item['route']) ? 'is-active' : '' }}"
                     href="{{ $item['url'] }}"
                 >{{ $item['label'] }}</a>
             @endforeach
         </nav>
 
         <div class="header-actions">
+            @include('partials.language-switcher')
             @include('partials.country-switcher')
-            <button type="button" class="btn-primary header-cta-contact" data-consult-open>Contact us</button>
+            <button type="button" class="btn-primary header-cta-contact" data-consult-open>{{ __('Contact us') }}</button>
             <button
                 type="button"
                 class="burger-btn"
                 data-nav-toggle
                 aria-expanded="false"
                 aria-controls="site-nav"
-                aria-label="Open menu"
+                aria-label="{{ __('Open menu') }}"
             >
                 <span class="burger-box" aria-hidden="true">
                     <span class="burger-line"></span>
@@ -44,7 +45,6 @@
         </div>
     </div>
 
-    {{-- Mobile drawer: same destinations; revealed only below the desktop nav breakpoint --}}
     <div
         id="site-nav"
         class="nav-drawer"
@@ -52,15 +52,16 @@
         hidden
     >
         <div class="nav-drawer-inner">
-            <nav class="nav-drawer-links" aria-label="Primary">
+            <nav class="nav-drawer-links" aria-label="{{ __('Primary') }}">
                 @foreach($navItems as $item)
                     <a
-                        class="nav-drawer-link {{ request()->routeIs($item['route']) ? 'is-active' : '' }}"
+                        class="nav-drawer-link {{ request()->routeIs($item['route']) || request()->routeIs('*.'.$item['route']) ? 'is-active' : '' }}"
                         href="{{ $item['url'] }}"
                     >{{ $item['label'] }}</a>
                 @endforeach
             </nav>
-            <div class="nav-drawer-switcher">
+            <div class="nav-drawer-switcher space-y-3">
+                @include('partials.language-switcher')
                 @include('partials.country-switcher')
             </div>
             <a href="mailto:{{ contact_email() }}" class="nav-drawer-email">

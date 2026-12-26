@@ -144,13 +144,16 @@ final class Market
     public static function switcherLinks(?Request $request = null): array
     {
         $request ??= request();
-        $path = $request->getPathInfo() ?: '/';
+        // Drop language prefix so country switch lands on the target market default locale.
+        $logical = Locale::currentLogicalPath($request);
         $qs = $request->getQueryString();
         $suffix = $qs ? '?'.$qs : '';
         $current = self::code($request);
         $links = [];
 
         foreach (self::all() as $code => $market) {
+            $defaultLocale = Locale::defaultForMarket($code);
+            $path = Locale::pathFor($logical, $defaultLocale, $code);
             $links[] = [
                 'code' => $code,
                 'label' => (string) ($market['short_label'] ?? $market['label'] ?? strtoupper($code)),
@@ -182,6 +185,15 @@ final class Market
 
     public static function copy(string $key, ?string $default = null, ?Request $request = null): ?string
     {
+        $request ??= request();
+        $code = self::code($request);
+        $locale = Locale::code($request);
+
+        $line = trans('markets.'.$code.'.'.$key, [], $locale);
+        if (is_string($line) && $line !== '' && $line !== 'markets.'.$code.'.'.$key) {
+            return $line;
+        }
+
         $market = self::current($request);
         $value = Arr::get($market, 'copy.'.$key);
 

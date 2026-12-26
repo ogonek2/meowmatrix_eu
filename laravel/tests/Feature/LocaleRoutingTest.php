@@ -1,0 +1,111 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Support\Locale;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class LocaleRoutingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'meowmatrix.force_https' => false,
+            'meowmatrix.cms_host' => '',
+            'meowmatrix.cms_url' => '',
+            'meowmatrix.canonical_host' => 'meowmatrix.eu',
+            'meowmatrix.site_url' => 'http://meowmatrix.eu',
+            'meowmatrix.markets.eu.host' => 'meowmatrix.eu',
+            'meowmatrix.markets.pl.host' => 'pl.meowmatrix.eu',
+            'meowmatrix.markets.nl.host' => 'nl.meowmatrix.eu',
+            'meowmatrix.markets.ie.host' => 'ie.meowmatrix.eu',
+            'meowmatrix.markets.se.host' => 'se.meowmatrix.eu',
+        ]);
+    }
+
+    public function test_poland_host_defaults_to_polish_without_prefix(): void
+    {
+        $response = $this->get('http://pl.meowmatrix.eu/');
+
+        $response->assertOk();
+        $response->assertSee('lang="pl"', false);
+        $response->assertSee('Usługi'); // nav PL
+        $this->assertSame('pl', app()->getLocale());
+    }
+
+    public function test_english_prefix_works_on_poland_host(): void
+    {
+        $response = $this->get('http://pl.meowmatrix.eu/en/');
+
+        $response->assertOk();
+        $response->assertSee('lang="en"', false);
+        $response->assertSee('Services');
+        $this->assertSame('en', app()->getLocale());
+    }
+
+    public function test_default_locale_prefix_redirects_on_poland_host(): void
+    {
+        $response = $this->get('http://pl.meowmatrix.eu/pl/services');
+
+        $response->assertRedirect('/services');
+        $this->assertSame(301, $response->getStatusCode());
+    }
+
+    public function test_netherlands_defaults_to_dutch(): void
+    {
+        $response = $this->get('http://nl.meowmatrix.eu/');
+
+        $response->assertOk();
+        $response->assertSee('lang="nl"', false);
+        $response->assertSee('Diensten');
+    }
+
+    public function test_sweden_defaults_to_swedish(): void
+    {
+        $response = $this->get('http://se.meowmatrix.eu/');
+
+        $response->assertOk();
+        $response->assertSee('lang="sv"', false);
+        $response->assertSee('Tjänster');
+    }
+
+    public function test_ireland_and_eu_default_to_english(): void
+    {
+        $this->get('http://ie.meowmatrix.eu/')->assertSee('lang="en"', false);
+        $this->get('http://meowmatrix.eu/')->assertSee('lang="en"', false);
+    }
+
+    public function test_hreflang_includes_locale_alternates(): void
+    {
+        $response = $this->get('http://meowmatrix.eu/');
+
+        $response->assertOk();
+        $response->assertSee('hreflang="pl"', false);
+        $response->assertSee('hreflang="nl"', false);
+        $response->assertSee('hreflang="sv"', false);
+        $response->assertSee('hreflang="x-default"', false);
+    }
+
+    public function test_locale_path_helper(): void
+    {
+        $this->assertSame('/services', Locale::pathFor('/services', 'pl', 'pl'));
+        $this->assertSame('/en/services', Locale::pathFor('/services', 'en', 'pl'));
+        $this->assertSame('/pl/services', Locale::pathFor('/services', 'pl', 'eu'));
+        $this->assertSame('/images/demos/x.jpg', Locale::pathFor('/images/demos/x.jpg', 'pl', 'eu'));
+    }
+
+    public function test_language_switcher_present(): void
+    {
+        $response = $this->get('http://pl.meowmatrix.eu/');
+
+        $response->assertOk();
+        $response->assertSee('data-language-switcher', false);
+        $response->assertSee('Polski');
+        $response->assertSee('English');
+    }
+}

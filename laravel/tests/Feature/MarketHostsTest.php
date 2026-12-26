@@ -37,12 +37,12 @@ class MarketHostsTest extends TestCase
         $response = $this->get('http://pl.meowmatrix.eu/');
 
         $response->assertOk();
-        $response->assertSee('selling in Poland');
+        $response->assertSee('lang="pl"', false);
         $response->assertSee('BLIK');
         $response->assertSee('rel="canonical"', false);
         $response->assertSee('pl.meowmatrix.eu', false);
-        $response->assertSee('hreflang="en-PL"', false);
-        $response->assertSee('hreflang="en-NL"', false);
+        $response->assertSee('hreflang="pl"', false);
+        $response->assertSee('hreflang="nl"', false);
     }
 
     public function test_country_switcher_present(): void

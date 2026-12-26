@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\ConfigureHostUrls::class,
             \App\Http\Middleware\ForceHttpsAndCanonicalHost::class,
             \App\Http\Middleware\ApplyPathRedirects::class,
+            \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\SecurityHeaders::class,
         ]);
 

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsurePublicHost;
 use App\Support\Host;
+use App\Support\Locale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -46,7 +47,7 @@ if ($cmsHost !== '') {
     });
 
     Route::middleware([EnsurePublicHost::class])->group(function () {
-        require base_path('routes/site.php');
+        Locale::registerPublicRoutes();
 
         // Explicit /admin → CMS root (preserve query string)
         Route::any('/admin', function (Request $request) {
@@ -72,7 +73,7 @@ if ($cmsHost !== '') {
         })->where('path', '.*');
     });
 } else {
-    require base_path('routes/site.php');
+    Locale::registerPublicRoutes();
 
     Route::prefix('admin')->name('admin.')->group(base_path('routes/cms.php'));
 }

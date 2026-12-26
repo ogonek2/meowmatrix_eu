@@ -10,10 +10,22 @@ document.addEventListener('DOMContentLoaded', () => {
     initBriefWizard();
     initTeamProfileMotion();
     initCountrySwitcher();
+    initLanguageSwitcher();
 });
 
 function initCountrySwitcher() {
     document.querySelectorAll('[data-country-switcher-select]').forEach((el) => {
+        el.addEventListener('change', () => {
+            const url = el.value;
+            if (url) {
+                window.location.href = url;
+            }
+        });
+    });
+}
+
+function initLanguageSwitcher() {
+    document.querySelectorAll('[data-language-switcher-select]').forEach((el) => {
         el.addEventListener('change', () => {
             const url = el.value;
             if (url) {

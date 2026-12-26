@@ -1,5 +1,8 @@
+@php
+    $htmlLang = \App\Support\Locale::code();
+@endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ $htmlLang }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +10,26 @@
     @php
         $siteName = config('meowmatrix.site_name', 'MEOWMATRIX');
         $market = \App\Support\Market::current();
+        $currentLocale = \App\Support\Locale::code();
         $title = $seo['title'] ?? 'MEOWMATRIX — European web & product studio';
         $description = $seo['description'] ?? 'Strategy, design and development for European product teams.';
-        $canonicalPath = $seo['canonical'] ?? request()->getPathInfo();
-        $canonical = site_url($canonicalPath === '/' ? '/' : $canonicalPath);
+        $logicalCanonical = $seo['canonical'] ?? \App\Support\Locale::currentLogicalPath();
+        $canonicalPath = \App\Support\Locale::pathFor($logicalCanonical, $currentLocale);
+        $canonical = site_url($logicalCanonical === '/' ? '/' : $logicalCanonical);
         $ogType = $seo['og_type'] ?? 'website';
-        $ogImage = $seo['og_image'] ?? site_url('/images/og-default.png');
+        $ogImage = $seo['og_image'] ?? \App\Support\Market::url('/images/og-default.png');
         if ($ogImage && ! str_starts_with($ogImage, 'http')) {
-            $ogImage = site_url($ogImage);
+            $ogImage = \App\Support\Market::url($ogImage);
         }
         $robots = $seo['robots'] ?? 'index,follow';
         $gsc = config('meowmatrix.google_site_verification');
-        $pathForAlts = $canonicalPath === '/' ? '/' : $canonicalPath;
-        $hreflangCurrent = $market['hreflang'] ?? 'en';
-        $ogLocale = $market['og_locale'] ?? 'en_GB';
+        $pathForAlts = $logicalCanonical === '/' ? '/' : $logicalCanonical;
+        $ogLocale = match ($currentLocale) {
+            'pl' => 'pl_PL',
+            'nl' => 'nl_NL',
+            'sv' => 'sv_SE',
+            default => ($market['og_locale'] ?? 'en_GB'),
+        };
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
@@ -32,11 +41,13 @@
     @if(!empty($seo['rel_next']))
         <link rel="next" href="{{ $seo['rel_next'] }}">
     @endif
-    {{-- Self-referencing regional hreflang + alternates across EU + country hosts --}}
+    {{-- Alternates for every market × locale (default locale unprefixed on that host) --}}
     @foreach(config('meowmatrix.markets', []) as $code => $m)
-        <link rel="alternate" hreflang="{{ $m['hreflang'] ?? 'en' }}" href="{{ market_url($code, $pathForAlts) }}">
+        @foreach(\App\Support\Locale::codes() as $loc)
+            <link rel="alternate" hreflang="{{ \App\Support\Locale::hreflang($code, $loc) }}" href="{{ locale_url($pathForAlts, $loc, $code) }}">
+        @endforeach
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ market_url('eu', $pathForAlts === '/' ? '/' : $pathForAlts) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ locale_url($pathForAlts === '/' ? '/' : $pathForAlts, 'en', 'eu') }}">
     @if(!empty(config('meowmatrix.hreflang.uk')))
         <link rel="alternate" hreflang="uk" href="{{ rtrim(config('meowmatrix.hreflang.uk'), '/') }}/">
     @endif

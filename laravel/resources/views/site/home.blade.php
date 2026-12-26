@@ -4,20 +4,20 @@
 <section class="hero-shell">
     <div class="container-page flex flex-col items-center py-16 text-center md:py-24 lg:py-28">
         <div class="fade-up mx-auto max-w-3xl">
-            <p class="eyebrow justify-center">{{ $market['copy']['home_eyebrow'] ?? 'European web & product studio' }}</p>
+            <p class="eyebrow justify-center">{{ \App\Support\Market::copy('home_eyebrow', $market['copy']['home_eyebrow'] ?? 'European web & product studio') }}</p>
             <h1 class="display mt-5">
-                We bring digital ideas
-                <span class="display-accent"> to life in {{ ($market['code'] ?? 'eu') === 'eu' ? 'Europe' : ($market['label'] ?? 'Europe') }}</span>
+                {{ __('We bring digital ideas') }}
+                <span class="display-accent"> {{ __('to life in :place', ['place' => __(($market['code'] ?? 'eu') === 'eu' ? 'Europe' : ($market['label'] ?? 'Europe'))]) }}</span>
             </h1>
             <p class="lede lede-center mt-6">
-                {{ $market['copy']['home_lede'] ?? 'Strategy, design and development in one orbit. A Ukrainian team working with European product teams to ship websites, platforms and launch materials that convert and age well.' }}
+                {{ \App\Support\Market::copy('home_lede', $market['copy']['home_lede'] ?? '') }}
             </p>
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <button type="button" class="btn-primary" data-consult-open>
-                    Book a 20-minute intro call
+                    {{ __('Book a 20-minute intro call') }}
                     <span aria-hidden="true">→</span>
                 </button>
-                <a href="{{ route('how-we-work') }}" class="btn-ghost">See our process</a>
+                <a href="{{ locale_route('how-we-work') }}" class="btn-ghost">{{ __('See our process') }}</a>
             </div>
         </div>
     </div>

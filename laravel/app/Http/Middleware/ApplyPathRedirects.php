@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\Redirect;
 use App\Support\Host;
+use App\Support\Locale;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -13,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Permanent path redirects (service slug renames, etc.). Same-host only so
  * country hosts never bounce to another market accidentally.
+ * Locale prefixes are stripped for lookup and re-applied on the target.
  */
 class ApplyPathRedirects
 {
@@ -26,7 +28,12 @@ class ApplyPathRedirects
             return $next($request);
         }
 
-        $from = Redirect::normalizePath($request->getPathInfo() ?: '/');
+        $raw = Redirect::normalizePath($request->getPathInfo() ?: '/');
+        if ($raw === '/') {
+            return $next($request);
+        }
+
+        [$pathLocale, $from] = Locale::stripPrefix($raw);
         if ($from === '/') {
             return $next($request);
         }
@@ -51,7 +58,6 @@ class ApplyPathRedirects
         $target = $map[$from]['to'];
         $status = $map[$from]['status'];
 
-        // Avoid trivial self-redirects / one-hop chains when already final
         $hops = 0;
         while (isset($map[$target]) && $hops < 3) {
             $target = $map[$target]['to'];
@@ -60,6 +66,11 @@ class ApplyPathRedirects
 
         if ($target === $from) {
             return $next($request);
+        }
+
+        // Re-apply non-default locale prefix when the request used one
+        if ($pathLocale !== null && $pathLocale !== Locale::defaultForMarket()) {
+            $target = Locale::pathFor($target, $pathLocale);
         }
 
         $qs = $request->getQueryString();
