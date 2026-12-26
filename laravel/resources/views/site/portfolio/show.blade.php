@@ -3,7 +3,7 @@
 @section('content')
 <section class="container-page py-14 md:py-18">
     @include('partials.breadcrumbs')
-    <p class="eyebrow">{{ $item->category ?: 'Case study' }}</p>
+    <p class="eyebrow">{{ $item->category ?: __('Case study') }}</p>
     @if($item->is_demo)
         <p class="demo-badge demo-badge--page mt-4">{{ $item->demoBadgeLabel() }}</p>
     @endif
@@ -29,18 +29,18 @@
             {!! $item->content !!}
         @endif
         @if($item->challenges)
-            <h2 class="text-2xl">Challenge</h2>
+            <h2 class="text-2xl">{{ __('Challenge') }}</h2>
             <p>{{ $item->challenges }}</p>
         @endif
         @if($item->solutions)
-            <h2 class="text-2xl">Solution</h2>
+            <h2 class="text-2xl">{{ __('Solution') }}</h2>
             <p>{{ $item->solutions }}</p>
         @endif
     </div>
     <aside class="space-y-5">
         @if(!empty($item->technologies))
             <div class="panel-muted">
-                <p class="eyebrow">Technologies</p>
+                <p class="eyebrow">{{ __('Technologies') }}</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     @foreach($item->technologies as $tech)
                         <span class="border-2 border-black bg-ink-900 px-3 py-1 text-xs font-medium text-mist-100">{{ $tech }}</span>
@@ -49,9 +49,9 @@
             </div>
         @endif
         @if($item->project_url)
-            <a href="{{ $item->project_url }}" class="btn-ghost w-full" rel="noopener" target="_blank">Visit project</a>
+            <a href="{{ $item->project_url }}" class="btn-ghost w-full" rel="noopener" target="_blank">{{ __('Visit project') }}</a>
         @endif
-        <button type="button" class="btn-primary w-full" data-consult-open>Start a similar project</button>
+        <button type="button" class="btn-primary w-full" data-consult-open>{{ __('Start a similar project') }}</button>
     </aside>
 </section>
 

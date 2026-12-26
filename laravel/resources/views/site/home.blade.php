@@ -2,7 +2,20 @@
 
 @section('content')
 @php
-    $placeKey = ($market['code'] ?? 'eu') === 'eu' ? 'Europe' : ($market['label'] ?? 'Europe');
+    $inPlaceKey = match ($market['code'] ?? 'eu') {
+        'pl' => 'in Poland',
+        'nl' => 'in the Netherlands',
+        'ie' => 'in Ireland',
+        'se' => 'in Sweden',
+        default => 'in Europe',
+    };
+    $builtWithKey = match ($market['code'] ?? 'eu') {
+        'pl' => 'Built with Poland in mind',
+        'nl' => 'Built with the Netherlands in mind',
+        'ie' => 'Built with Ireland in mind',
+        'se' => 'Built with Sweden in mind',
+        default => 'Built with Europe in mind',
+    };
 @endphp
 <section class="hero-shell">
     <div class="container-page flex flex-col items-center py-16 text-center md:py-24 lg:py-28">
@@ -10,7 +23,7 @@
             <p class="eyebrow justify-center">{{ \App\Support\Market::copy('home_eyebrow', $market['copy']['home_eyebrow'] ?? 'European web & product studio') }}</p>
             <h1 class="display mt-5">
                 {{ __('We bring digital ideas to life') }}
-                <span class="display-accent"> {{ __('in :place', ['place' => __($placeKey)]) }}</span>
+                <span class="display-accent whitespace-nowrap">{{ __($inPlaceKey) }}</span>
             </h1>
             <p class="lede lede-center mt-6">
                 {{ \App\Support\Market::copy('home_lede', $market['copy']['home_lede'] ?? '') }}
@@ -45,7 +58,7 @@
 @if(($market['code'] ?? 'eu') !== 'eu')
 <section class="container-page py-10 md:py-12">
     <p class="eyebrow">{{ __('Local market context') }}</p>
-    <h2 class="section-title mt-3 max-w-2xl">{{ __('Built with :country in mind', ['country' => __($market['label'] ?? '')]) }}</h2>
+    <h2 class="section-title mt-3 max-w-2xl">{{ __($builtWithKey) }}</h2>
     <div class="mt-6 grid gap-6 md:grid-cols-3">
         <div>
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{{ __('Payments') }}</p>

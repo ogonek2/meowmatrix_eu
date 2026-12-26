@@ -8,7 +8,10 @@
                 {{ __('Ukrainian product studio working with clients across Europe. Strategy, design and engineering in one orbit.') }}
                 @php($m = \App\Support\Market::current())
                 @if(($m['code'] ?? 'eu') !== 'eu')
-                    {{ __('Currently viewing the :label site (:currency context).', ['label' => __($m['label'] ?? ''), 'currency' => $m['currency'] ?? '']) }}
+                    {{ __('Currently viewing the :label site (:currency context).', [
+                        'label' => __($m['label'] ?? ''),
+                        'currency' => $m['currency'] ?? '',
+                    ]) }}
                 @endif
             </p>
             <p class="mt-4 text-sm text-mist-100">

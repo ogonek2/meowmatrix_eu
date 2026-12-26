@@ -5,7 +5,7 @@
     <section class="container-page py-14 md:py-18">
         @include('partials.breadcrumbs')
         <p class="eyebrow">
-            {{ $post->category?->name ?? 'Article' }}
+            {{ $post->category?->name ?? __('Article') }}
             @if($post->published_at)
                 · {{ $post->published_at->format('d M Y') }}
             @endif
@@ -15,7 +15,7 @@
             <p class="lede mt-6">{{ strip_tags($post->excerpt) }}</p>
         @endif
         @if($post->author)
-            <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-300">By {{ $post->author }}</p>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-300">{{ __('By :author', ['author' => $post->author]) }}</p>
         @endif
     </section>
 
@@ -32,7 +32,7 @@
         <aside class="space-y-5">
             @if($post->tags->isNotEmpty())
                 <div class="panel-muted">
-                    <p class="eyebrow">Tags</p>
+                    <p class="eyebrow">{{ __('Tags') }}</p>
                     <div class="mt-4 flex flex-wrap gap-2">
                         @foreach($post->tags as $tag)
                             <span class="border-2 border-black bg-ink-900 px-3 py-1 text-xs font-medium text-mist-100">{{ $tag->name }}</span>
@@ -41,10 +41,10 @@
                 </div>
             @endif
             <div class="panel">
-                <p class="eyebrow">Next step</p>
-                <p class="mt-3 text-sm text-mist-300">Need this applied to your European product?</p>
-                <button type="button" class="btn-primary mt-4 w-full" data-consult-open>Contact us</button>
-                <a href="{{ route('services.index') }}" class="btn-ghost mt-3 w-full">View services</a>
+                <p class="eyebrow">{{ __('Next step') }}</p>
+                <p class="mt-3 text-sm text-mist-300">{{ __('Need this applied to your European product?') }}</p>
+                <button type="button" class="btn-primary mt-4 w-full" data-consult-open>{{ __('Contact us') }}</button>
+                <a href="{{ locale_route('services.index') }}" class="btn-ghost mt-3 w-full">{{ __('View services') }}</a>
             </div>
         </aside>
     </section>

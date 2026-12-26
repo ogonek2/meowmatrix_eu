@@ -388,7 +388,14 @@ function initBriefWizard() {
         });
         const title = steps[current]?.getAttribute('data-brief-step-title') || '';
         if (progressText) {
-            progressText.textContent = `Step ${current + 1} of ${steps.length}${title ? ` — ${title}` : ''}`;
+            const format =
+                root.getAttribute('data-brief-progress-format') ||
+                'Step :current of :total — :title';
+            const rendered = format
+                .replace(':current', String(current + 1))
+                .replace(':total', String(steps.length))
+                .replace(':title', title);
+            progressText.textContent = title ? rendered : rendered.replace(/\s*—\s*$/, '');
         }
         if (backBtn) backBtn.hidden = current === 0;
         if (nextBtn) nextBtn.hidden = current === steps.length - 1;

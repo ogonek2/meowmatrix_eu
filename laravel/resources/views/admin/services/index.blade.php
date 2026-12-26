@@ -15,7 +15,7 @@
 <tr class="border-t border-slate-100">
 <td class="px-4 py-3 font-medium">{{ \App\Support\CmsLocale::display($service, 'title') }}</td>
 <td class="px-4 py-3 font-mono text-xs">{{ \App\Support\CmsLocale::display($service, 'slug') }}</td>
-<td class="px-4 py-3">{{ $service->parent?->title ?: '—' }}</td>
+<td class="px-4 py-3">{{ $service->parent ? \App\Support\CmsLocale::display($service->parent, 'title') : '—' }}</td>
 <td class="px-4 py-3">{{ $service->is_active ? 'yes' : 'no' }}</td>
 <td class="px-4 py-3 text-right space-x-2">
 <a class="text-sky-700" href="{{ route('admin.services.edit', $service) }}">Edit</a>
