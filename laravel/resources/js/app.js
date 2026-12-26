@@ -208,14 +208,17 @@ function initTeamProfileMotion() {
 
     const bg = page.querySelector('[data-parallax-bg]');
     const portrait = page.querySelector('[data-parallax-portrait]');
-    if (! bg && ! portrait) return;
+    const ghost = page.querySelector('[data-parallax-ghost]');
+    const copy = page.querySelector('[data-parallax-copy]');
+    if (! bg && ! portrait && ! ghost && ! copy) return;
 
     const desktopQuery = window.matchMedia('(min-width: 900px)');
     let ticking = false;
 
     const clearParallax = () => {
-        if (bg) bg.style.transform = '';
-        if (portrait) portrait.style.transform = '';
+        [bg, portrait, ghost, copy].forEach((el) => {
+            if (el) el.style.transform = '';
+        });
     };
 
     const updateParallax = () => {
@@ -231,10 +234,16 @@ function initTeamProfileMotion() {
         const progress = Math.min(1, Math.max(0, -rect.top / (rect.height + view)));
 
         if (bg) {
-            bg.style.transform = `translate3d(0, ${progress * 48}px, 0)`;
+            bg.style.transform = `translate3d(0, ${progress * 56}px, 0)`;
+        }
+        if (ghost) {
+            ghost.style.transform = `translate3d(${progress * -24}px, ${progress * 36}px, 0)`;
         }
         if (portrait) {
-            portrait.style.transform = `translate3d(0, ${progress * -28}px, 0)`;
+            portrait.style.transform = `translate3d(0, ${progress * -22}px, 0)`;
+        }
+        if (copy) {
+            copy.style.transform = `translate3d(0, ${progress * 14}px, 0)`;
         }
     };
 

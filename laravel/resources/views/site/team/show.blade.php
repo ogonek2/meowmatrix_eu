@@ -5,8 +5,8 @@
     $socials = collect($profile['socials']);
     $hasBio = filled($profile['bio_html']);
     $hasIntro = filled($profile['introduction']);
-    $focus = $profile['photo_focus'];
     $firstName = Str::of($member->name)->before(' ')->toString() ?: $member->name;
+    $cutout = $member->cutoutPhotoUrl();
 
     $isSparse = ! $hasBio && ! $hasIntro && $skills->isEmpty()
         && blank($profile['work_format'])
@@ -49,7 +49,7 @@
             'name' => $member->name,
             'jobTitle' => $member->role,
             'description' => $seo['description'] ?? null,
-            'image' => $member->photoUrl() ? site_url($member->photoUrl()) : null,
+            'image' => $cutout ? site_url($cutout) : ($member->photoUrl() ? site_url($member->photoUrl()) : null),
             'url' => site_url('/team/'.$member->slug),
             'worksFor' => [
                 '@'.'type' => 'Organization',
@@ -70,7 +70,7 @@
 <section
     class="team-profile-page {{ $isSparse ? 'team-profile-page--sparse' : '' }}"
     data-team-profile
-    style="--team-accent: {{ $accent }}; --team-accent-ink: {{ $accentInk }}; --photo-x: {{ $focus['x'] }}%; --photo-y: {{ $focus['y'] }}%; --photo-zoom: {{ $focus['zoom'] }}"
+    style="--team-accent: {{ $accent }}; --team-accent-ink: {{ $accentInk }}"
 >
     <div class="team-profile-atmosphere" data-parallax-bg aria-hidden="true"></div>
 
@@ -79,26 +79,26 @@
             @include('partials.breadcrumbs')
         </div>
 
-        <div class="team-profile-hero {{ $isSparse ? 'team-profile-hero--sparse' : '' }}">
-            <div class="team-profile-portrait-wrap team-profile-reveal" data-parallax-portrait>
-                <div class="team-profile-portrait">
-                    @if($member->photoUrl())
-                        <img
-                            src="{{ $member->photoUrl() }}"
-                            alt="{{ $member->name }}"
-                            class="team-profile-photo"
-                            width="640"
-                            height="800"
-                            loading="eager"
-                            decoding="async"
-                        >
-                    @else
-                        <span class="team-profile-photo-fallback" aria-hidden="true">{{ Str::substr($member->name, 0, 1) }}</span>
-                    @endif
-                </div>
+        <div class="team-profile-stage {{ $isSparse ? 'team-profile-stage--sparse' : '' }}">
+            <p class="team-profile-ghost" data-parallax-ghost aria-hidden="true">{{ $firstName }}</p>
+
+            <div class="team-profile-cutout team-profile-reveal" data-parallax-portrait>
+                @if($cutout)
+                    <img
+                        src="{{ $cutout }}"
+                        alt="{{ $member->name }}"
+                        class="team-profile-cutout-img"
+                        width="640"
+                        height="960"
+                        loading="eager"
+                        decoding="async"
+                    >
+                @else
+                    <span class="team-profile-cutout-fallback" aria-hidden="true">{{ Str::substr($member->name, 0, 1) }}</span>
+                @endif
             </div>
 
-            <div class="team-profile-identity team-profile-reveal">
+            <div class="team-profile-identity team-profile-reveal" data-parallax-copy>
                 <p class="team-profile-kicker">Team</p>
                 <p class="team-profile-role">{{ $member->role }}</p>
                 <h1 class="team-profile-name">{{ $member->name }}</h1>
@@ -259,8 +259,10 @@
                             role="listitem"
                             @if($peer->id === $member->id) aria-current="page" @endif
                         >
-                            @if($peer->photoUrl())
-                                <img src="{{ $peer->photoUrl() }}" alt="" class="team-profile-peer-photo" loading="lazy">
+                            @if($peer->cutoutPhotoUrl())
+                                <span class="team-profile-peer-media">
+                                    <img src="{{ $peer->cutoutPhotoUrl() }}" alt="" class="team-profile-peer-photo" loading="lazy">
+                                </span>
                             @else
                                 <span class="team-profile-peer-fallback" aria-hidden="true">{{ Str::substr($peer->name, 0, 1) }}</span>
                             @endif

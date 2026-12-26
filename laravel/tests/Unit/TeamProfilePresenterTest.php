@@ -74,7 +74,6 @@ class TeamProfilePresenterTest extends TestCase
         $this->assertSame([], $profile['technologies']);
         $this->assertNull($profile['work_format']);
         $this->assertNull($profile['english_level']);
-        $this->assertGreaterThan(2.0, $profile['photo_focus']['zoom']);
     }
 
     public function test_artem_instagram_comes_from_fallback(): void

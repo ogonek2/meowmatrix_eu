@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class TeamMember extends Model
 {
@@ -51,5 +53,27 @@ class TeamMember extends Model
     public function photoUrl(): ?string
     {
         return media_public_url($this->photo);
+    }
+
+    /**
+     * Prefer a transparent PNG sibling for free cut-out compositions.
+     * Does not change CMS/storage paths — only chooses which file to display.
+     */
+    public function cutoutPhotoUrl(): ?string
+    {
+        if (! is_string($this->photo) || $this->photo === '') {
+            return null;
+        }
+
+        if (Str::endsWith(Str::lower($this->photo), '.png')) {
+            return media_public_url($this->photo);
+        }
+
+        $png = (string) preg_replace('/\.(jpe?g|webp)$/i', '.png', $this->photo);
+        if ($png !== $this->photo && Storage::disk('public')->exists(ltrim($png, '/'))) {
+            return media_public_url($png);
+        }
+
+        return $this->photoUrl();
     }
 }
