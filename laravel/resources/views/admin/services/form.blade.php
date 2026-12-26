@@ -2,6 +2,7 @@
 @section('title', $service->exists ? 'Edit service' : 'New service')
 @section('content')
 <h1 class="text-2xl font-semibold">{{ $service->exists ? 'Edit service' : 'New service' }}</h1>
+@include('admin.partials.locale-editing-notice')
 <form method="post" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="mt-6 max-w-3xl space-y-4 rounded-xl bg-white p-6 shadow-sm">
 @csrf
 @if($service->exists) @method('PUT') @endif

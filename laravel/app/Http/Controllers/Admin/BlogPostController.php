@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesCmsTranslations;
 use App\Http\Controllers\Controller;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\BlogTag;
+use App\Support\CmsLocale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -13,6 +15,8 @@ use Illuminate\View\View;
 
 class BlogPostController extends Controller
 {
+    use HandlesCmsTranslations;
+
     public function index(): View
     {
         $items = BlogPost::query()->with('category')->orderByDesc('published_at')->paginate(40);
@@ -23,7 +27,7 @@ class BlogPostController extends Controller
     public function create(): View
     {
         return view('admin.blog.form', [
-            'item' => new BlogPost(['is_active' => true, 'published_at' => now()]),
+            'item' => $this->prepareForForm(new BlogPost(['is_active' => true, 'published_at' => now()])),
             'categories' => BlogCategory::query()->ordered()->get(),
             'tags' => BlogTag::query()->orderBy('name')->get(),
             'selectedTags' => [],
@@ -32,6 +36,10 @@ class BlogPostController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            return $this->mustCreateInEnglish();
+        }
+
         $data = $this->validated($request);
         $tagIds = $data['tag_ids'] ?? [];
         unset($data['tag_ids']);
@@ -39,13 +47,13 @@ class BlogPostController extends Controller
         $post = BlogPost::query()->create($data);
         $post->tags()->sync($tagIds);
 
-        return redirect()->route('admin.blog.index')->with('status', 'Post created.');
+        return redirect()->route('admin.blog.index')->with('status', $this->localeFlash('Post created.'));
     }
 
     public function edit(BlogPost $blog): View
     {
         return view('admin.blog.form', [
-            'item' => $blog,
+            'item' => $this->prepareForForm($blog),
             'categories' => BlogCategory::query()->ordered()->get(),
             'tags' => BlogTag::query()->orderBy('name')->get(),
             'selectedTags' => $blog->tags()->pluck('blog_tags.id')->all(),
@@ -54,6 +62,12 @@ class BlogPostController extends Controller
 
     public function update(Request $request, BlogPost $blog): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            $blog->saveTranslation(CmsLocale::get(), $this->validatedTranslation($request));
+
+            return redirect()->route('admin.blog.index')->with('status', $this->localeFlash('Post updated.'));
+        }
+
         $data = $this->validated($request, $blog);
         $tagIds = $data['tag_ids'] ?? [];
         unset($data['tag_ids']);
@@ -61,7 +75,7 @@ class BlogPostController extends Controller
         $blog->update($data);
         $blog->tags()->sync($tagIds);
 
-        return redirect()->route('admin.blog.index')->with('status', 'Post updated.');
+        return redirect()->route('admin.blog.index')->with('status', $this->localeFlash('Post updated.'));
     }
 
     public function destroy(BlogPost $blog): RedirectResponse
@@ -69,6 +83,27 @@ class BlogPostController extends Controller
         $blog->delete();
 
         return redirect()->route('admin.blog.index')->with('status', 'Post deleted.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function validatedTranslation(Request $request): array
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
+            'excerpt' => ['nullable', 'string'],
+            'content' => ['nullable', 'string'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_keywords' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $request->merge(['slug' => $data['slug']]);
+
+        return $this->translationPayload($request, (new BlogPost)->translatableAttributes());
     }
 
     /**

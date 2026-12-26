@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesCmsTranslations;
 use App\Http\Controllers\Controller;
 use App\Models\TeamMember;
+use App\Support\CmsLocale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -12,6 +14,8 @@ use Illuminate\View\View;
 
 class TeamMemberController extends Controller
 {
+    use HandlesCmsTranslations;
+
     public function index(): View
     {
         $items = TeamMember::query()->ordered()->paginate(30);
@@ -22,27 +26,37 @@ class TeamMemberController extends Controller
     public function create(): View
     {
         return view('admin.team.form', [
-            'item' => new TeamMember(['is_active' => true, 'show_on_detail_page' => true, 'color' => '#0ea5e9']),
+            'item' => $this->prepareForForm(new TeamMember(['is_active' => true, 'show_on_detail_page' => true, 'color' => '#0ea5e9'])),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            return $this->mustCreateInEnglish();
+        }
+
         TeamMember::query()->create($this->validated($request));
 
-        return redirect()->route('admin.team.index')->with('status', 'Team member created.');
+        return redirect()->route('admin.team.index')->with('status', $this->localeFlash('Team member created.'));
     }
 
     public function edit(TeamMember $team): View
     {
-        return view('admin.team.form', ['item' => $team]);
+        return view('admin.team.form', ['item' => $this->prepareForForm($team)]);
     }
 
     public function update(Request $request, TeamMember $team): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            $team->saveTranslation(CmsLocale::get(), $this->validatedTranslation($request));
+
+            return redirect()->route('admin.team.index')->with('status', $this->localeFlash('Team member updated.'));
+        }
+
         $team->update($this->validated($request, $team));
 
-        return redirect()->route('admin.team.index')->with('status', 'Team member updated.');
+        return redirect()->route('admin.team.index')->with('status', $this->localeFlash('Team member updated.'));
     }
 
     public function destroy(TeamMember $team): RedirectResponse
@@ -50,6 +64,25 @@ class TeamMemberController extends Controller
         $team->delete();
 
         return redirect()->route('admin.team.index')->with('status', 'Team member deleted.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function validatedTranslation(Request $request): array
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
+            'role' => ['required', 'string', 'max:255'],
+            'short_bio' => ['nullable', 'string'],
+            'bio' => ['nullable', 'string'],
+        ]);
+
+        $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
+        $request->merge(['slug' => $data['slug']]);
+
+        return $this->translationPayload($request, (new TeamMember)->translatableAttributes());
     }
 
     /**

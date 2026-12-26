@@ -14,6 +14,16 @@
     <h1 class="mt-2 text-2xl font-semibold">Sign in</h1>
     <div class="mt-6 space-y-4">
         <div>
+            <label class="admin-label" for="cms_locale">Content language</label>
+            <select id="cms_locale" name="cms_locale" required class="admin-input">
+                @foreach($locales as $code => $label)
+                    <option value="{{ $code }}" @selected(old('cms_locale', 'en') === $code)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <p class="mt-1 text-xs text-slate-500">Same login for all languages — choose which translation you will edit.</p>
+            @error('cms_locale')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+        </div>
+        <div>
             <label class="admin-label" for="email">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus class="admin-input">
             @error('email')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror

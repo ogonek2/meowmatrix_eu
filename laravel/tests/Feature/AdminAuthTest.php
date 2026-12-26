@@ -25,6 +25,7 @@ class AdminAuthTest extends TestCase
         ]);
 
         $this->post('/admin/login', [
+            'cms_locale' => 'en',
             'email' => $user->email,
             'password' => 'password-password',
         ])->assertRedirect('/admin');

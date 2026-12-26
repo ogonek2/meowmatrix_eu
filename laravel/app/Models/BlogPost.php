@@ -2,12 +2,28 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class BlogPost extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'title',
+        'slug',
+        'excerpt',
+        'content',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+    ];
+
     protected $fillable = [
         'source_key',
         'blog_category_id',

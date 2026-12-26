@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesCmsTranslations;
 use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
+use App\Support\CmsLocale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -12,6 +14,8 @@ use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
+    use HandlesCmsTranslations;
+
     public function index(): View
     {
         $items = Portfolio::query()->ordered()->paginate(30);
@@ -22,27 +26,37 @@ class PortfolioController extends Controller
     public function create(): View
     {
         return view('admin.portfolio.form', [
-            'item' => new Portfolio(['is_active' => true]),
+            'item' => $this->prepareForForm(new Portfolio(['is_active' => true])),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            return $this->mustCreateInEnglish();
+        }
+
         Portfolio::query()->create($this->validated($request));
 
-        return redirect()->route('admin.portfolio.index')->with('status', 'Case study created.');
+        return redirect()->route('admin.portfolio.index')->with('status', $this->localeFlash('Case study created.'));
     }
 
     public function edit(Portfolio $portfolio): View
     {
-        return view('admin.portfolio.form', ['item' => $portfolio]);
+        return view('admin.portfolio.form', ['item' => $this->prepareForForm($portfolio)]);
     }
 
     public function update(Request $request, Portfolio $portfolio): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            $portfolio->saveTranslation(CmsLocale::get(), $this->validatedTranslation($request));
+
+            return redirect()->route('admin.portfolio.index')->with('status', $this->localeFlash('Case study updated.'));
+        }
+
         $portfolio->update($this->validated($request, $portfolio));
 
-        return redirect()->route('admin.portfolio.index')->with('status', 'Case study updated.');
+        return redirect()->route('admin.portfolio.index')->with('status', $this->localeFlash('Case study updated.'));
     }
 
     public function destroy(Portfolio $portfolio): RedirectResponse
@@ -50,6 +64,30 @@ class PortfolioController extends Controller
         $portfolio->delete();
 
         return redirect()->route('admin.portfolio.index')->with('status', 'Case study deleted.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function validatedTranslation(Request $request): array
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'content' => ['nullable', 'string'],
+            'challenges' => ['nullable', 'string'],
+            'solutions' => ['nullable', 'string'],
+            'demo_label' => ['nullable', 'string', 'max:120'],
+            'demo_disclaimer' => ['nullable', 'string'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string'],
+        ]);
+
+        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $request->merge(['slug' => $data['slug']]);
+
+        return $this->translationPayload($request, (new Portfolio)->translatableAttributes());
     }
 
     /**

@@ -2,10 +2,29 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Portfolio extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'title',
+        'slug',
+        'description',
+        'content',
+        'challenges',
+        'solutions',
+        'demo_label',
+        'demo_disclaimer',
+        'meta_title',
+        'meta_description',
+    ];
+
     protected $fillable = [
         'source_key',
         'title',
