@@ -2,10 +2,23 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'client_name',
+        'client_position',
+        'client_company',
+        'content',
+    ];
+
     protected $fillable = [
         'source_key',
         'client_name',

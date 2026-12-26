@@ -2,10 +2,21 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Faq extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'question',
+        'answer',
+    ];
+
     protected $fillable = [
         'source_key',
         'question',

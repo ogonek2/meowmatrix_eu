@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('title', $item->exists ? 'Edit testimonial' : 'New testimonial')
 @section('content')
+@include('admin.partials.locale-editing-notice')
 <form method="post" action="{{ $item->exists ? route('admin.testimonials.update', $item) : route('admin.testimonials.store') }}" class="max-w-2xl space-y-4 rounded-xl bg-white p-6 shadow-sm">
 @csrf @if($item->exists) @method('PUT') @endif
 <div><label class="admin-label">Name</label><input name="client_name" value="{{ old('client_name',$item->client_name) }}" required class="admin-input"></div>

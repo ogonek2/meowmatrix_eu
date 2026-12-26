@@ -13,8 +13,8 @@
 <tbody>
 @foreach($services as $service)
 <tr class="border-t border-slate-100">
-<td class="px-4 py-3 font-medium">{{ $service->title }}</td>
-<td class="px-4 py-3 font-mono text-xs">{{ $service->slug }}</td>
+<td class="px-4 py-3 font-medium">{{ \App\Support\CmsLocale::display($service, 'title') }}</td>
+<td class="px-4 py-3 font-mono text-xs">{{ \App\Support\CmsLocale::display($service, 'slug') }}</td>
 <td class="px-4 py-3">{{ $service->parent?->title ?: '—' }}</td>
 <td class="px-4 py-3">{{ $service->is_active ? 'yes' : 'no' }}</td>
 <td class="px-4 py-3 text-right space-x-2">

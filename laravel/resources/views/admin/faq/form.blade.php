@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('title', $item->exists ? 'Edit FAQ' : 'New FAQ')
 @section('content')
+@include('admin.partials.locale-editing-notice')
 <form method="post" action="{{ $item->exists ? route('admin.faq.update', $item) : route('admin.faq.store') }}" class="max-w-2xl space-y-4 rounded-xl bg-white p-6 shadow-sm">
 @csrf @if($item->exists) @method('PUT') @endif
 <div><label class="admin-label">Question</label><input name="question" value="{{ old('question',$item->question) }}" required class="admin-input"></div>

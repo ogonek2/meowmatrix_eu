@@ -2,6 +2,7 @@
 @section('title', $item->exists ? 'Edit case' : 'New case')
 @section('content')
 <h1 class="text-2xl font-semibold">{{ $item->exists ? 'Edit case' : 'New case' }}</h1>
+@include('admin.partials.locale-editing-notice')
 <form method="post" action="{{ $item->exists ? route('admin.portfolio.update', $item) : route('admin.portfolio.store') }}" class="mt-6 max-w-3xl space-y-4 rounded-xl bg-white p-6 shadow-sm">
 @csrf @if($item->exists) @method('PUT') @endif
 <div><label class="admin-label">Title</label><input name="title" value="{{ old('title',$item->title) }}" required class="admin-input"></div>

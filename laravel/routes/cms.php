@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\CmsLocaleController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
@@ -22,6 +23,7 @@ Route::post('login', [AdminAuthController::class, 'login'])->middleware('throttl
 
 Route::middleware('auth')->group(function () {
     Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
+    Route::get('cms-locale/{locale}', CmsLocaleController::class)->name('cms-locale');
     Route::get('/', DashboardController::class)->name('dashboard');
 
     Route::resource('services', AdminServiceController::class)->except(['show']);

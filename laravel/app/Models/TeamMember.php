@@ -2,12 +2,26 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class TeamMember extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'name',
+        'slug',
+        'role',
+        'short_bio',
+        'bio',
+    ];
+
     protected $fillable = [
         'source_key',
         'slug',

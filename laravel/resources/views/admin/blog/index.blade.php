@@ -19,7 +19,7 @@
         <tbody>
         @forelse($items as $item)
             <tr class="border-t border-slate-100">
-                <td class="px-4 py-3 font-medium">{{ $item->title }}</td>
+                <td class="px-4 py-3 font-medium">{{ \App\Support\CmsLocale::display($item, 'title') }}</td>
                 <td class="px-4 py-3">{{ $item->category?->name ?? '—' }}</td>
                 <td class="px-4 py-3">{{ $item->published_at?->format('Y-m-d') ?? '—' }}</td>
                 <td class="px-4 py-3">{{ $item->is_active ? 'yes' : 'no' }}</td>

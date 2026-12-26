@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesCmsTranslations;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Support\CmsLocale;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -12,6 +14,8 @@ use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
+    use HandlesCmsTranslations;
+
     public function index(): View
     {
         $services = Service::query()
@@ -25,32 +29,42 @@ class ServiceController extends Controller
     public function create(): View
     {
         return view('admin.services.form', [
-            'service' => new Service(['is_active' => true, 'listing_type' => 1, 'color' => '#0ea5e9']),
+            'service' => $this->prepareForForm(new Service(['is_active' => true, 'listing_type' => 1, 'color' => '#0ea5e9'])),
             'parents' => Service::query()->roots()->ordered()->get(['id', 'title']),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            return $this->mustCreateInEnglish();
+        }
+
         $data = $this->validated($request);
         Service::query()->create($data);
 
-        return redirect()->route('admin.services.index')->with('status', 'Service created.');
+        return redirect()->route('admin.services.index')->with('status', $this->localeFlash('Service created.'));
     }
 
     public function edit(Service $service): View
     {
         return view('admin.services.form', [
-            'service' => $service,
+            'service' => $this->prepareForForm($service),
             'parents' => Service::query()->roots()->where('id', '!=', $service->id)->ordered()->get(['id', 'title']),
         ]);
     }
 
     public function update(Request $request, Service $service): RedirectResponse
     {
+        if (! CmsLocale::isBase()) {
+            $service->saveTranslation(CmsLocale::get(), $this->validatedTranslation($request));
+
+            return redirect()->route('admin.services.index')->with('status', $this->localeFlash('Service updated.'));
+        }
+
         $service->update($this->validated($request, $service));
 
-        return redirect()->route('admin.services.index')->with('status', 'Service updated.');
+        return redirect()->route('admin.services.index')->with('status', $this->localeFlash('Service updated.'));
     }
 
     public function destroy(Service $service): RedirectResponse
@@ -58,6 +72,27 @@ class ServiceController extends Controller
         $service->delete();
 
         return redirect()->route('admin.services.index')->with('status', 'Service deleted.');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function validatedTranslation(Request $request): array
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
+            'lead' => ['nullable', 'string'],
+            'description' => ['nullable', 'string'],
+            'content' => ['nullable', 'string'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string'],
+        ]);
+
+        $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $request->merge(['slug' => $data['slug']]);
+
+        return $this->translationPayload($request, (new Service)->translatableAttributes());
     }
 
     /**

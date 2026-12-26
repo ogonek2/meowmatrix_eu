@@ -2,12 +2,39 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    protected array $translatable = [
+        'title',
+        'slug',
+        'lead',
+        'description',
+        'content',
+        'benefits',
+        'features',
+        'process_steps',
+        'target_audience',
+        'duration_note',
+        'price_note',
+        'cta_title',
+        'cta_subtitle',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_title',
+        'og_description',
+    ];
+
     protected $fillable = [
         'source_key',
         'parent_id',
