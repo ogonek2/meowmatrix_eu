@@ -9,6 +9,14 @@ return [
     'digital_url' => env('DIGITAL_SITE_URL', 'https://meowmatrix.digital'),
     'ua_site_url' => env('UA_SITE_URL', 'https://meowmatrix.com.ua'),
 
+    /**
+     * Separate EU CMS host. When set, /admin on the public site redirects here
+     * and the admin UI is served at the CMS domain root. Leave empty for local
+     * single-host /admin. Same EU database + storage for both hosts.
+     */
+    'cms_url' => env('CMS_URL', 'https://cms.meowmatrix.eu'),
+    'cms_host' => env('CMS_HOST', ''),
+
     'hreflang' => [
         'en' => env('SITE_URL', 'https://meowmatrix.eu'),
         'uk' => env('DIGITAL_SITE_URL', 'https://meowmatrix.digital'),

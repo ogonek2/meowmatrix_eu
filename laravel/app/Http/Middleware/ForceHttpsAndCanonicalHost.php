@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Host;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,23 +11,45 @@ class ForceHttpsAndCanonicalHost
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('meowmatrix.force_https')) {
-            return $next($request);
+        if (! config('meowmatrix.force_https') && ! Host::cmsConfigured()) {
+            return $this->stripTrailingSlash($request, $next);
         }
 
-        $canonicalHost = strtolower((string) config('meowmatrix.canonical_host'));
         $host = strtolower($request->getHost());
-        $needsHttps = ! $request->secure() && ! app()->environment('local', 'testing');
-        $needsHost = $canonicalHost !== '' && $host !== $canonicalHost && $host !== 'localhost' && ! str_starts_with($host, '127.');
+        $siteHost = Host::siteHost();
+        $cmsHost = Host::cmsHost();
+        $isLoopback = $host === 'localhost' || str_starts_with($host, '127.');
+        $skipHttps = app()->environment('local', 'testing') || $isLoopback;
+
+        $isCms = $cmsHost !== '' && Host::hostMatches($host, $cmsHost);
+        $isSite = $siteHost !== '' && Host::hostMatches($host, $siteHost);
+        $isWww = Host::isWwwOfSite($host);
+
+        $needsHttps = config('meowmatrix.force_https')
+            && ! $request->secure()
+            && ! $skipHttps;
+
+        // Never force the CMS host onto the public apex.
+        $needsHost = false;
+        $targetHost = $host;
+
+        if (! $isLoopback && $siteHost !== '' && ! $isCms && ($isWww || ! $isSite)) {
+            // www.meowmatrix.eu → meowmatrix.eu (and any stray host → canonical site)
+            $needsHost = true;
+            $targetHost = $siteHost;
+        }
 
         if ($needsHttps || $needsHost) {
-            $targetHost = $needsHost ? $canonicalHost : $host;
             $url = 'https://'.$targetHost.$request->getRequestUri();
 
             return redirect()->away($url, 301);
         }
 
-        // Strip trailing slash except root
+        return $this->stripTrailingSlash($request, $next);
+    }
+
+    private function stripTrailingSlash(Request $request, Closure $next): Response
+    {
         $path = $request->getPathInfo();
         if ($path !== '/' && str_ends_with($path, '/')) {
             $qs = $request->getQueryString();

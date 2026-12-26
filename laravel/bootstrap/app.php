@@ -12,12 +12,21 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append([
+            \App\Http\Middleware\ConfigureHostUrls::class,
             \App\Http\Middleware\ForceHttpsAndCanonicalHost::class,
             \App\Http\Middleware\SecurityHeaders::class,
         ]);
 
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectGuestsTo(function () {
+            if (\App\Support\Host::cmsConfigured() && ! \App\Support\Host::isCmsRequest()) {
+                return \App\Support\Host::cmsUrl('/login');
+            }
+
+            return route('admin.login');
+        });
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

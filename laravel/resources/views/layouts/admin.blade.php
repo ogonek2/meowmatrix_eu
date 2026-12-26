@@ -22,7 +22,7 @@
                 <a href="{{ route('admin.faq.index') }}">FAQ</a>
                 <a href="{{ route('admin.blog.index') }}">Blog</a>
                 <a href="{{ route('admin.submissions.index') }}">Submissions</a>
-                <a href="{{ route('home') }}" target="_blank">View site</a>
+                <a href="{{ site_url('/') }}" target="_blank" rel="noopener">View site</a>
             </nav>
             <form method="post" action="{{ route('admin.logout') }}" class="mt-6">
                 @csrf

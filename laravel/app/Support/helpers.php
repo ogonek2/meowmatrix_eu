@@ -37,6 +37,13 @@ if (! function_exists('site_url')) {
     }
 }
 
+if (! function_exists('cms_url')) {
+    function cms_url(string $path = '/'): string
+    {
+        return \App\Support\Host::cmsUrl($path);
+    }
+}
+
 if (! function_exists('contains_cyrillic')) {
     function contains_cyrillic(?string $value): bool
     {

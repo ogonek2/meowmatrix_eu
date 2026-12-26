@@ -1,6 +1,8 @@
 # MEOWMATRIX EU (Laravel)
 
-Server-rendered English site for [meowmatrix.eu](https://meowmatrix.eu) with an **independent CMS** at `/admin`.
+Server-rendered English site for [meowmatrix.eu](https://meowmatrix.eu) with an **independent EU CMS** on [cms.meowmatrix.eu](https://cms.meowmatrix.eu) (same Laravel app + EU database; not the Ukrainian CRM).
+
+Locally (empty `CMS_HOST`) the CMS stays at `/admin` on the same host. In production, set `CMS_HOST=cms.meowmatrix.eu` and point that subdomain at the same `laravel/public` docroot — see `docs/DEPLOYMENT.md`.
 
 The legacy Vue SPA remains in the repository root and is untouched. This app lives only under `laravel/`.
 
@@ -10,7 +12,7 @@ The legacy Vue SPA remains in the repository root and is untouched. This app liv
 - Compact single-step contact modal (email + optional message) that fits small phone screens
 - GDPR cookie banner with equal Accept / Reject
 - Consultation + brief forms saved to the **EU database first**, then optional Telegram notify
-- Content CMS for services, portfolio/cases, blog, team, testimonials, FAQ, media uploads, form inbox
+- Content CMS for services, portfolio/cases, blog, team, testimonials, FAQ, media uploads, form inbox (production host: `cms.meowmatrix.eu`)
 - Separate SQLite or MySQL database — **not** the shared `hp531495_meowmatrix` CRM/digital DB
 - English keyword map: `docs/seo-keyword-map.md`
 
@@ -55,9 +57,12 @@ php artisan cms:import-media
 4. Copy `.env.example` → `.env` on the server and set:
    - `APP_ENV=production`, `APP_DEBUG=false`
    - `APP_URL` / `SITE_URL=https://meowmatrix.eu`
+   - `CMS_URL=https://cms.meowmatrix.eu`, `CMS_HOST=cms.meowmatrix.eu`
    - `CANONICAL_HOST=meowmatrix.eu`, `FORCE_HTTPS=true`
-   - MySQL credentials for the **EU-only** database
+   - `SESSION_DOMAIN=null`, `SESSION_SECURE_COOKIE=true`
+   - MySQL credentials for the **EU-only** database (shared by site + CMS)
    - Optional `TELEGRAM_*` for staff notifications
+   - Point subdomain `cms.meowmatrix.eu` at the **same** `laravel/public` docroot (symlink)
 5. Run:
 
 ```bash
@@ -85,6 +90,7 @@ npm ci && npm run build
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional seeder admin (prefer `admin:create`) |
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional form notifications |
 | `SITE_URL` / `CANONICAL_HOST` | Canonical SEO URLs |
+| `CMS_URL` / `CMS_HOST` | EU CMS subdomain (`CMS_HOST` empty = local `/admin`) |
 | `GA_MEASUREMENT_ID` | Optional; only after cookie Accept |
 | `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML meta token |
 
