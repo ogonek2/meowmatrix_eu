@@ -1,20 +1,45 @@
 @extends('layouts.site')
 
 @php
-    $hasBio = filled(trim(strip_tags((string) $member->bio)));
-    $hasShort = filled(trim((string) $member->short_bio));
-    $skills = collect($member->technologies ?? [])->filter()->values();
-    $socials = collect([
-        ['label' => 'LinkedIn', 'url' => $member->linkedin_url],
-        ['label' => 'GitHub', 'url' => $member->github_url],
-        ['label' => 'Portfolio', 'url' => $member->portfolio_url],
-    ])->filter(fn ($item) => filled($item['url']))->values();
-    $facts = collect([
-        ['label' => 'Experience', 'value' => $member->experience_years ? $member->experience_years.' yrs' : null],
-        ['label' => 'Seniority', 'value' => $member->seniority_level ? Str::title($member->seniority_level) : null],
-        ['label' => 'Location', 'value' => $member->location],
-        ['label' => 'Skills', 'value' => $skills->isNotEmpty() ? $skills->count().' listed' : null],
-    ])->filter(fn ($item) => filled($item['value']))->values();
+    $skills = collect($profile['technologies']);
+    $socials = collect($profile['socials']);
+    $hasBio = filled($profile['bio_html']);
+    $hasIntro = filled($profile['introduction']);
+    $focus = $profile['photo_focus'];
+    $firstName = Str::of($member->name)->before(' ')->toString() ?: $member->name;
+
+    $isSparse = ! $hasBio && ! $hasIntro && $skills->isEmpty()
+        && blank($profile['work_format'])
+        && blank($profile['english_level'])
+        && blank($profile['timezone']);
+
+    $heroFacts = collect([
+        ['label' => 'Experience', 'value' => $profile['experience_years'] ? $profile['experience_years'].' yrs' : null],
+        ['label' => 'Seniority', 'value' => $profile['seniority_level'] ? Str::title($profile['seniority_level']) : null],
+        ['label' => 'Location', 'value' => $profile['location']],
+    ]);
+
+    if ($isSparse) {
+        $heroFacts = $heroFacts->merge([
+            ['label' => 'Format', 'value' => $profile['work_format'] ? Str::title($profile['work_format']) : null],
+            ['label' => 'English', 'value' => $profile['english_level']],
+            ['label' => 'Timezone', 'value' => $profile['timezone']],
+        ]);
+    }
+
+    $heroFacts = $heroFacts->filter(fn ($item) => filled($item['value']))->values();
+
+    // Sidebar holds complementary detail only — no duplicate hero chips.
+    $asideFacts = $isSparse
+        ? collect()
+        : collect([
+            ['label' => 'Format', 'value' => $profile['work_format'] ? Str::title($profile['work_format']) : null],
+            ['label' => 'English', 'value' => $profile['english_level']],
+            ['label' => 'Timezone', 'value' => $profile['timezone']],
+            ['label' => 'Focus tools', 'value' => $skills->isNotEmpty() ? $skills->take(3)->implode(' · ') : null],
+        ])->filter(fn ($item) => filled($item['value']))->values();
+
+    $showAside = ! $isSparse && ($asideFacts->isNotEmpty() || $socials->isNotEmpty() || $hasBio || $skills->isNotEmpty());
 @endphp
 
 @push('head')
@@ -32,9 +57,9 @@
                 'name' => config('meowmatrix.site_name', 'MEOWMATRIX'),
                 'url' => site_url('/'),
             ],
-            'address' => $member->location ? [
+            'address' => $profile['location'] ? [
                 '@'.'type' => 'PostalAddress',
-                'addressLocality' => $member->location,
+                'addressLocality' => $profile['location'],
             ] : null,
             'sameAs' => $socials->pluck('url')->values()->all() ?: null,
             'knowsAbout' => $skills->isNotEmpty() ? $skills->values()->all() : null,
@@ -43,13 +68,16 @@
 @endpush
 
 @section('content')
-<section class="team-roster team-profile-page" style="--team-accent: {{ $accent }}; --team-accent-ink: {{ $accentInk }}">
+<section
+    class="team-roster team-profile-page {{ $isSparse ? 'team-profile-page--sparse' : '' }}"
+    style="--team-accent: {{ $accent }}; --team-accent-ink: {{ $accentInk }}; --photo-x: {{ $focus['x'] }}%; --photo-y: {{ $focus['y'] }}%; --photo-zoom: {{ $focus['zoom'] }}"
+>
     <div class="team-roster-bg" aria-hidden="true"></div>
 
     <div class="container-page team-profile-top">
         @include('partials.breadcrumbs')
 
-        <div class="team-profile-hero">
+        <div class="team-profile-hero {{ $isSparse ? 'team-profile-hero--sparse' : '' }}">
             <div class="team-profile-portrait">
                 <span class="team-profile-portrait-frame" aria-hidden="true"></span>
                 @if($member->photoUrl())
@@ -73,13 +101,13 @@
                 <p class="team-profile-role">{{ $member->role }}</p>
                 <h1 class="team-profile-name">{{ $member->name }}</h1>
 
-                @if($hasShort)
-                    <p class="team-profile-lede">{{ $member->short_bio }}</p>
+                @if($hasIntro)
+                    <p class="team-profile-lede">{{ $profile['introduction'] }}</p>
                 @endif
 
-                @if($facts->isNotEmpty())
+                @if($heroFacts->isNotEmpty())
                     <dl class="team-profile-facts">
-                        @foreach($facts as $fact)
+                        @foreach($heroFacts as $fact)
                             <div class="team-profile-fact">
                                 <dt>{{ $fact['label'] }}</dt>
                                 <dd>{{ $fact['value'] }}</dd>
@@ -108,105 +136,99 @@
         </div>
     </div>
 
-    <div class="container-page team-profile-body">
-        <div class="team-profile-main">
-            <section class="team-profile-panel" aria-labelledby="about-heading">
-                <p class="eyebrow">About</p>
-                <h2 id="about-heading" class="team-profile-heading">Biography</h2>
+    @if($hasBio || $skills->isNotEmpty() || $relatedCases->isNotEmpty() || $showAside)
+        <div class="container-page team-profile-body {{ $showAside ? '' : 'team-profile-body--single' }}">
+            <div class="team-profile-main">
                 @if($hasBio)
-                    <div class="prose-site team-profile-bio">
-                        {!! $member->bio !!}
-                    </div>
-                @elseif($hasShort)
-                    <p class="team-profile-empty-note">A longer biography will appear here when it is added in the EU CMS. The summary above is the published intro for this profile.</p>
-                @else
-                    <p class="team-profile-empty-note">Profile details for {{ $member->name }} will appear here when published in the EU CMS.</p>
+                    <section class="team-profile-panel" aria-labelledby="about-heading">
+                        <p class="eyebrow">About</p>
+                        <h2 id="about-heading" class="team-profile-heading">Biography</h2>
+                        <div class="prose-site team-profile-bio">
+                            {!! $profile['bio_html'] !!}
+                        </div>
+                    </section>
                 @endif
-            </section>
 
-            @if($skills->isNotEmpty())
-                <section class="team-profile-panel" aria-labelledby="skills-heading">
-                    <p class="eyebrow">Stack</p>
-                    <h2 id="skills-heading" class="team-profile-heading">Skills & technologies</h2>
-                    <ul class="team-profile-skills">
-                        @foreach($skills as $skill)
-                            <li>{{ $skill }}</li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
+                @if($skills->isNotEmpty())
+                    <section class="team-profile-panel" aria-labelledby="skills-heading">
+                        <p class="eyebrow">Stack</p>
+                        <h2 id="skills-heading" class="team-profile-heading">Skills & technologies</h2>
+                        <ul class="team-profile-skills">
+                            @foreach($skills as $skill)
+                                <li>{{ $skill }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
 
-            @if($relatedCases->isNotEmpty())
-                <section class="team-profile-panel" aria-labelledby="cases-heading">
-                    <p class="eyebrow">Overlap</p>
-                    <h2 id="cases-heading" class="team-profile-heading">Related studio cases</h2>
-                    <p class="team-profile-section-note">Cases that share technologies listed on this profile.</p>
-                    <div class="team-profile-cases">
-                        @foreach($relatedCases as $case)
-                            <a href="{{ route('cases.show', $case->slug) }}" class="team-profile-case">
-                                @if($case->imageUrl())
-                                    <img src="{{ $case->imageUrl() }}" alt="" class="team-profile-case-image" loading="lazy">
-                                @endif
-                                <span class="team-profile-case-copy">
-                                    <span class="team-profile-case-meta">{{ $case->category ?: 'Case' }}</span>
-                                    <span class="team-profile-case-title">{{ $case->title }}</span>
-                                    @if($case->client_name)
-                                        <span class="team-profile-case-client">{{ $case->client_name }}</span>
+                @if($relatedCases->isNotEmpty())
+                    <section class="team-profile-panel" aria-labelledby="cases-heading">
+                        <p class="eyebrow">Overlap</p>
+                        <h2 id="cases-heading" class="team-profile-heading">Related studio cases</h2>
+                        <p class="team-profile-section-note">Cases that share technologies listed on this profile.</p>
+                        <div class="team-profile-cases">
+                            @foreach($relatedCases as $case)
+                                <a href="{{ route('cases.show', $case->slug) }}" class="team-profile-case">
+                                    @if($case->imageUrl())
+                                        <img src="{{ $case->imageUrl() }}" alt="" class="team-profile-case-image" loading="lazy">
                                     @endif
-                                </span>
-                            </a>
-                        @endforeach
+                                    <span class="team-profile-case-copy">
+                                        <span class="team-profile-case-meta">{{ $case->category ?: 'Case' }}</span>
+                                        <span class="team-profile-case-title">{{ $case->title }}</span>
+                                        @if($case->client_name)
+                                            <span class="team-profile-case-client">{{ $case->client_name }}</span>
+                                        @endif
+                                    </span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+            </div>
+
+            @if($showAside)
+                <aside class="team-profile-aside" aria-label="Profile details">
+                    @if($asideFacts->isNotEmpty())
+                        <div class="team-profile-panel team-profile-panel--aside">
+                            <p class="eyebrow">Details</p>
+                            <h2 class="team-profile-heading">Working style</h2>
+                            <ul class="team-profile-snapshot">
+                                @foreach($asideFacts as $fact)
+                                    <li>
+                                        <span>{{ $fact['label'] }}</span>
+                                        <strong>{{ $fact['value'] }}</strong>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="team-profile-panel team-profile-panel--aside team-profile-panel--cta">
+                        <p class="eyebrow">Next step</p>
+                        <h2 class="team-profile-heading">Work with {{ $firstName }}</h2>
+                        <p class="team-profile-section-note">Tell us about your product — we route intros to the right people on the MEOWMATRIX crew.</p>
+                        <button type="button" class="btn-primary w-full" data-consult-open>
+                            <span>Book a 20-minute intro</span>
+                        </button>
                     </div>
-                </section>
+                </aside>
             @endif
         </div>
-
-        <aside class="team-profile-aside" aria-label="Profile details">
-            <div class="team-profile-panel team-profile-panel--aside">
-                <p class="eyebrow">Snapshot</p>
-                <h2 class="team-profile-heading">At a glance</h2>
-                <ul class="team-profile-snapshot">
-                    <li>
-                        <span>Role</span>
-                        <strong>{{ $member->role }}</strong>
-                    </li>
-                    @if($member->experience_years)
-                        <li>
-                            <span>Experience</span>
-                            <strong>{{ $member->experience_years }} years</strong>
-                        </li>
-                    @endif
-                    @if($member->seniority_level)
-                        <li>
-                            <span>Seniority</span>
-                            <strong>{{ Str::title($member->seniority_level) }}</strong>
-                        </li>
-                    @endif
-                    @if($member->location)
-                        <li>
-                            <span>Based</span>
-                            <strong>{{ $member->location }}</strong>
-                        </li>
-                    @endif
-                    @if($skills->isNotEmpty())
-                        <li>
-                            <span>Focus tools</span>
-                            <strong>{{ $skills->take(3)->implode(' · ') }}</strong>
-                        </li>
-                    @endif
-                </ul>
-            </div>
-
-            <div class="team-profile-panel team-profile-panel--aside">
+    @else
+        <div class="container-page team-profile-sparse-cta">
+            <div class="team-profile-panel team-profile-panel--cta">
                 <p class="eyebrow">Next step</p>
-                <h2 class="team-profile-heading">Work with {{ Str::of($member->name)->before(' ')->toString() ?: 'the team' }}</h2>
-                <p class="team-profile-section-note">Tell us about your product — we route intros to the right people on the MEOWMATRIX crew.</p>
-                <button type="button" class="btn-primary w-full" data-consult-open>
-                    <span>Book a 20-minute intro</span>
-                </button>
+                <h2 class="team-profile-heading">Meet {{ $firstName }} through the studio</h2>
+                <p class="team-profile-section-note">Public detail for this teammate is limited. Share your brief and we will connect you with the right specialists.</p>
+                <div class="team-profile-actions">
+                    <button type="button" class="btn-primary" data-consult-open>
+                        <span>Book a 20-minute intro</span>
+                    </button>
+                    <a href="{{ route('brief') }}" class="btn-ghost">Send a brief</a>
+                </div>
             </div>
-        </aside>
-    </div>
+        </div>
+    @endif
 
     @if($peers->count() > 1)
         <div class="container-page team-profile-nav-wrap">

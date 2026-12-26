@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use App\Models\TeamMember;
+use App\Support\TeamProfilePresenter;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -31,6 +32,8 @@ class TeamController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
+        $profile = TeamProfilePresenter::present($member);
+
         $peers = TeamMember::query()
             ->active()
             ->where('show_on_detail_page', true)
@@ -41,14 +44,13 @@ class TeamController extends Controller
         $previous = $index === false ? null : $peers->get($index === 0 ? $peers->count() - 1 : $index - 1);
         $next = $index === false ? null : $peers->get(($index + 1) % $peers->count());
 
-        $description = Str::limit(trim(strip_tags((string) ($member->short_bio ?: $member->bio ?: ($member->name.' — '.$member->role.' at MEOWMATRIX')))), 160);
-
         return view('site.team.show', [
             'member' => $member,
+            'profile' => $profile,
             'peers' => $peers,
             'previous' => $previous?->id === $member->id ? null : $previous,
             'next' => $next?->id === $member->id ? null : $next,
-            'relatedCases' => $this->relatedCases($member),
+            'relatedCases' => $this->relatedCases($profile['technologies']),
             'accent' => team_safe_accent($member->color ?? null),
             'accentInk' => team_accent_ink(team_safe_accent($member->color ?? null)),
             'breadcrumbs' => [
@@ -58,7 +60,7 @@ class TeamController extends Controller
             ],
             'seo' => [
                 'title' => $member->name.' — '.$member->role.' | MEOWMATRIX',
-                'description' => $description,
+                'description' => $profile['seo_description'],
                 'canonical' => '/team/'.$member->slug,
                 'og_type' => 'profile',
                 'og_image' => $member->photoUrl(),
@@ -70,11 +72,12 @@ class TeamController extends Controller
     /**
      * Cases that share technologies with the teammate — only when both sides have real tech data.
      *
+     * @param  list<string>  $technologies
      * @return Collection<int, Portfolio>
      */
-    protected function relatedCases(TeamMember $member): Collection
+    protected function relatedCases(array $technologies): Collection
     {
-        $memberTech = collect($member->technologies ?? [])
+        $memberTech = collect($technologies)
             ->filter(fn ($tech) => is_string($tech) && $tech !== '')
             ->map(fn ($tech) => Str::lower(trim($tech)))
             ->unique()

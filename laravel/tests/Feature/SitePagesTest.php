@@ -113,7 +113,8 @@ class SitePagesTest extends TestCase
             ->assertSee('Contact the studio')
             ->assertSee('More teammates')
             ->assertSee('Grace Hopper')
-            ->assertSee('/team/grace-hopper', false);
+            ->assertSee('/team/grace-hopper', false)
+            ->assertDontSee('will appear here when it is added in the EU CMS');
         $this->get('/how-we-work')->assertOk();
         $this->get('/brief')->assertOk();
         $this->get('/faq')->assertOk()->assertSee('Do you work with EU clients?');

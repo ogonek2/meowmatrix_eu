@@ -5,7 +5,6 @@
         </a>
 
         <div class="header-actions">
-            <a href="mailto:{{ config('meowmatrix.contact_email') }}" class="btn-ghost header-cta-mail">Write to us</a>
             <button type="button" class="btn-primary header-cta-contact" data-consult-open>Contact us</button>
             <button
                 type="button"

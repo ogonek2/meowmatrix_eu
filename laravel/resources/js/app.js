@@ -15,6 +15,15 @@ function initMobileNav() {
     if (!header || !toggle || !panel) return;
 
     const links = panel.querySelectorAll('a');
+    const bar = header.querySelector('.header-bar');
+
+    const syncHeaderOffset = () => {
+        if (! bar) return;
+        const height = Math.ceil(bar.getBoundingClientRect().height);
+        if (height > 0) {
+            document.documentElement.style.setProperty('--site-header-offset', `${height}px`);
+        }
+    };
 
     const setOpen = (open) => {
         header.classList.toggle('is-nav-open', open);
@@ -28,6 +37,7 @@ function initMobileNav() {
             panel.setAttribute('hidden', '');
             backdrop?.setAttribute('hidden', '');
         }
+        syncHeaderOffset();
     };
 
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
@@ -57,6 +67,9 @@ function initMobileNav() {
         if (header.contains(target) || backdrop?.contains(target)) return;
         setOpen(false);
     });
+
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
 }
 
 function initCookieBanner() {
