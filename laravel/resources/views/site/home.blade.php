@@ -185,26 +185,19 @@
 @endif
 
 @if($team->isNotEmpty())
-<section class="section-glass py-16 md:py-20">
+<section class="team-roster py-16 md:py-20" aria-labelledby="home-team-title">
+    <div class="team-roster-bg" aria-hidden="true"></div>
     <div class="container-page">
         <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
                 <p class="eyebrow">Team</p>
-                <h2 class="section-title mt-4">A senior, product-minded crew</h2>
+                <h2 id="home-team-title" class="section-title mt-4">A senior, product-minded crew</h2>
             </div>
             <a href="{{ route('team.index') }}" class="btn-ghost">Meet the team</a>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="team-rail">
             @foreach($team as $member)
-                <a href="{{ $member->show_on_detail_page ? route('team.show', $member->slug) : route('team.index') }}" class="panel text-center transition hover:-translate-y-0.5">
-                    @if($member->photoUrl())
-                        <img src="{{ $member->photoUrl() }}" alt="" class="mx-auto h-24 w-24 rounded-full object-cover" loading="lazy">
-                    @else
-                        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-mist-200 text-xl font-extrabold text-accent">{{ \Illuminate\Support\Str::substr($member->name, 0, 1) }}</div>
-                    @endif
-                    <h3 class="mt-4 font-extrabold text-white">{{ $member->name }}</h3>
-                    <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $member->role }}</p>
-                </a>
+                @include('partials.team-card', ['member' => $member, 'linkFallback' => route('team.index')])
             @endforeach
         </div>
     </div>

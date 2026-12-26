@@ -8,12 +8,54 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initMobileNav() {
+    const header = document.querySelector('[data-site-header]');
     const toggle = document.querySelector('[data-nav-toggle]');
     const panel = document.querySelector('[data-nav-panel]');
-    if (!toggle || !panel) return;
+    const backdrop = document.querySelector('[data-nav-backdrop]');
+    if (!header || !toggle || !panel) return;
 
-    toggle.addEventListener('click', () => {
-        panel.classList.toggle('hidden');
+    const links = panel.querySelectorAll('a');
+
+    const setOpen = (open) => {
+        header.classList.toggle('is-nav-open', open);
+        document.body.classList.toggle('is-nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (open) {
+            panel.removeAttribute('hidden');
+            backdrop?.removeAttribute('hidden');
+        } else {
+            panel.setAttribute('hidden', '');
+            backdrop?.setAttribute('hidden', '');
+        }
+    };
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(! isOpen());
+    });
+
+    backdrop?.addEventListener('click', () => setOpen(false));
+
+    links.forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (! isOpen()) return;
+        const target = e.target;
+        if (!(target instanceof Node)) return;
+        if (header.contains(target) || backdrop?.contains(target)) return;
+        setOpen(false);
     });
 }
 
