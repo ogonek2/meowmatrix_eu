@@ -1,10 +1,11 @@
 @php
     $langLinks = \App\Support\Locale::switcherLinks();
+    $switcherId = $switcherId ?? 'language-switcher-select';
 @endphp
 <div class="language-switcher" data-language-switcher>
-    <label class="sr-only" for="language-switcher-select">{{ __('Language') }}</label>
+    <label class="sr-only" for="{{ $switcherId }}">{{ __('Language') }}</label>
     <select
-        id="language-switcher-select"
+        id="{{ $switcherId }}"
         class="language-switcher-select country-switcher-select"
         data-language-switcher-select
         aria-label="{{ __('Switch language') }}"

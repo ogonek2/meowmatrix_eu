@@ -25,7 +25,7 @@
         </nav>
 
         <div class="header-actions">
-            @include('partials.language-switcher')
+            @include('partials.language-switcher', ['switcherId' => 'language-switcher-select'])
             @include('partials.country-switcher')
             <button type="button" class="btn-primary header-cta-contact" data-consult-open>{{ __('Contact us') }}</button>
             <button
@@ -61,7 +61,7 @@
                 @endforeach
             </nav>
             <div class="nav-drawer-switcher space-y-3">
-                @include('partials.language-switcher')
+                @include('partials.language-switcher', ['switcherId' => 'language-switcher-select-drawer'])
                 @include('partials.country-switcher')
             </div>
             <a href="mailto:{{ contact_email() }}" class="nav-drawer-email">
