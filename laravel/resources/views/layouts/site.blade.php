@@ -5,51 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
+        $siteName = config('meowmatrix.site_name', 'MEOWMATRIX');
         $title = $seo['title'] ?? 'MEOWMATRIX — European web & product studio';
         $description = $seo['description'] ?? 'Strategy, design and development for European product teams.';
         $canonicalPath = $seo['canonical'] ?? request()->getPathInfo();
         $canonical = site_url($canonicalPath === '/' ? '/' : $canonicalPath);
-        $ogImage = site_url('/images/og-default.png');
+        $ogType = $seo['og_type'] ?? 'website';
+        $ogImage = $seo['og_image'] ?? site_url('/images/og-default.png');
+        if ($ogImage && ! str_starts_with($ogImage, 'http')) {
+            $ogImage = site_url($ogImage);
+        }
+        $robots = $seo['robots'] ?? 'index,follow';
+        $gsc = config('meowmatrix.google_site_verification');
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
+    <meta name="robots" content="{{ $robots }}">
     <link rel="canonical" href="{{ $canonical }}">
     <link rel="alternate" hreflang="en" href="{{ $canonical }}">
-    <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
+    <link rel="alternate" hreflang="x-default" href="{{ config('meowmatrix.hreflang.x-default') ? rtrim(config('meowmatrix.hreflang.x-default'), '/').'/' : $canonical }}">
     @if(!empty(config('meowmatrix.hreflang.uk')))
         <link rel="alternate" hreflang="uk" href="{{ rtrim(config('meowmatrix.hreflang.uk'), '/') }}/">
     @endif
-    <meta property="og:type" content="website">
+    @if($gsc)
+        <meta name="google-site-verification" content="{{ $gsc }}">
+    @endif
+
+    {{-- Open Graph — business-card preview --}}
+    <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:site_name" content="MEOWMATRIX">
-    <meta property="og:title" content="{{ $title }}">
-    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="{{ $seo['og_title'] ?? $title }}">
+    <meta property="og:description" content="{{ $seo['og_description'] ?? $description }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $seo['og_image_alt'] ?? $siteName }}">
+
+    {{-- Twitter card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $title }}">
-    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="twitter:title" content="{{ $seo['og_title'] ?? $title }}">
+    <meta name="twitter:description" content="{{ $seo['og_description'] ?? $description }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
+
     <link rel="icon" href="/images/badger-logo.png" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
+
     <script type="application/ld+json">
         {!! json_encode([
             '@'.'context' => 'https://schema.org',
             '@'.'type' => 'Organization',
-            'name' => 'MEOWMATRIX',
+            'name' => $siteName,
+            'legalName' => $siteName,
             'url' => site_url('/'),
             'email' => config('meowmatrix.contact_email'),
             'logo' => site_url('/images/badger-logo.png'),
+            'image' => site_url('/images/og-default.png'),
+            'description' => 'Ukrainian product studio helping European teams ship websites, platforms and growth-ready applications.',
+            'areaServed' => ['EU', 'EEA', 'United Kingdom'],
             'sameAs' => array_values(array_filter([
                 config('meowmatrix.instagram_url'),
                 config('meowmatrix.telegram_manager'),
                 config('meowmatrix.digital_url'),
             ])),
+            'contactPoint' => [[
+                '@'.'type' => 'ContactPoint',
+                'contactType' => 'sales',
+                'email' => config('meowmatrix.contact_email'),
+                'availableLanguage' => ['English', 'Ukrainian'],
+            ]],
         ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}
     </script>
+    @isset($breadcrumbs)
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@'.'context' => 'https://schema.org',
+                '@'.'type' => 'BreadcrumbList',
+                'itemListElement' => collect($breadcrumbs)->values()->map(fn ($crumb, $i) => [
+                    '@'.'type' => 'ListItem',
+                    'position' => $i + 1,
+                    'name' => $crumb['label'],
+                    'item' => $crumb['url'] ?? null,
+                ])->all(),
+            ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}
+        </script>
+    @endisset
 </head>
-<body class="flex min-h-screen flex-col text-ink-950">
+<body class="flex min-h-screen flex-col">
     @include('partials.site-header')
     <main class="flex-1">
         @yield('content')

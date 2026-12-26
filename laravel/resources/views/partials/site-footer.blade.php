@@ -7,7 +7,7 @@
             <p class="mt-5 max-w-md text-sm leading-relaxed text-mist-300">
                 Ukrainian product studio working with clients across Europe. Strategy, design and engineering in one orbit.
             </p>
-            <p class="mt-4 text-sm text-ink-950">
+            <p class="mt-4 text-sm text-mist-100">
                 <a class="font-medium hover:text-accent" href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a>
             </p>
         </div>
@@ -16,6 +16,7 @@
             <ul class="space-y-2 text-sm text-mist-300">
                 <li><a class="hover:text-accent" href="{{ route('services.index') }}">Services</a></li>
                 <li><a class="hover:text-accent" href="{{ route('cases.index') }}">Cases</a></li>
+                <li><a class="hover:text-accent" href="{{ route('blog.index') }}">Blog</a></li>
                 <li><a class="hover:text-accent" href="{{ route('team.index') }}">Team</a></li>
                 <li><a class="hover:text-accent" href="{{ route('how-we-work') }}">How we work</a></li>
                 <li><a class="hover:text-accent" href="{{ route('brief') }}">Project brief</a></li>

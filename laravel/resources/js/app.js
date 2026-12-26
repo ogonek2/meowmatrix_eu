@@ -56,6 +56,10 @@ function initConsultationModal() {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
         document.body.style.overflow = 'hidden';
+        const email = modal.querySelector('#c-email');
+        if (email instanceof HTMLElement) {
+            window.setTimeout(() => email.focus(), 40);
+        }
     };
     const close = () => {
         modal.classList.add('hidden');
@@ -69,7 +73,7 @@ function initConsultationModal() {
         if (e.target === modal) close();
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape' && ! modal.classList.contains('hidden')) close();
     });
 }
 

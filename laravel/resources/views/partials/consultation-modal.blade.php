@@ -1,55 +1,40 @@
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/45 p-4 backdrop-blur-sm" data-consult-modal>
-    <div class="panel w-full max-w-lg" role="dialog" aria-modal="true" aria-labelledby="consult-title">
-        <div class="mb-4 flex items-start justify-between gap-4">
-            <div>
-                <p class="eyebrow">Consultation</p>
-                <h2 id="consult-title" class="mt-2 text-2xl font-extrabold tracking-tight text-ink-950">Book a 20-minute intro call</h2>
-            </div>
-            <button type="button" class="text-mist-300 hover:text-ink-950" data-consult-close aria-label="Close">✕</button>
+<div
+    class="consult-overlay fixed inset-0 z-50 hidden"
+    data-consult-modal
+>
+    <div
+        class="consult-dialog panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consult-title"
+    >
+        <div class="consult-dialog-head">
+            <h2 id="consult-title" class="consult-title">Contact us</h2>
+            <button type="button" class="consult-close" data-consult-close aria-label="Close">✕</button>
         </div>
-        <form action="{{ route('consultation.store') }}" method="post" data-ajax-form class="space-y-3">
+
+        <form action="{{ route('consultation.store') }}" method="post" data-ajax-form class="consult-form">
             @csrf
             <input type="hidden" name="page_url" value="{{ url()->current() }}">
+            <input type="hidden" name="consent_privacy" value="1">
             <div class="hidden" aria-hidden="true">
                 <label>Website URL<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label>
                 <label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label>
             </div>
-            <div>
-                <label class="mb-1 block text-sm font-medium text-ink-950" for="c-name">Name *</label>
-                <input id="c-name" name="name" required class="site-input" maxlength="120">
-            </div>
-            <div>
-                <label class="mb-1 block text-sm font-medium text-ink-950" for="c-email">Email *</label>
-                <input id="c-email" type="email" name="email" required class="site-input" maxlength="190">
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-                <div>
-                    <label class="mb-1 block text-sm font-medium text-ink-950" for="c-phone">Phone</label>
-                    <input id="c-phone" name="phone" class="site-input" maxlength="60">
-                </div>
-                <div>
-                    <label class="mb-1 block text-sm font-medium text-ink-950" for="c-company">Company</label>
-                    <input id="c-company" name="company" class="site-input" maxlength="190">
-                </div>
-            </div>
-            <div>
-                <label class="mb-1 block text-sm font-medium text-ink-950" for="c-interest">Interest</label>
-                <input id="c-interest" name="interest" class="site-input" maxlength="190" placeholder="E-commerce, SaaS, redesign…">
-            </div>
-            <div>
-                <label class="mb-1 block text-sm font-medium text-ink-950" for="c-message">Message</label>
-                <textarea id="c-message" name="message" rows="3" class="site-input" maxlength="5000"></textarea>
-            </div>
-            <label class="flex items-start gap-2 text-sm text-mist-300">
-                <input type="checkbox" name="consent_privacy" value="1" required class="mt-1 accent-[var(--color-accent)]">
-                <span>I agree to the processing of my data as described in the <a href="{{ route('privacy') }}" class="text-accent underline">privacy policy</a>. *</span>
-            </label>
-            <label class="flex items-start gap-2 text-sm text-mist-300">
-                <input type="checkbox" name="consent_marketing" value="1" class="mt-1 accent-[var(--color-accent)]">
-                <span>Optional: send me occasional product updates by email.</span>
-            </label>
-            <p class="text-sm" data-form-status></p>
-            <button type="submit" class="btn-primary w-full">Send request</button>
+
+            <label class="consult-label" for="c-email">Email</label>
+            <input id="c-email" type="email" name="email" required autocomplete="email" inputmode="email" class="site-input consult-input" maxlength="190" placeholder="you@company.com">
+
+            <label class="consult-label" for="c-message">Message <span class="consult-optional">(optional)</span></label>
+            <textarea id="c-message" name="message" rows="2" class="site-input consult-input consult-message" maxlength="1000" placeholder="What should we help with?"></textarea>
+
+            <p class="consult-legal">
+                By sending, you agree to our
+                <a href="{{ route('privacy') }}" class="text-accent underline">privacy policy</a>.
+            </p>
+
+            <p class="consult-status text-sm" data-form-status></p>
+            <button type="submit" class="btn-primary consult-btn consult-submit">Send</button>
         </form>
     </div>
 </div>

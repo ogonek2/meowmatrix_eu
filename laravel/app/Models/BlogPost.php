@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+class BlogPost extends Model
+{
+    protected $fillable = [
+        'source_key',
+        'blog_category_id',
+        'title',
+        'slug',
+        'excerpt',
+        'content',
+        'author',
+        'image',
+        'og_image',
+        'is_featured',
+        'is_active',
+        'sort_order',
+        'published_at',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'seeded',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_featured' => 'boolean',
+            'is_active' => 'boolean',
+            'seeded' => 'boolean',
+            'published_at' => 'datetime',
+        ];
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(BlogCategory::class, 'blog_category_id');
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(BlogTag::class, 'blog_post_tag');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->active()
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now());
+    }
+
+    public function scopeOrdered($query)
+    {
+        return $query->orderByDesc('published_at')->orderBy('sort_order')->orderBy('title');
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function imageUrl(): ?string
+    {
+        return media_public_url($this->image);
+    }
+
+    public function ogImageUrl(): ?string
+    {
+        return media_public_url($this->og_image) ?: $this->imageUrl();
+    }
+}

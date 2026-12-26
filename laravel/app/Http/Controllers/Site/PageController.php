@@ -23,8 +23,12 @@ class PageController extends Controller
     {
         return view('site.pages.faq', [
             'faqs' => Faq::query()->active()->ordered()->get(),
+            'breadcrumbs' => [
+                ['label' => 'Home', 'url' => route('home')],
+                ['label' => 'FAQ', 'url' => route('faq')],
+            ],
             'seo' => [
-                'title' => 'FAQ | MEOWMATRIX',
+                'title' => 'FAQ | Working with a Ukrainian Studio from Europe',
                 'description' => 'Answers about our stack, process, timelines, and how we work with European product teams.',
                 'canonical' => '/faq',
             ],

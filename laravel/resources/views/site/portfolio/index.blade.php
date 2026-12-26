@@ -2,6 +2,7 @@
 
 @section('content')
 <section class="container-page py-14 md:py-20">
+    @include('partials.breadcrumbs')
     <p class="eyebrow">Portfolio</p>
     <h1 class="display mt-4">Case studies</h1>
     <p class="lede mt-6">Real projects — not invented stats. Selected work across commerce, platforms and brand experiences.</p>

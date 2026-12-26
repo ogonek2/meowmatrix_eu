@@ -18,10 +18,8 @@ class FormSubmissionTest extends TestCase
         ]);
 
         $response = $this->postJson('/consultation', [
-            'name' => 'Alex Example',
             'email' => 'alex@example.com',
-            'company' => 'Acme',
-            'message' => 'Hello',
+            'message' => 'Hello from Europe',
             'consent_privacy' => '1',
         ]);
 
@@ -30,15 +28,26 @@ class FormSubmissionTest extends TestCase
         $this->assertDatabaseHas('form_submissions', [
             'type' => 'consultation',
             'email' => 'alex@example.com',
-            'name' => 'Alex Example',
+            'name' => 'alex',
             'is_spam' => 0,
         ]);
+    }
+
+    public function test_consultation_requires_email_and_privacy_consent(): void
+    {
+        $this->postJson('/consultation', [
+            'message' => 'No email',
+            'consent_privacy' => '1',
+        ])->assertStatus(422);
+
+        $this->postJson('/consultation', [
+            'email' => 'alex@example.com',
+        ])->assertStatus(422);
     }
 
     public function test_honeypot_marks_spam_but_returns_ok(): void
     {
         $response = $this->postJson('/consultation', [
-            'name' => 'Bot',
             'email' => 'bot@example.com',
             'consent_privacy' => '1',
             'website_url' => 'https://spam.example',

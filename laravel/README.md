@@ -6,11 +6,13 @@ The legacy Vue SPA remains in the repository root and is untouched. This app liv
 
 ## What this is
 
-- Public Blade site (SEO metadata, sitemap, canonical URLs, hreflang, real 404s, HTTPS/www redirects)
+- Public Blade site (SEO metadata, Open Graph / Twitter cards, Organization JSON-LD, sitemap, robots.txt, canonical URLs, hreflang, real 404s, HTTPS/www redirects)
+- Compact single-step contact modal (email + optional message) that fits small phone screens
 - GDPR cookie banner with equal Accept / Reject
 - Consultation + brief forms saved to the **EU database first**, then optional Telegram notify
-- Content CMS for services, portfolio/cases, team, testimonials, FAQ, media uploads, form inbox
+- Content CMS for services, portfolio/cases, blog, team, testimonials, FAQ, media uploads, form inbox
 - Separate SQLite or MySQL database — **not** the shared `hp531495_meowmatrix` CRM/digital DB
+- English keyword map: `docs/seo-keyword-map.md`
 
 ## Requirements
 
@@ -84,12 +86,13 @@ npm ci && npm run build
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional form notifications |
 | `SITE_URL` / `CANONICAL_HOST` | Canonical SEO URLs |
 | `GA_MEASUREMENT_ID` | Optional; only after cookie Accept |
+| `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML meta token |
 
 Never commit real secrets. Never deploy `.env` inside a publicly reachable folder other than values loaded by PHP.
 
 ## Content seeding
 
-Seed JSON lives in `database/seeders/data/`. Services were imported once from the public CRM API (`/api/v1/services`), translated to English, and stored with `source_key` values like `crm-service-86`.
+Seed JSON lives in `database/seeders/data/`. Services were imported once from the public CRM API (`/api/v1/services`), translated to English, and stored with `source_key` values like `crm-service-86`. Blog posts are additive English imports (`blog-posts-en.json`, `source_key` like `crm-blog-7`) with local media copies when reachable.
 
 Re-running seeders **inserts missing rows only** and does not overwrite admin edits.
 

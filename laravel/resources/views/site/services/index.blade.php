@@ -2,6 +2,7 @@
 
 @section('content')
 <section class="container-page py-14 md:py-20">
+    @include('partials.breadcrumbs')
     <p class="eyebrow">Services</p>
     <h1 class="display mt-4 max-w-4xl">From first idea to a <span class="display-accent">live, fast website</span></h1>
     <p class="lede mt-6">E-commerce, platforms, full-stack delivery, UX, and growth support — scoped for European product teams.</p>
@@ -19,7 +20,7 @@
                         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                             {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
                         </p>
-                        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ink-950 md:text-3xl">
+                        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
                             <a class="hover:text-accent" href="{{ route('services.show', $service->slug) }}">{{ $service->title }}</a>
                         </h2>
                         <p class="mt-3 text-mist-300">{{ strip_tags($service->lead ?: $service->description) }}</p>

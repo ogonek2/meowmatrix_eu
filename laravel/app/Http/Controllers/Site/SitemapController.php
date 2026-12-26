@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
 use App\Models\Portfolio;
 use App\Models\Service;
 use App\Models\TeamMember;
@@ -16,6 +17,7 @@ class SitemapController extends Controller
             ['loc' => site_url('/'), 'priority' => '1.0'],
             ['loc' => site_url('/services'), 'priority' => '0.9'],
             ['loc' => site_url('/cases'), 'priority' => '0.8'],
+            ['loc' => site_url('/blog'), 'priority' => '0.8'],
             ['loc' => site_url('/team'), 'priority' => '0.7'],
             ['loc' => site_url('/how-we-work'), 'priority' => '0.7'],
             ['loc' => site_url('/brief'), 'priority' => '0.7'],
@@ -48,6 +50,14 @@ class SitemapController extends Controller
                 'loc' => site_url('/cases/'.$case->slug),
                 'lastmod' => optional($case->updated_at)->toAtomString(),
                 'priority' => '0.7',
+            ];
+        }
+
+        foreach (BlogPost::query()->published()->ordered()->get() as $post) {
+            $urls[] = [
+                'loc' => site_url('/blog/'.$post->slug),
+                'lastmod' => optional($post->updated_at)->toAtomString(),
+                'priority' => '0.6',
             ];
         }
 

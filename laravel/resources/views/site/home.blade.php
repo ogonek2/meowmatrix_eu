@@ -75,12 +75,12 @@
                         <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                             {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
                         </span>
-                        <span class="mt-2 block text-xl font-extrabold tracking-tight text-ink-950 group-hover:text-accent">{{ $service->title }}</span>
+                        <span class="mt-2 block text-xl font-extrabold tracking-tight text-white group-hover:text-accent">{{ $service->title }}</span>
                         <span class="mt-2 block text-sm leading-relaxed text-mist-300">
                             {{ \Illuminate\Support\Str::limit(strip_tags($service->lead ?: $service->description), 140) }}
                         </span>
                         @if($service->children->isNotEmpty())
-                            <span class="mt-3 block text-xs font-medium text-ink-950/55">{{ $service->children->count() }} related offers</span>
+                            <span class="mt-3 block text-xs font-medium text-mist-300">{{ $service->children->count() }} related offers</span>
                         @endif
                     </span>
                 </a>
@@ -119,8 +119,35 @@
 </section>
 @endif
 
+@if(($posts ?? collect())->isNotEmpty())
 <section class="section-glass py-16 md:py-20">
-    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+    <div class="container-page">
+        <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="eyebrow">Blog</p>
+                <h2 class="section-title mt-4">Latest insights</h2>
+                <p class="lede mt-4">UX, SEO and architecture notes for European product teams.</p>
+            </div>
+            <a href="{{ route('blog.index') }}" class="btn-ghost shrink-0">All articles</a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach($posts as $post)
+                <a href="{{ route('blog.show', $post->slug) }}" class="panel group block transition hover:shadow-[8px_8px_0_0_var(--color-accent)]">
+                    @if($post->imageUrl())
+                        <img src="{{ $post->imageUrl() }}" alt="" class="mb-4 aspect-[16/10] w-full object-cover" loading="lazy" style="border:2px solid #000">
+                    @endif
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{{ $post->category?->name ?? 'Article' }}</p>
+                    <h3 class="mt-2 text-lg font-bold text-white group-hover:text-accent">{{ $post->title }}</h3>
+                    <p class="mt-2 text-sm text-mist-300">{{ \Illuminate\Support\Str::limit(strip_tags($post->excerpt ?: $post->content), 110) }}</p>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<section class="container-page py-16 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
             <p class="eyebrow">Stack</p>
             <h2 class="section-title mt-4">Why Laravel + Vue.js</h2>
@@ -131,7 +158,7 @@
         </div>
         <div class="flex flex-wrap gap-3">
             @foreach(['Laravel','Vue 3','React','Next.js','Nuxt','Automation','Admin / CMS'] as $tag)
-                <span class="glass rounded-full px-4 py-2 text-sm font-medium text-ink-950">{{ $tag }}</span>
+                <span class="border-2 border-black bg-ink-900 px-4 py-2 text-sm font-medium text-mist-100 shadow-[3px_3px_0_0_#000]">{{ $tag }}</span>
             @endforeach
         </div>
     </div>
@@ -144,9 +171,9 @@
     <div class="mt-10 grid gap-5 md:grid-cols-2">
         @foreach($testimonials as $item)
             <blockquote class="panel">
-                <p class="text-base leading-relaxed text-ink-950">“{{ $item->content }}”</p>
+                <p class="text-base leading-relaxed text-mist-100">“{{ $item->content }}”</p>
                 <footer class="mt-5">
-                    <p class="font-semibold text-ink-950">{{ $item->client_name }}</p>
+                    <p class="font-semibold text-white">{{ $item->client_name }}</p>
                     <p class="text-sm text-mist-300">
                         {{ collect([$item->client_position, $item->client_company])->filter()->implode(' · ') }}
                     </p>
@@ -175,7 +202,7 @@
                     @else
                         <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-mist-200 text-xl font-extrabold text-accent">{{ \Illuminate\Support\Str::substr($member->name, 0, 1) }}</div>
                     @endif
-                    <h3 class="mt-4 font-extrabold text-ink-950">{{ $member->name }}</h3>
+                    <h3 class="mt-4 font-extrabold text-white">{{ $member->name }}</h3>
                     <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">{{ $member->role }}</p>
                 </a>
             @endforeach
@@ -196,7 +223,7 @@
     <div class="space-y-3">
         @foreach($faqs as $faq)
             <details class="panel group">
-                <summary class="cursor-pointer list-none font-semibold text-ink-950">{{ $faq->question }}</summary>
+                <summary class="cursor-pointer list-none font-semibold text-white">{{ $faq->question }}</summary>
                 <div class="prose-site mt-3 max-w-none text-sm">{!! $faq->answer !!}</div>
             </details>
         @endforeach
@@ -205,15 +232,34 @@
 @endif
 
 <section class="container-page py-16 md:py-20">
-    <div class="glass-strong overflow-hidden rounded-[1.75rem] px-8 py-10 md:flex md:items-center md:justify-between md:gap-8 md:px-12 md:py-14">
+    <div class="cta-band">
         <div>
-            <h2 class="text-3xl font-extrabold tracking-tight text-ink-950 md:text-4xl">Request a free consultation</h2>
+            <h2 class="section-title">Request a free consultation</h2>
             <p class="mt-3 max-w-xl text-mist-300">Tell us about your product — or start with a structured brief.</p>
         </div>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row md:mt-0">
-            <button type="button" class="btn-primary" data-consult-open>Book a call</button>
+            <button type="button" class="btn-primary" data-consult-open>Contact us</button>
             <a href="{{ route('brief') }}" class="btn-ghost">Open project brief</a>
         </div>
     </div>
 </section>
+
+@push('head')
+@if($faqs->isNotEmpty())
+<script type="application/ld+json">
+{!! json_encode([
+    '@'.'context' => 'https://schema.org',
+    '@'.'type' => 'FAQPage',
+    'mainEntity' => $faqs->map(fn ($f) => [
+        '@'.'type' => 'Question',
+        'name' => $f->question,
+        'acceptedAnswer' => [
+            '@'.'type' => 'Answer',
+            'text' => trim(strip_tags($f->answer)),
+        ],
+    ])->values()->all(),
+], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}
+</script>
+@endif
+@endpush
 @endsection

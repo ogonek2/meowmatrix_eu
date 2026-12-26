@@ -2,6 +2,7 @@
 
 @section('content')
 <section class="container-page py-14 md:py-18">
+    @include('partials.breadcrumbs')
     <p class="eyebrow">{{ $item->category ?: 'Case study' }}</p>
     <h1 class="display mt-4 max-w-4xl">{{ $item->title }}</h1>
     @if($item->client_name)
@@ -12,21 +13,21 @@
 
 @if($item->imageUrl())
 <section class="container-page pb-10">
-    <img src="{{ $item->imageUrl() }}" alt="" class="w-full rounded-[1.5rem] object-cover">
+    <img src="{{ $item->imageUrl() }}" alt="" class="w-full object-cover" style="border:2px solid #000; box-shadow:6px 6px 0 0 #000">
 </section>
 @endif
 
-<section class="container-page grid gap-10 pb-20 lg:grid-cols-[1.4fr_0.8fr]">
+<section class="container-page grid gap-10 pb-12 lg:grid-cols-[1.4fr_0.8fr]">
     <div class="prose-site max-w-none">
         @if($item->content)
             {!! $item->content !!}
         @endif
         @if($item->challenges)
-            <h2 class="text-2xl font-extrabold text-ink-950">Challenge</h2>
+            <h2 class="text-2xl">Challenge</h2>
             <p>{{ $item->challenges }}</p>
         @endif
         @if($item->solutions)
-            <h2 class="text-2xl font-extrabold text-ink-950">Solution</h2>
+            <h2 class="text-2xl">Solution</h2>
             <p>{{ $item->solutions }}</p>
         @endif
     </div>
@@ -36,7 +37,7 @@
                 <p class="eyebrow">Technologies</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     @foreach($item->technologies as $tech)
-                        <span class="rounded-full border border-ink-950/10 bg-white px-3 py-1 text-xs font-medium">{{ $tech }}</span>
+                        <span class="border-2 border-black bg-ink-900 px-3 py-1 text-xs font-medium text-mist-100">{{ $tech }}</span>
                     @endforeach
                 </div>
             </div>
@@ -47,4 +48,11 @@
         <button type="button" class="btn-primary w-full" data-consult-open>Start a similar project</button>
     </aside>
 </section>
+
+@include('partials.faq-section', ['faqs' => $faqs, 'faqHeading' => 'Before a similar project'])
+@include('partials.related-content', [
+    'relatedServices' => $relatedServices,
+    'relatedCases' => $related,
+    'relatedPosts' => $relatedPosts,
+])
 @endsection

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
 use App\Models\Faq;
 use App\Models\FormSubmission;
 use App\Models\Portfolio;
@@ -19,6 +20,7 @@ class DashboardController extends Controller
             'stats' => [
                 'services' => Service::query()->count(),
                 'portfolio' => Portfolio::query()->count(),
+                'blog_posts' => BlogPost::query()->count(),
                 'team' => TeamMember::query()->count(),
                 'testimonials' => Testimonial::query()->count(),
                 'faqs' => Faq::query()->count(),

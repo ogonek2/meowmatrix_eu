@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\BlogCategory;
+use App\Models\BlogPost;
 use App\Models\Faq;
 use App\Models\Portfolio;
 use App\Models\Service;
@@ -58,26 +60,56 @@ class SitePagesTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('/')->assertOk()->assertSee('MEOWMATRIX')->assertSee('Website development');
+        $category = BlogCategory::query()->create([
+            'source_key' => 'test-blog-cat-1',
+            'name' => 'Web Development',
+            'slug' => 'web-development',
+            'is_active' => true,
+        ]);
+
+        BlogPost::query()->create([
+            'source_key' => 'test-blog-1',
+            'blog_category_id' => $category->id,
+            'title' => 'How SEO supports European startups',
+            'slug' => 'how-seo-supports-european-startups',
+            'excerpt' => 'Practical SEO foundations for EU launches.',
+            'content' => '<h2>Start with structure</h2><p>Clean HTML and clear intent help Google index your product site.</p>',
+            'author' => 'MEOWMATRIX Team',
+            'is_active' => true,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get('/')->assertOk()->assertSee('MEOWMATRIX')->assertSee('Website development')->assertSee('How SEO supports European startups');
         $this->get('/services')->assertOk()->assertSee('Website development');
-        $this->get('/services/website-development')->assertOk();
+        $this->get('/services/website-development')->assertOk()->assertSee('FAQPage');
         $this->get('/cases')->assertOk()->assertSee('Stichting VOLYA');
-        $this->get('/cases/stichting-volya')->assertOk();
+        $this->get('/cases/stichting-volya')->assertOk()->assertSee('BreadcrumbList');
+        $this->get('/blog')->assertOk()->assertSee('How SEO supports European startups');
+        $this->get('/blog/how-seo-supports-european-startups')->assertOk()->assertSee('BlogPosting');
         $this->get('/team')->assertOk()->assertSee('Ada Lovelace');
         $this->get('/team/ada-lovelace')->assertOk();
         $this->get('/how-we-work')->assertOk();
         $this->get('/brief')->assertOk();
         $this->get('/faq')->assertOk()->assertSee('Do you work with EU clients?');
         $this->get('/privacy-policy')->assertOk();
-        $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
+        $sitemap = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml');
+        $sitemap->assertSee('blog/how-seo-supports-european-startups', false);
+        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
         $this->get('/does-not-exist-xyz')->assertNotFound();
+    }
+
+    public function test_google_site_verification_meta_when_configured(): void
+    {
+        config(['meowmatrix.google_site_verification' => 'test-gsc-token']);
+
+        $this->get('/')->assertOk()->assertSee('name="google-site-verification"', false)->assertSee('test-gsc-token');
     }
 
     public function test_pages_do_not_contain_cyrillic(): void
     {
         $this->seed();
 
-        foreach (['/', '/services', '/cases', '/team', '/faq', '/how-we-work'] as $path) {
+        foreach (['/', '/services', '/cases', '/blog', '/team', '/faq', '/how-we-work'] as $path) {
             $html = $this->get($path)->assertOk()->getContent();
             $this->assertDoesNotMatchRegularExpression('/[\x{0400}-\x{04FF}]/u', $html, $path);
         }
