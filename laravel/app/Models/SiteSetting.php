@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
+
+class SiteSetting extends Model
+{
+    protected $fillable = ['key', 'value'];
+
+    protected function casts(): array
+    {
+        return [
+            'value' => 'array',
+        ];
+    }
+
+    public static function getValue(string $key, mixed $default = null): mixed
+    {
+        $settings = Cache::remember('site_settings_map', 300, function () {
+            return static::query()->pluck('value', 'key')->all();
+        });
+
+        return $settings[$key] ?? $default;
+    }
+
+    public static function putValue(string $key, mixed $value): void
+    {
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+        Cache::forget('site_settings_map');
+    }
+}

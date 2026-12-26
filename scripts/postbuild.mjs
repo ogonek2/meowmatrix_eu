@@ -31,9 +31,8 @@ const apiDist = path.join(dist, 'api')
 resetTarget(apiDist)
 copyIfExists(apiSrc, apiDist)
 
-// 2) Copy deploy config examples
-copyIfExists(path.join(root, '.env.example'), path.join(dist, '.env.example'))
-copyIfExists(path.join(root, '.env'), path.join(dist, '.env'))
+// 2) Do NOT copy .env or .env.example into the public dist folder.
+// Secrets and example env files must never be web-accessible.
 
 // 3) Prepare storage directories required by backend
 const storageDist = path.join(dist, 'storage')

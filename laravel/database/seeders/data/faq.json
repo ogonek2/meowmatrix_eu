@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "source_key": "crm-faq-1",
+      "question": "Which technologies do you specialise in?",
+      "answer": "<p>We build with modern stacks that stay maintainable — from marketing sites to complex platforms.</p><p>On the backend we primarily use Laravel. On the frontend we use Vue, React, Next.js or Nuxt depending on SEO and product needs.</p>",
+      "sort_order": 0,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-7",
+      "question": "How long does a typical project take?",
+      "answer": "<p>Timelines depend on scope. A focused landing or corporate site can ship in weeks; custom e-commerce or portals usually take a few months with clear milestones.</p>",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-2",
+      "question": "Do you work with clients outside Ukraine?",
+      "answer": "<p>Yes. We are a Ukrainian team working with clients across Europe — remote collaboration, English communication, and EU-friendly commercial processes.</p>",
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-8",
+      "question": "How do you estimate a project?",
+      "answer": "<p>We start with discovery: goals, constraints and must-have scope. You receive a transparent estimate with assumptions, milestones and what is out of scope.</p>",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-3",
+      "question": "Can you take over an existing product?",
+      "answer": "<p>Yes. We audit the codebase, hosting and risks, then propose stabilisation and an iteration plan before larger feature work.</p>",
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-9",
+      "question": "Do you provide support after launch?",
+      "answer": "<p>Yes — maintenance, performance, SEO and iterative product work on retainer or project basis.</p>",
+      "sort_order": 5,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-4",
+      "question": "How do payments work for European clients?",
+      "answer": "<p>We agree commercial terms in writing before kickoff. Invoices and payment methods are confirmed per contract.</p>",
+      "sort_order": 6,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-faq-10",
+      "question": "What do you need to start?",
+      "answer": "<p>A short brief is enough: goals, audience, references, constraints and timeline. You can use our online brief or book an intro call.</p>",
+      "sort_order": 7,
+      "is_active": true
+    }
+  ]
+}

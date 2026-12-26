@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "source_key": "crm-testimonial-12",
+      "client_name": "Maksym",
+      "client_position": null,
+      "client_company": null,
+      "content": "I ordered a website for stretch ceilings. I liked the result. We had some disagreements about prepayment, but that came from a cautious attitude toward money — and it's important to understand that the specialist invests time and effort into the work. Overall I'm satisfied.",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 0,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-testimonial-11",
+      "client_name": "Yurii",
+      "client_position": null,
+      "client_company": null,
+      "content": "Good morning! I ordered a construction website. They delivered a strong interface on a tight timeline. I am satisfied. I recommend them.",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-testimonial-10",
+      "client_name": "Vladimir Okon",
+      "client_position": null,
+      "client_company": null,
+      "content": "Dear website developers — sincere thanks for your work and care in creating my blog. Thank you for the quality and attention to detail.",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-testimonial-9",
+      "client_name": "Denys Kochurka",
+      "client_position": null,
+      "client_company": null,
+      "content": "Strong specialists for fair money. They built our site — it is optimised and responds quickly. We are happy with the work.",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-testimonial-8",
+      "client_name": "Svitlana",
+      "client_position": null,
+      "client_company": null,
+      "content": "Excellent specialists. I ordered an online store for household appliances. They provided clear consultation and delivered quality work.",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "source_key": "crm-testimonial-7",
+      "client_name": "Denys Nasinnyk",
+      "client_position": null,
+      "client_company": null,
+      "content": "We have been collaborating for several months and are very satisfied!",
+      "rating": 5,
+      "avatar_url": null,
+      "sort_order": 5,
+      "is_active": true
+    }
+  ]
+}

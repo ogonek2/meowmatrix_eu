@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers\Site;
+
+use App\Http\Controllers\Controller;
+use App\Services\FormSubmissionService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class ConsultationController extends Controller
+{
+    public function __construct(private FormSubmissionService $forms) {}
+
+    public function store(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190'],
+            'phone' => ['nullable', 'string', 'max:60'],
+            'company' => ['nullable', 'string', 'max:190'],
+            'interest' => ['nullable', 'string', 'max:190'],
+            'message' => ['nullable', 'string', 'max:5000'],
+            'consent_privacy' => ['accepted'],
+            'consent_marketing' => ['nullable', 'boolean'],
+            'page_url' => ['nullable', 'string', 'max:500'],
+            'website_url' => ['nullable', 'string', 'max:200'],
+            'fax_number' => ['nullable', 'string', 'max:200'],
+        ]);
+
+        $spam = $this->forms->honeypotTriggered($data);
+        $this->forms->store('consultation', $data, $request, $spam, $spam ? 'honeypot' : null);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Thanks — we received your request and will reply shortly.',
+        ]);
+    }
+}

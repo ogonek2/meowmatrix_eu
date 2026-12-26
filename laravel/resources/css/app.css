@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('/fonts/manrope-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url('/fonts/manrope-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url('/fonts/manrope-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url('/fonts/manrope-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-ink-950: #05070b;
+    --color-ink-900: #0b1220;
+    --color-ink-800: #121a2b;
+    --color-ink-700: #1b2438;
+    --color-mist-100: #e8eef7;
+    --color-mist-200: #d5e0ef;
+    --color-mist-300: #b7c7dc;
+    --color-sky-400: #38bdf8;
+    --color-sky-500: #0ea5e9;
+    --color-cyan-400: #22d3ee;
+    --color-accent: #0ea5e9;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-ink-950 text-mist-100 antialiased font-sans;
+        background-image:
+            radial-gradient(1200px 600px at 10% -10%, rgba(14, 165, 233, 0.18), transparent 60%),
+            radial-gradient(900px 500px at 90% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
+            linear-gradient(180deg, #05070b 0%, #0b1220 40%, #05070b 100%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background: rgba(14, 165, 233, 0.35);
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+    }
+
+    .eyebrow {
+        @apply font-mono text-xs uppercase tracking-[0.22em] text-sky-400;
+    }
+
+    .display {
+        @apply font-sans text-4xl font-semibold tracking-tight text-white md:text-6xl lg:text-7xl;
+        line-height: 1.05;
+    }
+
+    .section-title {
+        @apply font-sans text-3xl font-semibold tracking-tight text-white md:text-5xl;
+        line-height: 1.1;
+    }
+
+    .lede {
+        @apply max-w-2xl text-base leading-relaxed text-mist-300 md:text-lg;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-md bg-sky-500 px-6 py-3 text-sm font-semibold text-ink-950 transition;
+        @apply hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-md border border-mist-300/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition;
+        @apply hover:border-sky-400/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400;
+    }
+
+    .panel {
+        @apply rounded-2xl border border-white/10 bg-ink-900/70 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur;
+    }
+
+    .panel-light {
+        @apply rounded-2xl border border-ink-900/10 bg-mist-100 text-ink-900 p-6;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-mist-300 transition hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply text-sky-400;
+    }
+
+    .marquee {
+        @apply relative overflow-hidden border-y border-white/10 bg-ink-900/80 py-4;
+    }
+
+    .marquee-track {
+        @apply flex w-max gap-16 whitespace-nowrap font-mono text-2xl uppercase tracking-[0.2em] text-white/80 md:text-5xl;
+        animation: marquee 28s linear infinite;
+    }
+
+    .fade-up {
+        animation: fade-up 0.8s ease both;
+    }
+
+    .fade-up-delay {
+        animation: fade-up 0.9s ease both;
+        animation-delay: 0.12s;
+    }
+
+    .admin-shell {
+        @apply min-h-screen bg-slate-100 text-slate-900;
+    }
+
+    .admin-nav a {
+        @apply block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-200;
+    }
+
+    .admin-input {
+        @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm;
+    }
+
+    .admin-label {
+        @apply mb-1 block text-sm font-medium text-slate-700;
+    }
+
+    .admin-btn {
+        @apply inline-flex items-center rounded-md bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500;
+    }
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .fade-up,
+    .fade-up-delay {
+        animation: none !important;
+    }
+}
