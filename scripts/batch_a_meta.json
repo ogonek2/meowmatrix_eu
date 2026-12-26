@@ -1,0 +1,260 @@
+{
+  "pl": {
+    "crm-blog-7": {
+      "title": "Jak zbudować stronę, która sprzedaje: psychologia użytkownika, UX i struktura",
+      "excerpt": "Jak stworzyć stronę, która realnie pozyskuje klientów i podnosi sprzedaż? Omawiamy psychologię zachowań, strukturę sprzyjającą konwersji, zasady UX/UI, CTA, dowód społeczny i szybkość — oraz to, co buduje zaufanie i zamienia zwykłą witrynę w narzędzie wzrostu.",
+      "meta_title": "Strona, która sprzedaje: psychologia UX i struktura konwersji",
+      "meta_description": "Jak zbudować stronę przyciągającą klientów: psychologia użytkownika, struktura konwersji, UX/UI, CTA, social proof i szybkość — dla zespołów B2B w Europie."
+    },
+    "crm-blog-8": {
+      "title": "Czym jest Laravel, dlaczego go używamy i dlaczego pasuje do e-commerce",
+      "excerpt": "Laravel to jeden z najpopularniejszych frameworków PHP dla nowoczesnych aplikacji, CRM i sklepów online. Wyjaśniamy, czym jest, jakie daje korzyści biznesowe i dlaczego sprawdza się w skalowalnym e-commerce.",
+      "meta_title": "Czym jest Laravel? Dlaczego pasuje do e-commerce i sklepów online",
+      "meta_description": "Laravel w aplikacjach webowych, CRM i sklepach: czym jest, zalety biznesowe i dlaczego to mocna opcja dla skalowalnej platformy e-commerce."
+    },
+    "crm-blog-9": {
+      "title": "Szczerość o terminach: dlaczego strony nie powstaje w tydzień",
+      "excerpt": "To pytania, które słyszymy najczęściej — i są uzasadnione. W świecie, który przyspiesza, chcesz efektów od razu. Gdy strona ma być narzędziem biznesowym, pośpiech prawie zawsze kosztem jest jakość.",
+      "meta_title": "Dlaczego dobrej strony nie zbudujesz w tydzień — realne terminy",
+      "meta_description": "Dlaczego solidnej strony nie da się dowieźć w 5–7 dni: prawdziwe etapy prac, typowe błędy i jak zbudować coś, co sprzedaje — nie tylko „jest w sieci”."
+    },
+    "crm-blog-12": {
+      "title": "Strony jednostronicowe (landingi): skuteczność bez przepalania budżetu",
+      "excerpt": "Gdy budżet jest napięty, a wyniki mają być „wczoraj”, landing wygląda idealnie. Tanie skróty odbijają się na konwersji — lecz skupiona jednostronicówka trafia w cel. Na starcie przystępny landing może być solidnym narzędziem do leadów.",
+      "meta_title": "Landingi: skuteczność bez zbędnych kosztów",
+      "meta_description": "Gdy budżet jest ograniczony, landing wydaje się idealny — ale kopiuj-wklej nie konwertuje. Kiedy skupiona strona jednostronicowa to właściwa inwestycja w leady i ruch płatny."
+    },
+    "crm-blog-10": {
+      "title": "Psychologia konwersji: co naprawdę skłania do kliknięcia „Kup”?",
+      "excerpt": "Analityka często ukrywa człowieka za każdym odbiciem. Liderzy budują zaufanie szybciej niż konkurencja — nawet jednostronicówka może sprzedawać na starcie, bo decyzja to szybkość, design i wyzwalacze psychologiczne.",
+      "meta_title": "Psychologia konwersji: co skłania klientów do zakupu",
+      "meta_description": "Poza analityką: szybkość, zaufanie, social proof i wzorce UX, które zamieniają odwiedzających w kupujących — dla europejskiego B2B i e-commerce."
+    },
+    "crm-blog-11": {
+      "title": "WordPress czy CMS na zamówienie: co się opłaca firmie w 2026?",
+      "excerpt": "Spór „WordPress czy custom?” często zaczyna się od ceny startowej. Po dekadzie dostaw widzieliśmy eksperymenty z szablonami zamieniające się w płatne gaszenie pożarów. Porównujemy koszt całkowity — bez faworyzowania jednego stosu.",
+      "meta_title": "WordPress vs CMS na zamówienie: co się opłaca w 2026",
+      "meta_description": "WordPress czy CMS na zamówienie: kiedy oszczędność na starcie staje się stratą długoterminową i dlaczego czysta architektura to ROI, nie fanaberia dewelopera."
+    },
+    "crm-blog-21": {
+      "title": "Czym jest SEO i jak je optymalizować",
+      "excerpt": "Po starcie produktu lub firmy pierwsze pytanie brzmi: skąd biorą się klienci. Płatne reklamy działają szybko, ale kosztują codziennie. SEO wolniej na początku, potem staje się kanałem bez stałego wydatku na ads.",
+      "meta_title": "Czym jest SEO i jak je optymalizować | MeowMatrix",
+      "meta_description": "SEO prosto wyjaśnione: czym jest, jak elementy się łączą i jak optymalizować stronę pod ruch organiczny."
+    },
+    "crm-blog-24": {
+      "title": "Szybkie efekty: dlaczego powstają jednostronicowe landingi",
+      "excerpt": "Sezonowy asortyment, dwutygodniowa promocja lub zupełnie nowa nisza — budowa wielkiego sklepu to błąd taktyczny. Zanim dopracujesz każdą sekcję, moment mija. Landingi służą szybkim testom i precyzyjnemu marketingowi.",
+      "meta_title": "Dlaczego jednostronicowe landingi mają sens | MeowMatrix",
+      "meta_description": "Kiedy jedna strona landingowa bije pełną witrynę przy szybkim starcie, ruchu płatnym i zbieraniu leadów."
+    },
+    "crm-blog-13": {
+      "title": "„Po co płacić, skoro strona działa?” Idealny kod też wymaga opieki",
+      "excerpt": "„Strona chodzi — po co support?” Rozprawiamy się z mitem. Prawdziwy przypadek: rezygnacja z ok. 400 USD miesięcznie na opiekę kosztowała 12 000 USD — i dlaczego produkty cyfrowe wymagają regularnej konserwacji.",
+      "meta_title": "Dlaczego strona potrzebuje supportu, gdy działa idealnie | MeowMatrix",
+      "meta_description": "Dlaczego dopracowana strona wymaga stałej opieki: aktualizacje, bezpieczeństwo, szybkość i lekcja za 12 000 USD z pominięcia utrzymania."
+    },
+    "crm-blog-40": {
+      "title": "Czym jest development headless? Cechy architektury i korzyści",
+      "excerpt": "Nowoczesny e-commerce wymaga elastyczności i szybkich doświadczeń. Development headless zmienia sposób dostarczania storefrontów i treści bez ograniczeń monolitu.",
+      "meta_title": "Czym jest development headless i jakie daje korzyści | MeowMatrix",
+      "meta_description": "Czym jest architektura headless, czym różni się od monolitów i kiedy zespoły wybierają ją przy skali i e-commerce."
+    },
+    "crm-blog-27": {
+      "title": "Czym jest API i jak działa? Digitalizacja prostym językiem",
+      "excerpt": "Jak agregatory taxi lub hoteli pokazują setki ofert w sekundę? Wybierasz datę, klikasz szukaj — ceny się pojawiają. Nikt nie wpisuje ich ręcznie. Mostem są API.",
+      "meta_title": "Czym jest API i jak działa | MeowMatrix",
+      "meta_description": "API prosto wyjaśnione: czym są, jak działają i dlaczego integracje są kluczem automatyzacji w nowoczesnym biznesie."
+    },
+    "crm-blog-41": {
+      "title": "Czym są domeny i za co odpowiadają",
+      "excerpt": "Planując rozwój online, pierwszy krok to własna przestrzeń w sieci. To fundament cyfrowej obecności firmy, która chce pozyskiwać klientów z internetu.",
+      "meta_title": "Czym jest domena strony i jak wybrać nazwę | MeowMatrix",
+      "meta_description": "Czym jest domena, jak działa DNS i dlaczego wybór nazwy jest kluczowy dla SEO i rozpoznawalności marki."
+    },
+    "crm-blog-39": {
+      "title": "Jak działają serwery i dlaczego każdy projekt ich potrzebuje",
+      "excerpt": "Każdy nowoczesny projekt cyfrowy zaczyna się od infrastruktury dostępnej 24/7. Jeśli planujesz nie tylko stronę, ale i aplikację mobilną, warto zrozumieć techniczną bazę, na której wszystko działa.",
+      "meta_title": "Jak działają serwery i dlaczego są potrzebne | MeowMatrix",
+      "meta_description": "Jak działają serwery, jakie typy infrastruktury istnieją i dlaczego niezawodny hosting jest krytyczny dla projektu online."
+    },
+    "crm-blog-32": {
+      "title": "Jak landingi wpływają na konwersję",
+      "excerpt": "Gdy firma włącza ruch płatny, oczekuje szybkiej sprzedaży i leadów. To logiczne. Ale kierowanie budżetu na ciężką stronę korporacyjną to najprostszy sposób, by zabić konwersję.",
+      "meta_title": "Jak landingi wpływają na konwersję | MeowMatrix",
+      "meta_description": "Dlaczego jedna skupiona strona często konwertuje lepiej niż rozbudowany serwis i co naprawdę napędza jej wyniki."
+    }
+  },
+  "nl": {
+    "crm-blog-7": {
+      "title": "Een website die verkoopt bouwen: gebruikerspsychologie, UX en structuur",
+      "excerpt": "Hoe maak je een site die echt klanten binnenhaalt en omzet verhoogt? We bekijken gedragspsychologie, een converterende structuur, UX/UI-principes, CTA’s, social proof en snelheid — en welke elementen vertrouwen en groei opleveren.",
+      "meta_title": "Website die verkoopt: UX-psychologie en converterende structuur",
+      "meta_description": "Een website die klanten en omzet oplevert: psychologie, structuur, UX/UI, CTA’s, social proof en snelheid — voor Europese B2B-teams."
+    },
+    "crm-blog-8": {
+      "title": "Wat is Laravel, waarom we het gebruiken en waarom het past bij e-commerce",
+      "excerpt": "Laravel is een van de meest gebruikte PHP-frameworks voor moderne webapps, CRM en webshops. We leggen uit wat het is, welke bedrijfsvoordelen het biedt en waarom het sterk is voor schaalbare e-commerce.",
+      "meta_title": "Wat is Laravel? Waarom het framework past bij e-commerce",
+      "meta_description": "Laravel voor webapps, CRM en webshops: wat het is, zakelijke voordelen en waarom het een sterke keuze is voor schaalbare e-commerce."
+    },
+    "crm-blog-9": {
+      "title": "Eerlijke termijnen: waarom een website niet in een week klaar is",
+      "excerpt": "Dit zijn vragen die we vaak horen — terecht. In een snelle wereld wil je resultaat nu. Als de site een bedrijfsinstrument is, gaat haast bijna altijd ten koste van kwaliteit.",
+      "meta_title": "Waarom een kwaliteitssite niet in een week kan — realistische termijnen",
+      "meta_description": "Waarom een sterke site niet in vijf tot zeven dagen geleverd wordt: echte fases, fouten en hoe je iets bouwt dat verkoopt — niet alleen bestaat."
+    },
+    "crm-blog-12": {
+      "title": "One-pagers (landingspagina’s): effectief zonder verspilling",
+      "excerpt": "Met een strak budget en druk op resultaat lijkt een landing ideaal. Goedkope shortcuts mislukken — maar een gerichte one-pager raakt de kern. Vroeg kan een betaalbare custom landing prima leads opleveren.",
+      "meta_title": "Landingspagina’s: effectief zonder verspilde kosten",
+      "meta_description": "Met weinig budget lijkt een landing perfect — maar copy-paste converteert niet. Wanneer een gerichte one-pager de juiste investering is voor leads en betaald verkeer."
+    },
+    "crm-blog-10": {
+      "title": "Conversiepsychologie: wat laat klanten echt op „Kopen” klikken?",
+      "excerpt": "Analytics verbergt vaak de mens achter elke bounce. Winnende sites bouwen sneller vertrouwen — zelfs een one-pager kan vroeg verkopen, omdat aankoopbeslissingen snelheid, design en psychologie combineren.",
+      "meta_title": "Conversiepsychologie: wat klanten tot kopen brengt",
+      "meta_description": "Voorbij analytics: snelheid, vertrouwen, social proof en UX-patronen die bezoekers kopers maken — voor Europees B2B en e-commerce."
+    },
+    "crm-blog-11": {
+      "title": "WordPress of custom CMS: wat loont voor bedrijven in 2026?",
+      "excerpt": "Het debat „WordPress of maatwerk?” begint vaak bij de startprijs. Na tien jaar levering zagen we templates uitmonden in eindeloos betaald brandjes blussen. We vergelijken totale kosten — zonder één stack te prediken.",
+      "meta_title": "WordPress vs custom CMS: wat loont in 2026",
+      "meta_description": "WordPress of custom CMS: wanneer starterbesparing langetermijnverlies wordt en waarom schone architectuur ROI is — geen luxe voor developers."
+    },
+    "crm-blog-21": {
+      "title": "Wat is SEO en hoe optimaliseer je het",
+      "excerpt": "Bij de lancering van product of bedrijf is de eerste vraag: waar komen klanten vandaan? Betaalde ads werken snel maar kosten dagelijks. SEO start trager, maar wordt een kanaal zonder constante adspend.",
+      "meta_title": "Wat is SEO en hoe optimaliseer je het | MeowMatrix",
+      "meta_description": "SEO helder uitgelegd: wat het is, hoe de onderdelen samenwerken en hoe je je site optimaliseert voor organisch verkeer."
+    },
+    "crm-blog-24": {
+      "title": "Quick wins: waarom one-page landings bestaan",
+      "excerpt": "Seizoensvoorraad, een promo van twee weken of een gloednieuwe niche — een enorme shop bouwen is een tactische fout. Tegen de tijd dat alles ontworpen is, is het moment voorbij. Landings zijn voor snelle tests en scherpe marketing.",
+      "meta_title": "Waarom one-page landings ertoe doen | MeowMatrix",
+      "meta_description": "Wanneer één landingspagina beter is dan een volledige site voor snelle launches, betaald verkeer en leadcapture."
+    },
+    "crm-blog-13": {
+      "title": "„Waarom betalen als de site werkt?” Perfecte code vraagt ook technische zorg",
+      "excerpt": "„De site draait — waarom support betalen?” We ontkrachten de mythe. Een echt geval: ~$400 per maand zorg besparen kostte $12.000 — en waarom digitale producten onderhoud nodig hebben.",
+      "meta_title": "Waarom je site support nodig heeft terwijl alles perfect draait | MeowMatrix",
+      "meta_description": "Waarom een gepolijste site doorlopend support nodig heeft: updates, security, snelheid en een les van $12.000 door geen onderhoud."
+    },
+    "crm-blog-40": {
+      "title": "Wat is headless development? Architectuur en voordelen",
+      "excerpt": "Modern e-commerce vraagt flexibiliteit en snelle ervaringen. Headless development verandert hoe teams storefronts en content leveren zonder monolithische grenzen.",
+      "meta_title": "Wat is headless development en de voordelen | MeowMatrix",
+      "meta_description": "Wat headless-architectuur is, hoe het van monolieten verschilt en wanneer teams het kiezen voor schaal en e-commerce."
+    },
+    "crm-blog-27": {
+      "title": "Wat is een API en hoe werkt het? Digitalisering in begrijpelijke taal",
+      "excerpt": "Hoe tonen taxi- of hotelaggregators honderden aanbiedingen in een seconde? Je kiest een datum, tikt op zoeken — prijzen verschijnen. Niemand typt ze handmatig in. API’s zijn de brug.",
+      "meta_title": "Wat is een API en hoe het werkt | MeowMatrix",
+      "meta_description": "API’s eenvoudig uitgelegd: wat ze zijn, hoe ze werken en waarom integratie belangrijk is voor moderne bedrijfsautomatisering."
+    },
+    "crm-blog-41": {
+      "title": "Wat domeinen zijn en waarvoor ze zorgen",
+      "excerpt": "Als je online wilt groeien, is de eerste stap je eigen plek op internet. Dat is de eerste bouwsteen van de digitale basis van elk bedrijf dat klanten via het web wil aantrekken.",
+      "meta_title": "Wat een websitedomein is en hoe je de juiste naam kiest | MeowMatrix",
+      "meta_description": "Leer wat een domein is, hoe DNS werkt en waarom de juiste domeinnaam cruciaal is voor SEO en merkherkenning."
+    },
+    "crm-blog-39": {
+      "title": "Hoe servers werken en waarom elk project ze nodig heeft",
+      "excerpt": "Elk modern digitaal project begint met infrastructuur die 24/7 beschikbaar is. Plan je naast een website ook een app, dan helpt het de technische basis te begrijpen.",
+      "meta_title": "Hoe servers werken en waarom sites ze nodig hebben | MeowMatrix",
+      "meta_description": "Hoe servers werken, welke infrastructuren er zijn en waarom betrouwbare hosting cruciaal is voor elk online project."
+    },
+    "crm-blog-32": {
+      "title": "Hoe landingspagina’s conversie beïnvloeden",
+      "excerpt": "Als een bedrijf betaald verkeer aanzet, verwacht het snelle sales en leads. Logisch. Maar budget naar een zware corporatesite sturen is de makkelijkste manier om conversie te doden.",
+      "meta_title": "Hoe landingspagina’s conversie beïnvloeden | MeowMatrix",
+      "meta_description": "Waarom één gerichte pagina vaak beter converteert dan een complexe site en wat de prestaties echt drijft."
+    }
+  },
+  "sv": {
+    "crm-blog-7": {
+      "title": "Bygg en webbplats som säljer: användarpsykologi, UX och struktur",
+      "excerpt": "Hur bygger du en sajt som verkligen skaffar kunder och ökar försäljningen? Vi går igenom beteendepsykologi, konverterande struktur, UX/UI, CTA:er, social proof och hastighet — och vad som skapar förtroende och tillväxt.",
+      "meta_title": "Webbplats som säljer: UX-psykologi och konverterande struktur",
+      "meta_description": "Hur du bygger en sajt som skaffar kunder: psykologi, struktur, UX/UI, CTA:er, social proof och hastighet — för europeiska B2B-team."
+    },
+    "crm-blog-8": {
+      "title": "Vad är Laravel, varför vi använder det och varför det passar e-handel",
+      "excerpt": "Laravel är ett av de mest använda PHP-ramverken för moderna webbappar, CRM och nätbutiker. Vi förklarar vad det är, affärsnyttan och varför det är starkt för skalbar e-handel.",
+      "meta_title": "Vad är Laravel? Varför ramverket passar e-handel",
+      "meta_description": "Laravel för webbappar, CRM och nätbutiker: vad det är, affärsfördelar och varför det är ett starkt val för skalbar e-handel."
+    },
+    "crm-blog-9": {
+      "title": "Ärliga tidslinjer: varför en webbplats inte byggs på en vecka",
+      "excerpt": "Det här är frågor vi ofta får — och de är rimliga. I en snabb värld vill du ha resultat nu. När sajten är ett affärsverktyg går hast nästan alltid ut över kvaliteten.",
+      "meta_title": "Varför en kvalitetssajt inte kan byggas på en vecka — realistiska tider",
+      "meta_description": "Varför en stark sajt inte levereras på fem till sju dagar: verkliga steg, misstag och hur du bygger något som säljer — inte bara finns."
+    },
+    "crm-blog-12": {
+      "title": "Enpagers (landningssidor): effekt utan slöseri",
+      "excerpt": "När budgeten är tight och resultatet ska komma igår ser en landning perfekt ut. Billiga genvägar slår tillbaka — men en fokuserad en-sida träffar målet. Tidigt kan en prisvärd custom landing vara ett bra lead-verktyg.",
+      "meta_title": "Landningssidor: effekt utan onödiga kostnader",
+      "meta_description": "När budgeten är knapp verkar en landing ideal — men kopiera-klistra konverterar inte. När en fokuserad en-sida är rätt investering för leads och betald trafik."
+    },
+    "crm-blog-10": {
+      "title": "Konverteringspsykologi: vad får kunden att klicka „Köp”?",
+      "excerpt": "Analys döljer ofta människan bakom varje bounce. Vinnare bygger förtroende snabbare — även en en-sida kan sälja tidigt, eftersom köpbeslut blandar hastighet, design och psykologiska triggers.",
+      "meta_title": "Konverteringspsykologi: vad får kunder att köpa",
+      "meta_description": "Bortom analys: hastighet, förtroende, social proof och UX-mönster som gör besökare till köpare — för europeiskt B2B och e-handel."
+    },
+    "crm-blog-11": {
+      "title": "WordPress eller skräddarsytt CMS: vad lönar sig 2026?",
+      "excerpt": "Debatten „WordPress eller custom?” börjar ofta med startpris. Efter tio års leverans har vi sett mallexperiment bli oändlig betald brandbekämpning. Vi jämför total kostnad — utan att predika en stack.",
+      "meta_title": "WordPress vs skräddarsytt CMS: vad lönar sig 2026",
+      "meta_description": "WordPress eller custom CMS: när startbesparing blir långsiktig förlust och varför ren arkitektur är ROI — inte utvecklarlyx."
+    },
+    "crm-blog-21": {
+      "title": "Vad är SEO och hur optimerar du det",
+      "excerpt": "När du lanserar produkt eller företag är första frågan: var kommer kunderna ifrån? Betalda annonser fungerar snabbt men kostar varje dag. SEO är långsammare i början men blir en kanal utan daglig annonsbudget.",
+      "meta_title": "Vad är SEO och hur optimerar du det | MeowMatrix",
+      "meta_description": "SEO enkelt förklarat: vad det är, hur delarna hänger ihop och hur du optimerar sajten för organisk trafik."
+    },
+    "crm-blog-24": {
+      "title": "Snabba vinster: varför enpagers finns",
+      "excerpt": "Säsongslager, en tvåveckors kampanj eller en helt ny nisch — att bygga en enorm butik för det är ett taktiskt misstag. När varje sektion är designad är ögonblicket förbi. Landings finns för snabba tester och skarp marknadsföring.",
+      "meta_title": "Varför enpagers spelar roll | MeowMatrix",
+      "meta_description": "När en landningssida slår en hel webbplats för snabba lanseringar, betald trafik och lead-insamling."
+    },
+    "crm-blog-13": {
+      "title": "„Varför betala om sajten fungerar?” Perfekt kod behöver också teknisk vård",
+      "excerpt": "„Sajten går bra — varför betala för support?” Vi tar myten. Ett verkligt fall: att spara ~$400 i månaden på vård kostade $12 000 — och varför digitala produkter behöver löpande underhåll.",
+      "meta_title": "Varför din sajt behöver support när allt fungerar perfekt | MeowMatrix",
+      "meta_description": "Varför en polerad sajt behöver löpande support: uppdateringar, säkerhet, hastighet och en läxa på $12 000 från utelämnat underhåll."
+    },
+    "crm-blog-40": {
+      "title": "Vad är headless-utveckling? Arkitektur och fördelar",
+      "excerpt": "Modern e-handel kräver flexibilitet och snabba upplevelser. Headless-utveckling förändrar hur team levererar storefronts och innehåll utan monolitiska begränsningar.",
+      "meta_title": "Vad är headless-utveckling och fördelarna | MeowMatrix",
+      "meta_description": "Vad headless-arkitektur är, hur den skiljer sig från monoliter och när team väljer den för skala och e-handel."
+    },
+    "crm-blog-27": {
+      "title": "Vad är ett API och hur fungerar det? Digitalisering på enkel svenska",
+      "excerpt": "Hur kan taxi- eller hotellaggregatorer visa hundratals erbjudanden på en sekund? Du väljer datum, trycker sök — priser dyker upp. Ingen skriver in dem för hand. API:er är bron.",
+      "meta_title": "Vad är ett API och hur det fungerar | MeowMatrix",
+      "meta_description": "API:er enkelt förklarade: vad de är, hur de fungerar och varför integration är viktig för modern affärsautomation."
+    },
+    "crm-blog-41": {
+      "title": "Vad domäner är och vad de ansvarar för",
+      "excerpt": "När du planerar att växa online är första steget ett eget utrymme på internet. Det är den första byggstenen i den digitala grunden för företag som vill attrahera kunder från webben.",
+      "meta_title": "Vad en webbdomän är och hur du väljer rätt namn | MeowMatrix",
+      "meta_description": "Lär dig vad en domän är, hur DNS fungerar och varför rätt domännamn är avgörande för SEO och varumärkeskännedom."
+    },
+    "crm-blog-39": {
+      "title": "Hur servrar fungerar och varför varje projekt behöver dem",
+      "excerpt": "Varje modernt digitalt projekt börjar med infrastruktur som håller det tillgängligt dygnet runt. Planerar du både webbplats och mobilapp är det värt att förstå den tekniska grunden.",
+      "meta_title": "Hur servrar fungerar och varför sajter behöver dem | MeowMatrix",
+      "meta_description": "Hur servrar fungerar, vilka typer av infrastruktur som finns och varför tillförlitlig hosting är kritisk för alla onlineprojekt."
+    },
+    "crm-blog-32": {
+      "title": "Hur landningssidor påverkar konvertering",
+      "excerpt": "När ett företag sätter på betald trafik förväntar det sig snabba sälj och leads. Logiskt. Men att skicka budget till en tung företagssajt är det enklaste sättet att döda konvertering.",
+      "meta_title": "Hur landningssidor påverkar konvertering | MeowMatrix",
+      "meta_description": "Varför en fokuserad sida ofta konverterar bättre än en komplex sajt och vad som verkligen driver resultat."
+    }
+  }
+}
