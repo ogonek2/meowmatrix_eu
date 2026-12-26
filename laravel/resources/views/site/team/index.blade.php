@@ -22,4 +22,10 @@
         </div>
     </div>
 </section>
+
+@include('partials.callback-banner', [
+    'instance' => 'team-index',
+    'headline' => 'Talk to the team',
+    'subcopy' => 'Name, phone, and Telegram / WhatsApp / Viber — we will get back to you.',
+])
 @endsection

@@ -19,11 +19,22 @@ class ContactDetailsTest extends TestCase
             $response->assertOk();
             $response->assertSee('office@honbadger.com', false);
             $response->assertDontSee('office@meowmatrix.eu', false);
+            // No public company messenger/phone links (visitor messenger preference UI may still name channels)
             $response->assertDontSee('t.me/', false);
-            $response->assertDontSee('>Telegram<', false);
-            $response->assertDontSee('WhatsApp', false);
-            $response->assertDontSee('Viber', false);
+            $response->assertDontSee('wa.me/', false);
+            $response->assertDontSee('api.whatsapp.com', false);
+            $response->assertDontSee('viber://', false);
             $response->assertDontSee('href="tel:', false);
+            $response->assertDontSee('meowmatrix_manager', false);
+        }
+
+        // Legal pages must not advertise company Telegram / WhatsApp / Viber contacts
+        foreach (['/privacy-policy', '/terms-of-service', '/cookie-policy'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertDontSee('>Telegram<', false)
+                ->assertDontSee('WhatsApp', false)
+                ->assertDontSee('Viber', false);
         }
 
         $home = $this->get('/');

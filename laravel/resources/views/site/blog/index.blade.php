@@ -46,4 +46,10 @@
         {{ $posts->links('vendor.pagination.zzz') }}
     </div>
 @endif
+
+@include('partials.callback-banner', [
+    'instance' => 'blog-index',
+    'headline' => 'Discuss an idea from the blog',
+    'subcopy' => 'Leave a callback request with your preferred messenger.',
+])
 @endsection

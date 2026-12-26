@@ -77,4 +77,74 @@ class FormSubmissionTest extends TestCase
             'email' => 'sam@example.com',
         ]);
     }
+
+    public function test_callback_banner_saves_messenger_preference(): void
+    {
+        $response = $this->postJson('/callback', [
+            'name' => 'Alex',
+            'phone' => '+491701234567',
+            'messenger' => 'whatsapp',
+            'consent_privacy' => '1',
+            'page_url' => 'https://meowmatrix.eu/services',
+        ]);
+
+        $response->assertOk()->assertJson(['ok' => true]);
+
+        $row = FormSubmission::query()->where('type', 'callback')->first();
+        $this->assertNotNull($row);
+        $this->assertSame('Alex', $row->name);
+        $this->assertSame('+491701234567', $row->phone);
+        $this->assertSame('whatsapp', $row->payload['messenger'] ?? null);
+        $this->assertFalse($row->is_spam);
+    }
+
+    public function test_callback_banner_requires_name_phone_and_messenger(): void
+    {
+        $this->postJson('/callback', [
+            'phone' => '+491701234567',
+            'messenger' => 'telegram',
+            'consent_privacy' => '1',
+        ])->assertStatus(422);
+
+        $this->postJson('/callback', [
+            'name' => 'Alex',
+            'messenger' => 'telegram',
+            'consent_privacy' => '1',
+        ])->assertStatus(422);
+
+        $this->postJson('/callback', [
+            'name' => 'Alex',
+            'phone' => '+491701234567',
+            'messenger' => 'signal',
+            'consent_privacy' => '1',
+        ])->assertStatus(422);
+    }
+
+    public function test_callback_honeypot_marks_spam_but_returns_ok(): void
+    {
+        $response = $this->postJson('/callback', [
+            'name' => 'Bot',
+            'phone' => '+10000000000',
+            'messenger' => 'viber',
+            'consent_privacy' => '1',
+            'website_url' => 'https://spam.example',
+        ]);
+
+        $response->assertOk()->assertJson(['ok' => true]);
+
+        $row = FormSubmission::query()->where('type', 'callback')->first();
+        $this->assertNotNull($row);
+        $this->assertTrue($row->is_spam);
+        $this->assertSame('spam', $row->status);
+    }
+
+    public function test_callback_banner_appears_on_key_pages_but_not_brief(): void
+    {
+        $this->get('/')->assertOk()->assertSee('data-callback-banner', false);
+        $this->get('/services')->assertOk()->assertSee('data-callback-banner="services-index"', false);
+        $this->get('/cases')->assertOk()->assertSee('data-callback-banner="cases-index"', false);
+        $this->get('/blog')->assertOk()->assertSee('data-callback-banner="blog-index"', false);
+        $this->get('/team')->assertOk()->assertSee('data-callback-banner="team-index"', false);
+        $this->get('/brief')->assertOk()->assertDontSee('data-callback-banner', false);
+    }
 }

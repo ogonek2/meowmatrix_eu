@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Site\BlogController;
 use App\Http\Controllers\Site\BriefController;
+use App\Http\Controllers\Site\CallbackController;
 use App\Http\Controllers\Site\ConsultationController;
 use App\Http\Controllers\Site\CookieConsentController;
 use App\Http\Controllers\Site\HomeController;
@@ -36,6 +37,7 @@ Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/brief', [BriefController::class, 'show'])->name('brief');
 Route::post('/brief', [BriefController::class, 'store'])->middleware('throttle:8,1')->name('brief.store');
 Route::post('/consultation', [ConsultationController::class, 'store'])->middleware('throttle:8,1')->name('consultation.store');
+Route::post('/callback', [CallbackController::class, 'store'])->middleware('throttle:8,1')->name('callback.store');
 Route::post('/cookie-consent', [CookieConsentController::class, 'store'])->name('cookie.consent');
 
 Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');

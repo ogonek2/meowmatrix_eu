@@ -77,10 +77,13 @@ class FormSubmissionService
         ];
 
         if ($submission->phone) {
-            $lines[] = 'Phone: '.e($submission->phone);
+            $lines[] = 'Phone: '.e((string) $submission->phone);
+        }
+        if (! empty($payload['messenger'])) {
+            $lines[] = 'Messenger: '.e((string) $payload['messenger']);
         }
         if ($submission->company) {
-            $lines[] = 'Company: '.e($submission->company);
+            $lines[] = 'Company: '.e((string) $submission->company);
         }
         if (! empty($payload['interest'])) {
             $lines[] = 'Interest: '.e((string) $payload['interest']);

@@ -28,4 +28,10 @@
 @if($items->hasPages())
     <div class="container-page pb-16">{{ $items->links('vendor.pagination.zzz') }}</div>
 @endif
+
+@include('partials.callback-banner', [
+    'instance' => 'cases-index',
+    'headline' => 'Want results like these?',
+    'subcopy' => 'Request a callback — name, phone, and Telegram / WhatsApp / Viber.',
+])
 @endsection

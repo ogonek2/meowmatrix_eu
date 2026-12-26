@@ -91,6 +91,12 @@
     </div>
 </section>
 
+@include('partials.callback-banner', [
+    'instance' => 'home-services',
+    'headline' => 'Tell us what to build',
+    'subcopy' => 'Share your name and phone — pick Telegram, WhatsApp or Viber and we will follow up.',
+])
+
 @if($cases->isNotEmpty())
 <section class="container-page py-16 md:py-20">
     <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -204,6 +210,12 @@
 </section>
 @endif
 
+@include('partials.callback-banner', [
+    'instance' => 'home-mid',
+    'headline' => 'Prefer a messenger reply?',
+    'subcopy' => 'Leave a callback request — name, phone, and your preferred channel.',
+])
+
 @if($faqs->isNotEmpty())
 <section class="container-page py-16 md:py-20">
     <div class="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -224,18 +236,11 @@
 </section>
 @endif
 
-<section class="container-page py-16 md:py-20">
-    <div class="cta-band">
-        <div>
-            <h2 class="section-title">Request a free consultation</h2>
-            <p class="mt-3 max-w-xl text-mist-300">Tell us about your product — or start with a structured brief.</p>
-        </div>
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row md:mt-0">
-            <button type="button" class="btn-primary" data-consult-open>Contact us</button>
-            <a href="{{ route('brief') }}" class="btn-ghost">Open project brief</a>
-        </div>
-    </div>
-</section>
+@include('partials.callback-banner', [
+    'instance' => 'home-bottom',
+    'headline' => 'Ready to talk?',
+    'subcopy' => 'Send a callback request now, or use Contact us / the brief when you prefer email.',
+])
 
 @push('head')
 @if($faqs->isNotEmpty())

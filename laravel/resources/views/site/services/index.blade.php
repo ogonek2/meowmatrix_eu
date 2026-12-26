@@ -46,4 +46,10 @@
         <p class="text-mist-300">No services published yet.</p>
     @endforelse
 </section>
+
+@include('partials.callback-banner', [
+    'instance' => 'services-index',
+    'headline' => 'Need a service scoped?',
+    'subcopy' => 'Leave your name and phone — choose Telegram, WhatsApp or Viber for the reply.',
+])
 @endsection

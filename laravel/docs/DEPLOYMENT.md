@@ -99,6 +99,8 @@ On hosts where a **static** `public/robots.txt` already exists, Apache will serv
 
 Submissions are stored in `form_submissions` in the EU database first. Optional Telegram bot notify to staff (`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`) is internal only — not a public contact channel.
 
+Yellow **callback banners** (`POST /callback`, type `callback`) reuse the same table. Visitor name + phone are columns; preferred messenger (`telegram` | `whatsapp` | `viber`) is stored in `payload.messenger`. **No migration required** — deploy code + `npm run build` (and clear/rebuild config/view/route caches if you use them).
+
 ## Public contact details (live EU CMS DB)
 
 Public contact is **email + feedback form only** (`office@honbadger.com`). No company phone, Telegram, WhatsApp, or Viber links on the site.

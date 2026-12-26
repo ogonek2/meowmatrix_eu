@@ -7,6 +7,9 @@
 <p><strong>Name:</strong> {{ $submission->name }}</p>
 <p><strong>Email:</strong> {{ $submission->email }}</p>
 <p><strong>Phone:</strong> {{ $submission->phone }}</p>
+@if(!empty($submission->payload['messenger']))
+<p><strong>Messenger:</strong> {{ $submission->payload['messenger'] }}</p>
+@endif
 <p><strong>Company:</strong> {{ $submission->company }}</p>
 <p><strong>Status:</strong> {{ $submission->status }} @if($submission->is_spam)(spam: {{ $submission->spam_reason }})@endif</p>
 <p><strong>Telegram:</strong> {{ $submission->telegram_sent ? 'sent' : 'not sent' }} {{ $submission->telegram_error }}</p>
