@@ -23,16 +23,34 @@
 12. Keep the old Vue `dist` as rollback for at least one release cycle.
 13. Prefer `new.meowmatrix.eu` with `noindex` before switching apex.
 
+## robots.txt (dynamic route)
+
+`robots.txt` is served by Laravel (`GET /robots.txt` → `RobotsController`), not a static file under `public/`.
+
+On hosts where a **static** `public/robots.txt` already exists (current live EU deploy), Apache/nginx will serve that file **before** Laravel. After deploy:
+
+1. **Remove** `laravel/public/robots.txt` on the server (or replace it with a redirect), so the dynamic route wins.
+2. Confirm `https://meowmatrix.eu/robots.txt` returns `Sitemap: https://meowmatrix.eu/sitemap.xml` (uses `SITE_URL`).
+3. Confirm `https://meowmatrix.eu/sitemap.xml` starts with an XML declaration (short_open_tag-safe Blade) and lists services, cases, and blog posts.
+
+Do **not** re-add a committed static `public/robots.txt` unless you intentionally want to bypass Laravel.
+
 ## Forms
 
 Submissions are stored in `form_submissions` in the EU database first. Telegram is optional and best-effort. A failed Telegram call does not lose the lead.
 
 ## Media
 
-Seeded rows may still reference CDN `image_url` values. Optionally run:
+Blog seeding (`BlogSeeder`) copies reachable remote images into `storage/app/public/blog/` and stores relative paths. If a download fails, the row keeps the remote URL so the page still renders.
+
+Seeded service/portfolio rows may still reference CDN URLs. Optionally run:
 
 ```bash
 php artisan cms:import-media
 ```
 
 to copy assets into `storage/app/public`.
+
+## Additive reseeding
+
+`php artisan db:seed --force` (and `BlogSeeder` alone) **inserts missing `source_key` rows only**. Existing CMS edits are never overwritten. Safe to re-run against a populated live EU database after `migrate`.
