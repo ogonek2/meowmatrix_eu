@@ -92,6 +92,7 @@ class BlogPostController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_featured' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
+            'markets' => ['nullable', 'string', 'max:120'],
             'tag_ids' => ['nullable', 'array'],
             'tag_ids.*' => ['integer', 'exists:blog_tags,id'],
         ]);
@@ -100,6 +101,11 @@ class BlogPostController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
+        $markets = array_values(array_filter(array_map(
+            static fn ($v) => strtolower(trim($v)),
+            explode(',', (string) ($data['markets'] ?? ''))
+        )));
+        $data['markets'] = $markets === [] ? null : $markets;
         $data['seeded'] = false;
         $data['tag_ids'] = $data['tag_ids'] ?? [];
 

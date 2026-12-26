@@ -18,7 +18,13 @@ class EnsurePublicHost
     {
         if (Host::cmsConfigured() && Host::isCmsRequest($request)) {
             $path = $request->getPathInfo() ?: '/';
-            $url = site_url($path);
+            // Always bounce to the EU apex (not a country host, not APP_URL/localhost).
+            $base = rtrim((string) config('meowmatrix.site_url', 'https://'.Host::siteHost()), '/');
+            if ($base === '' || str_contains($base, 'localhost')) {
+                $apex = Host::siteHost() ?: 'meowmatrix.eu';
+                $base = 'https://'.$apex;
+            }
+            $url = $path === '/' ? $base.'/' : $base.'/'.ltrim($path, '/');
             $qs = $request->getQueryString();
             if ($qs) {
                 $url .= (str_contains($url, '?') ? '&' : '?').$qs;

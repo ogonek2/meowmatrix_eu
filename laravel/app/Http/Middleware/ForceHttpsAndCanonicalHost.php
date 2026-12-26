@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\Host;
+use App\Support\Market;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,21 +23,26 @@ class ForceHttpsAndCanonicalHost
         $skipHttps = app()->environment('local', 'testing') || $isLoopback;
 
         $isCms = $cmsHost !== '' && Host::hostMatches($host, $cmsHost);
-        $isSite = $siteHost !== '' && Host::hostMatches($host, $siteHost);
-        $isWww = Host::isWwwOfSite($host);
+        $isPublic = Host::isAllowedPublicHost($host);
+        $wwwTarget = Host::stripWwwMarketHost($host);
 
         $needsHttps = config('meowmatrix.force_https')
             && ! $request->secure()
             && ! $skipHttps;
 
-        // Never force the CMS host onto the public apex.
+        // Never force the CMS host onto a public host.
         $needsHost = false;
         $targetHost = $host;
 
-        if (! $isLoopback && $siteHost !== '' && ! $isCms && ($isWww || ! $isSite)) {
-            // www.meowmatrix.eu → meowmatrix.eu (and any stray host → canonical site)
-            $needsHost = true;
-            $targetHost = $siteHost;
+        if (! $isLoopback && ! $isCms) {
+            if ($wwwTarget !== null) {
+                $needsHost = true;
+                $targetHost = $wwwTarget;
+            } elseif ($siteHost !== '' && ! $isPublic) {
+                // Unknown hosts → EU apex (preserve CMS separately above)
+                $needsHost = true;
+                $targetHost = $siteHost;
+            }
         }
 
         if ($needsHttps || $needsHost) {

@@ -5,7 +5,7 @@
     @include('partials.breadcrumbs')
     <p class="eyebrow">Portfolio</p>
     <h1 class="display mt-4">Case studies</h1>
-    <p class="lede mt-6">Real projects — not invented stats. Selected work across commerce, platforms and brand experiences.</p>
+    <p class="lede mt-6">Real client projects plus clearly labelled demo / concept cases. Demo metrics are illustrative scenario figures only.</p>
 </section>
 <section class="container-page grid gap-5 pb-20 md:grid-cols-2 md:pb-24">
     @forelse($items as $item)
@@ -14,6 +14,9 @@
                 <img src="{{ $item->imageUrl() }}" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
             @else
                 <div class="h-full w-full bg-mist-200"></div>
+            @endif
+            @if($item->is_demo)
+                <span class="demo-badge demo-badge--tile">{{ $item->demoBadgeLabel() }}</span>
             @endif
             <span class="image-tile-arrow" aria-hidden="true">↗</span>
             <span class="image-tile-copy">

@@ -71,7 +71,11 @@ class PortfolioController extends Controller
             'solutions' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_featured' => ['nullable', 'boolean'],
+            'is_demo' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
+            'markets' => ['nullable', 'string', 'max:120'],
+            'demo_label' => ['nullable', 'string', 'max:120'],
+            'demo_disclaimer' => ['nullable', 'string'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
         ]);
@@ -79,8 +83,14 @@ class PortfolioController extends Controller
         $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
+        $data['is_demo'] = $request->boolean('is_demo');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
         $data['technologies'] = array_values(array_filter(array_map('trim', explode(',', (string) ($data['technologies'] ?? '')))));
+        $markets = array_values(array_filter(array_map(
+            static fn ($v) => strtolower(trim($v)),
+            explode(',', (string) ($data['markets'] ?? ''))
+        )));
+        $data['markets'] = $markets === [] ? null : $markets;
         $data['seeded'] = false;
 
         return $data;

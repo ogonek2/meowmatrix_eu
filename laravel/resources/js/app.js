@@ -9,7 +9,19 @@ document.addEventListener('DOMContentLoaded', () => {
     initAjaxForms();
     initBriefWizard();
     initTeamProfileMotion();
+    initCountrySwitcher();
 });
+
+function initCountrySwitcher() {
+    document.querySelectorAll('[data-country-switcher-select]').forEach((el) => {
+        el.addEventListener('change', () => {
+            const url = el.value;
+            if (url) {
+                window.location.href = url;
+            }
+        });
+    });
+}
 
 function initMobileNav() {
     const header = document.querySelector('[data-site-header]');

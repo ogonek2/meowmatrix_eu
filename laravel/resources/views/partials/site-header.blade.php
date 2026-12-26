@@ -25,6 +25,7 @@
         </nav>
 
         <div class="header-actions">
+            @include('partials.country-switcher')
             <button type="button" class="btn-primary header-cta-contact" data-consult-open>Contact us</button>
             <button
                 type="button"
@@ -59,6 +60,9 @@
                     >{{ $item['label'] }}</a>
                 @endforeach
             </nav>
+            <div class="nav-drawer-switcher">
+                @include('partials.country-switcher')
+            </div>
             <a href="mailto:{{ contact_email() }}" class="nav-drawer-email">
                 {{ contact_email() }}
             </a>

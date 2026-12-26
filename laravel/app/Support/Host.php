@@ -75,6 +75,36 @@ final class Host
     }
 
     /**
+     * True when the request host is a configured public site host
+     * (apex EU or a country subdomain such as pl.meowmatrix.eu).
+     */
+    public static function isAllowedPublicHost(string $host): bool
+    {
+        return Market::isPublicHost($host);
+    }
+
+    /**
+     * www.<market-host> → apex market host (without www).
+     */
+    public static function stripWwwMarketHost(string $host): ?string
+    {
+        $host = strtolower($host);
+        if (! str_starts_with($host, 'www.')) {
+            return null;
+        }
+
+        $without = substr($host, 4);
+        foreach (Market::all() as $market) {
+            $marketHost = strtolower((string) ($market['host'] ?? ''));
+            if ($marketHost !== '' && $without === $marketHost) {
+                return $marketHost;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Map a public /admin/... path to a CMS-root path.
      * /admin → / ; /admin/login → /login ; /admin/services/1/edit → /services/1/edit
      */

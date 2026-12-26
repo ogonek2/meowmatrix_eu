@@ -17,7 +17,7 @@ class BlogController extends Controller
     public function index(Request $request): View
     {
         $categorySlug = $request->query('category');
-        $query = BlogPost::query()->published()->ordered()->with(['category', 'tags']);
+        $query = BlogPost::query()->published()->forMarket()->ordered()->with(['category', 'tags']);
 
         if (is_string($categorySlug) && $categorySlug !== '') {
             $query->whereHas('category', fn ($q) => $q->where('slug', $categorySlug));
@@ -62,12 +62,14 @@ class BlogController extends Controller
     {
         $post = BlogPost::query()
             ->published()
+            ->forMarket()
             ->where('slug', $slug)
             ->with(['category', 'tags'])
             ->firstOrFail();
 
         $relatedPosts = BlogPost::query()
             ->published()
+            ->forMarket()
             ->where('id', '!=', $post->id)
             ->when($post->blog_category_id, fn ($q) => $q->where('blog_category_id', $post->blog_category_id))
             ->ordered()
@@ -75,7 +77,7 @@ class BlogController extends Controller
             ->get();
 
         $relatedServices = Service::query()->active()->roots()->inMainList()->ordered()->limit(4)->get();
-        $relatedCases = Portfolio::query()->active()->ordered()->limit(3)->get();
+        $relatedCases = Portfolio::query()->active()->forMarket()->ordered()->limit(3)->get();
         $faqs = Faq::query()->active()->ordered()->limit(4)->get();
 
         $description = $post->meta_description

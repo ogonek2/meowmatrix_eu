@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
         $siteName = config('meowmatrix.site_name', 'MEOWMATRIX');
+        $market = \App\Support\Market::current();
         $title = $seo['title'] ?? 'MEOWMATRIX — European web & product studio';
         $description = $seo['description'] ?? 'Strategy, design and development for European product teams.';
         $canonicalPath = $seo['canonical'] ?? request()->getPathInfo();
@@ -17,6 +18,9 @@
         }
         $robots = $seo['robots'] ?? 'index,follow';
         $gsc = config('meowmatrix.google_site_verification');
+        $pathForAlts = $canonicalPath === '/' ? '/' : $canonicalPath;
+        $hreflangCurrent = $market['hreflang'] ?? 'en';
+        $ogLocale = $market['og_locale'] ?? 'en_GB';
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
@@ -28,8 +32,11 @@
     @if(!empty($seo['rel_next']))
         <link rel="next" href="{{ $seo['rel_next'] }}">
     @endif
-    <link rel="alternate" hreflang="en" href="{{ $canonical }}">
-    <link rel="alternate" hreflang="x-default" href="{{ config('meowmatrix.hreflang.x-default') ? rtrim(config('meowmatrix.hreflang.x-default'), '/').'/' : $canonical }}">
+    {{-- Self-referencing regional hreflang + alternates across EU + country hosts --}}
+    @foreach(config('meowmatrix.markets', []) as $code => $m)
+        <link rel="alternate" hreflang="{{ $m['hreflang'] ?? 'en' }}" href="{{ market_url($code, $pathForAlts) }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ market_url('eu', $pathForAlts === '/' ? '/' : $pathForAlts) }}">
     @if(!empty(config('meowmatrix.hreflang.uk')))
         <link rel="alternate" hreflang="uk" href="{{ rtrim(config('meowmatrix.hreflang.uk'), '/') }}/">
     @endif
@@ -39,7 +46,7 @@
 
     {{-- Open Graph — business-card preview --}}
     <meta property="og:type" content="{{ $ogType }}">
-    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale" content="{{ $ogLocale }}">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:title" content="{{ $seo['og_title'] ?? $title }}">
     <meta property="og:description" content="{{ $seo['og_description'] ?? $description }}">

@@ -4,14 +4,13 @@
 <section class="hero-shell">
     <div class="container-page flex flex-col items-center py-16 text-center md:py-24 lg:py-28">
         <div class="fade-up mx-auto max-w-3xl">
-            <p class="eyebrow justify-center">European web & product studio</p>
+            <p class="eyebrow justify-center">{{ $market['copy']['home_eyebrow'] ?? 'European web & product studio' }}</p>
             <h1 class="display mt-5">
                 We bring digital ideas
-                <span class="display-accent"> to life in Europe</span>
+                <span class="display-accent"> to life in {{ ($market['code'] ?? 'eu') === 'eu' ? 'Europe' : ($market['label'] ?? 'Europe') }}</span>
             </h1>
             <p class="lede lede-center mt-6">
-                Strategy, design and development in one orbit. A Ukrainian team working with European product teams
-                to ship websites, platforms and launch materials that convert and age well.
+                {{ $market['copy']['home_lede'] ?? 'Strategy, design and development in one orbit. A Ukrainian team working with European product teams to ship websites, platforms and launch materials that convert and age well.' }}
             </p>
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <button type="button" class="btn-primary" data-consult-open>
@@ -29,7 +28,7 @@
         @foreach([
             ['20 min', 'intro call'],
             ['1 team', 'strategy → launch'],
-            ['EU + UA', 'delivery model'],
+            [($market['currency'] ?? 'EUR'), 'currency context'],
             ['CMS', 'independent EU admin'],
         ] as [$value, $label])
             <div class="stat-item px-3">
@@ -39,6 +38,27 @@
         @endforeach
     </div>
 </section>
+
+@if(($market['code'] ?? 'eu') !== 'eu')
+<section class="container-page py-10 md:py-12">
+    <p class="eyebrow">Local market context</p>
+    <h2 class="section-title mt-3 max-w-2xl">Built with {{ $market['label'] ?? '' }} in mind</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+        <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Payments</p>
+            <p class="mt-2 text-mist-200">{{ implode(' · ', $market['payments'] ?? []) }}</p>
+        </div>
+        <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Delivery</p>
+            <p class="mt-2 text-mist-200">{{ implode(' · ', $market['delivery'] ?? []) }}</p>
+        </div>
+        <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Channels</p>
+            <p class="mt-2 text-mist-200">{{ implode(' · ', $market['marketplaces'] ?? []) }}</p>
+        </div>
+    </div>
+</section>
+@endif
 
 <section class="container-page py-16 md:py-20">
     <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -117,7 +137,12 @@
                 <span class="image-tile-arrow" aria-hidden="true">↗</span>
                 <span class="image-tile-copy">
                     <span class="block text-lg font-extrabold text-white">{{ $case->title }}</span>
-                    <span class="mt-1 block text-sm text-white/80">{{ $case->category ?: 'Case study' }}</span>
+                    <span class="mt-1 block text-sm text-white/80">
+                        @if($case->is_demo)
+                            {{ $case->demoBadgeLabel() }} ·
+                        @endif
+                        {{ $case->category ?: 'Case study' }}
+                    </span>
                 </span>
             </a>
         @endforeach

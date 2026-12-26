@@ -45,7 +45,7 @@ class SitemapController extends Controller
             }
         }
 
-        foreach (Portfolio::query()->active()->ordered()->get() as $case) {
+        foreach (Portfolio::query()->active()->forMarket()->ordered()->get() as $case) {
             $urls[] = [
                 'loc' => site_url('/cases/'.$case->slug),
                 'lastmod' => optional($case->updated_at)->toAtomString(),
@@ -53,7 +53,7 @@ class SitemapController extends Controller
             ];
         }
 
-        foreach (BlogPost::query()->published()->ordered()->get() as $post) {
+        foreach (BlogPost::query()->published()->forMarket()->ordered()->get() as $post) {
             $urls[] = [
                 'loc' => site_url('/blog/'.$post->slug),
                 'lastmod' => optional($post->updated_at)->toAtomString(),

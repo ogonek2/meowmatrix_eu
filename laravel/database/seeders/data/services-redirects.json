@@ -1,0 +1,332 @@
+[
+  {
+    "from": "/services/seo-promotion",
+    "to": "/services/seo-organic-growth",
+    "status_code": 301
+  },
+  {
+    "from": "/services/brending",
+    "to": "/services/branding",
+    "status_code": 301
+  },
+  {
+    "from": "/services/promotion-on-promua",
+    "to": "/services/promotion-on-prom-ua",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-korporativnogo-saitu",
+    "to": "/services/website-development/corporate-website-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-saitu-kompaniyi",
+    "to": "/services/website-development/company-website-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/korporativnii-website",
+    "to": "/services/website-development/corporate-website",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/ecommerce-magazini",
+    "to": "/services/website-development/ecommerce-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/web-dodatki",
+    "to": "/services/website-development/web-applications",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/portali-ta-online-servisi",
+    "to": "/services/website-development/portals-and-online-services",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-on-laravel",
+    "to": "/services/website-development/laravel-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-on-nodejs",
+    "to": "/services/website-development/nodejs-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-on-vuejs",
+    "to": "/services/website-development/vuejs-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-on-react",
+    "to": "/services/website-development/react-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/development-on-nextjs-ta-nuxtjs",
+    "to": "/services/website-development/nextjs-and-nuxtjs-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/interfeisi-on-tailwind-css",
+    "to": "/services/website-development/tailwind-css-interfaces",
+    "status_code": 301
+  },
+  {
+    "from": "/services/website-development/instrumenti-less-ta-scss",
+    "to": "/services/website-development/less-and-scss-tooling",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-stomatologiyi",
+    "to": "/services/custom-landing-pages/landing-page-for-dental-clinics",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-avtoservisu",
+    "to": "/services/custom-landing-pages/landing-page-for-auto-service",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-santexnicnix-poslug",
+    "to": "/services/custom-landing-pages/landing-page-for-plumbing-services",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-kliningu",
+    "to": "/services/custom-landing-pages/landing-page-for-cleaning-services",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-kosmetologiyi",
+    "to": "/services/custom-landing-pages/landing-page-for-cosmetology",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-hospitals",
+    "to": "/services/custom-landing-pages/landing-page-for-hospitals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-veterinarnoyi-kliniki",
+    "to": "/services/custom-landing-pages/landing-page-for-veterinary-clinics",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-budivelnogo-biznesu",
+    "to": "/services/custom-landing-pages/landing-page-for-construction-business",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-ribolovnix-snastei",
+    "to": "/services/custom-landing-pages/landing-page-for-fishing-tackle-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-pobutovoyi-texniki",
+    "to": "/services/custom-landing-pages/landing-page-for-home-appliance-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-tovariv-for-home",
+    "to": "/services/custom-landing-pages/landing-page-for-home-goods-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-odiagu",
+    "to": "/services/custom-landing-pages/landing-page-for-clothing-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-ditiacix-igrasok",
+    "to": "/services/custom-landing-pages/landing-page-for-toy-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-elektropriladiv",
+    "to": "/services/custom-landing-pages/landing-page-for-electronics-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-ditiacogo-odiagu",
+    "to": "/services/custom-landing-pages/landing-page-for-childrens-clothing-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-postilnoyi-bilizni",
+    "to": "/services/custom-landing-pages/landing-page-for-bedding-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-alkogolnix-napoyiv",
+    "to": "/services/custom-landing-pages/landing-page-for-beverage-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-zoomagazinu",
+    "to": "/services/custom-landing-pages/landing-page-for-pet-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-mebliv",
+    "to": "/services/custom-landing-pages/landing-page-for-furniture-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-tovariv-for-osobistoyi-gigijeni",
+    "to": "/services/custom-landing-pages/landing-page-for-personal-care-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/custom-landing-pages/lending-for-store-posudu",
+    "to": "/services/custom-landing-pages/landing-page-for-tableware-stores",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-ecommerce-store-on-laravel",
+    "to": "/services/ecommerce-development/laravel-online-store",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-headless-e-commerce",
+    "to": "/services/ecommerce-development/headless-ecommerce",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-marketpleisu",
+    "to": "/services/ecommerce-development/marketplace-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-b2b-ecommerce-store",
+    "to": "/services/ecommerce-development/b2b-online-store",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/cim-laravel-krashhii-za-gotovi-cms-for-ecommerce-magaziniv",
+    "to": "/services/ecommerce-development/why-laravel-beats-ready-made-cms",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/ci-mozna-masstabuvati-ecommerce-store-on-laravel",
+    "to": "/services/ecommerce-development/can-you-scale-a-laravel-store",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/ci-bude-ecommerce-store-seo-optimizovanim",
+    "to": "/services/ecommerce-development/is-the-store-seo-optimised",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/ci-mozna-integruvati-platizni-sistemi-ta-dostavku",
+    "to": "/services/ecommerce-development/payment-and-delivery-integrations",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/ci-mozna-stvoriti-mobilnii-dodatok-on-osnovi-ecommerce-store",
+    "to": "/services/ecommerce-development/mobile-app-from-online-store",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-ecommerce-store-odiagu-on-laravel",
+    "to": "/services/ecommerce-development/fashion-store-on-laravel",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-ecommerce-store-elektroniki",
+    "to": "/services/ecommerce-development/electronics-store-development",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-ecommerce-store-specializovanix-tovariv-on-laravel",
+    "to": "/services/ecommerce-development/specialty-goods-store-on-laravel",
+    "status_code": 301
+  },
+  {
+    "from": "/services/ecommerce-development/development-marketpleisu-on-laravel",
+    "to": "/services/ecommerce-development/marketplace-on-laravel",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/sistema-upravlinnia-koristuvacami",
+    "to": "/services/web-portal-development/user-management-system",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/sistema-rolei-ta-dostupiv",
+    "to": "/services/web-portal-development/roles-and-access-system",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/kontentna-sistema",
+    "to": "/services/web-portal-development/content-system",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/moduli-services",
+    "to": "/services/web-portal-development/service-modules",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/api-integraciyi",
+    "to": "/services/web-portal-development/api-integrations",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/informaciini-portali",
+    "to": "/services/web-portal-development/information-portals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/korporativni-portali",
+    "to": "/services/web-portal-development/corporate-portals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/b2b-portali",
+    "to": "/services/web-portal-development/b2b-portals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/osvitni-portali",
+    "to": "/services/web-portal-development/education-portals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/servisni-portali",
+    "to": "/services/web-portal-development/service-portals",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/skilki-casu-zaimaje-development-web-portal",
+    "to": "/services/web-portal-development/how-long-does-portal-development-take",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/ci-mozna-masstabuvati-web-portal",
+    "to": "/services/web-portal-development/can-you-scale-a-web-portal",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/ci-mozna-integruvati-portal-z-insimi-sistemami",
+    "to": "/services/web-portal-development/can-you-integrate-the-portal",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/ci-mozna-stvoriti-mobilnii-dodatok-for-portal",
+    "to": "/services/web-portal-development/mobile-app-for-portal",
+    "status_code": 301
+  },
+  {
+    "from": "/services/web-portal-development/ci-mozna-zapuskati-portal-poetapno",
+    "to": "/services/web-portal-development/phased-portal-launch",
+    "status_code": 301
+  },
+  {
+    "from": "/services/cms-development/development-saitu-on-wordpress",
+    "to": "/services/cms-development/wordpress-website-development",
+    "status_code": 301
+  }
+]

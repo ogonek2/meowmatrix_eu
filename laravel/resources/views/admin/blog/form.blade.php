@@ -37,6 +37,7 @@
     </div>
 </div>
 @endif
+<div><label class="admin-label">Markets (comma codes: eu,pl,nl,ie,se — empty = all hosts)</label><input name="markets" value="{{ old('markets', collect($item->markets)->implode(',')) }}" class="admin-input" placeholder="pl,eu"></div>
 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured',$item->is_featured))> Featured</label>
 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$item->is_active ?? true))> Active</label>
 <button class="admin-btn">Save</button>

@@ -27,6 +27,10 @@ class Portfolio extends Model
         'github_url',
         'sort_order',
         'is_featured',
+        'is_demo',
+        'markets',
+        'demo_label',
+        'demo_disclaimer',
         'is_active',
         'meta_title',
         'meta_description',
@@ -43,7 +47,9 @@ class Portfolio extends Model
             'technologies' => 'array',
             'gallery' => 'array',
             'results' => 'array',
+            'markets' => 'array',
             'is_featured' => 'boolean',
+            'is_demo' => 'boolean',
             'is_active' => 'boolean',
             'seeded' => 'boolean',
         ];
@@ -57,6 +63,22 @@ class Portfolio extends Model
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order')->orderByDesc('id');
+    }
+
+    public function scopeForMarket($query, ?string $code = null)
+    {
+        return \App\Support\Market::scopeForCurrentMarket($query);
+    }
+
+    public function demoBadgeLabel(): string
+    {
+        return $this->demo_label ?: 'Demo / concept project';
+    }
+
+    public function demoDisclaimerText(): string
+    {
+        return $this->demo_disclaimer
+            ?: 'This is a fictional demo / concept case for illustration. Brand names are invented. Any metrics are scenario figures, not achieved client results.';
     }
 
     public function imageUrl(): ?string

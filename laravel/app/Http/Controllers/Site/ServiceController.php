@@ -67,8 +67,8 @@ class ServiceController extends Controller
             'service' => $service,
             'parent' => $parent,
             'faqs' => Faq::query()->active()->ordered()->limit(5)->get(),
-            'relatedCases' => Portfolio::query()->active()->ordered()->limit(3)->get(),
-            'relatedPosts' => BlogPost::query()->published()->ordered()->limit(3)->get(),
+            'relatedCases' => Portfolio::query()->active()->forMarket()->ordered()->limit(3)->get(),
+            'relatedPosts' => BlogPost::query()->published()->forMarket()->ordered()->limit(3)->get(),
             'relatedServices' => Service::query()
                 ->active()
                 ->roots()

@@ -19,6 +19,7 @@ class BlogPost extends Model
         'image',
         'og_image',
         'is_featured',
+        'markets',
         'is_active',
         'sort_order',
         'published_at',
@@ -35,7 +36,13 @@ class BlogPost extends Model
             'is_active' => 'boolean',
             'seeded' => 'boolean',
             'published_at' => 'datetime',
+            'markets' => 'array',
         ];
+    }
+
+    public function scopeForMarket($query, ?string $code = null)
+    {
+        return \App\Support\Market::scopeForCurrentMarket($query);
     }
 
     public function category(): BelongsTo

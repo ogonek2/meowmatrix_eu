@@ -6,10 +6,17 @@
             </a>
             <p class="mt-5 max-w-md text-sm leading-relaxed text-mist-300">
                 Ukrainian product studio working with clients across Europe. Strategy, design and engineering in one orbit.
+                @php($m = \App\Support\Market::current())
+                @if(($m['code'] ?? 'eu') !== 'eu')
+                    Currently viewing the {{ $m['label'] ?? '' }} site ({{ $m['currency'] ?? '' }} context).
+                @endif
             </p>
             <p class="mt-4 text-sm text-mist-100">
                 <a class="font-medium hover:text-accent" href="mailto:{{ contact_email() }}">{{ contact_email() }}</a>
             </p>
+            <div class="mt-5">
+                @include('partials.country-switcher')
+            </div>
         </div>
         <div>
             <p class="eyebrow mb-4">Explore</p>

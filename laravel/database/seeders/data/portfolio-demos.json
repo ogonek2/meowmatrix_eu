@@ -1,0 +1,402 @@
+{
+  "data": [
+    {
+      "source_key": "demo-portfolio-pl-1",
+      "slug": "demo-pl-nordknit-store",
+      "title": "NordKnit Outfitters — D2C knitwear storefront (demo)",
+      "description": "Fictional D2C knitwear brand for the Polish market: BLIK-ready checkout concept, Paczkomat delivery options, and Allegro-aware catalog notes.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional D2C knitwear brand for the Polish market: BLIK-ready checkout concept, Paczkomat delivery options, and Allegro-aware catalog notes.</p>\n<p>This case exists to show how MEOWMATRIX frames PL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for PL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>checkout completion scenario:</strong> +18% vs baseline concept wireframe — illustrative scenario only</li><li><strong>locker share of shipments:</strong> 42% (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "ecommerce",
+      "client_name": "Fictional brand (PL demo)",
+      "technologies": [
+        "Laravel",
+        "Vue.js",
+        "BLIK (scenario)",
+        "Parcel lockers"
+      ],
+      "results": {
+        "checkout_completion_scenario": "+18% vs baseline concept wireframe",
+        "locker_share_of_shipments": "42% (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "pl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 101,
+      "meta_title": "NordKnit Outfitters — D2C knitwear storefront (demo) | Demo ",
+      "meta_description": "Fictional D2C knitwear brand for the Polish market: BLIK-ready checkout concept, Paczkomat delivery options, and Allegro-aware catalog notes.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-pl-2",
+      "slug": "demo-pl-craftloop-b2b",
+      "title": "CraftLoop Supplies — B2B reorder portal (demo)",
+      "description": "Fictional B2B portal for craft suppliers selling into Poland: account pricing, reorder lists, and PLN invoices as a concept flow.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional B2B portal for craft suppliers selling into Poland: account pricing, reorder lists, and PLN invoices as a concept flow.</p>\n<p>This case exists to show how MEOWMATRIX frames PL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for PL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>repeat order time scenario:</strong> −35% clicks vs email-order baseline (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "portal",
+      "client_name": "Fictional brand (PL demo)",
+      "technologies": [
+        "Laravel",
+        "Filament",
+        "B2B pricing"
+      ],
+      "results": {
+        "repeat_order_time_scenario": "−35% clicks vs email-order baseline (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "pl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 102,
+      "meta_title": "CraftLoop Supplies — B2B reorder portal (demo) | Demo case",
+      "meta_description": "Fictional B2B portal for craft suppliers selling into Poland: account pricing, reorder lists, and PLN invoices as a concept flow.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-pl-3",
+      "slug": "demo-pl-clinicbook-landing",
+      "title": "ClinicBook Dental — campaign landing (demo)",
+      "description": "Fictional dental clinic campaign landing for Polish cities: appointment CTA, treatment packages, and trust blocks — concept only.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional dental clinic campaign landing for Polish cities: appointment CTA, treatment packages, and trust blocks — concept only.</p>\n<p>This case exists to show how MEOWMATRIX frames PL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for PL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>lead form completion scenario:</strong> 27% of sessions (illustrative scenario) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "marketing",
+      "client_name": "Fictional brand (PL demo)",
+      "technologies": [
+        "Landing page",
+        "Forms",
+        "GA4 events"
+      ],
+      "results": {
+        "lead_form_completion_scenario": "27% of sessions (illustrative scenario)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "pl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 103,
+      "meta_title": "ClinicBook Dental — campaign landing (demo) | Demo case",
+      "meta_description": "Fictional dental clinic campaign landing for Polish cities: appointment CTA, treatment packages, and trust blocks — concept only.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-nl-4",
+      "slug": "demo-nl-fietsgrid-shop",
+      "title": "FietsGrid Parts — Dutch cycling parts store (demo)",
+      "description": "Fictional NL bike-parts shop concept with iDEAL-oriented checkout planning and EU shipping toggles.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional NL bike-parts shop concept with iDEAL-oriented checkout planning and EU shipping toggles.</p>\n<p>This case exists to show how MEOWMATRIX frames NL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for NL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>mobile checkout share scenario:</strong> 61% of concept test sessions (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "ecommerce",
+      "client_name": "Fictional brand (NL demo)",
+      "technologies": [
+        "Laravel",
+        "iDEAL/Wero awareness",
+        "Vue.js"
+      ],
+      "results": {
+        "mobile_checkout_share_scenario": "61% of concept test sessions (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "nl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 104,
+      "meta_title": "FietsGrid Parts — Dutch cycling parts store (demo) | Demo ca",
+      "meta_description": "Fictional NL bike-parts shop concept with iDEAL-oriented checkout planning and EU shipping toggles.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-nl-5",
+      "slug": "demo-nl-harbour-light-donate",
+      "title": "Harbour Light Fund — multilingual donate flow (demo)",
+      "description": "Fictional Dutch foundation donate experience (EN/NL concept): recurring gifts, CRM handoff notes, accessibility-minded forms.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Dutch foundation donate experience (EN/NL concept): recurring gifts, CRM handoff notes, accessibility-minded forms.</p>\n<p>This case exists to show how MEOWMATRIX frames NL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for NL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>recurring opt in scenario:</strong> 22% of donors in prototype scenario — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "nonprofit",
+      "client_name": "Fictional brand (NL demo)",
+      "technologies": [
+        "Laravel",
+        "Multilingual",
+        "Donations"
+      ],
+      "results": {
+        "recurring_opt_in_scenario": "22% of donors in prototype scenario"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "nl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 105,
+      "meta_title": "Harbour Light Fund — multilingual donate flow (demo) | Demo ",
+      "meta_description": "Fictional Dutch foundation donate experience (EN/NL concept): recurring gifts, CRM handoff notes, accessibility-minded forms.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-nl-6",
+      "slug": "demo-nl-atelier-cms",
+      "title": "Atelier Noord — brand site + CMS (demo)",
+      "description": "Fictional Rotterdam design studio marketing site with structured case modules and editor-safe CMS fields.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Rotterdam design studio marketing site with structured case modules and editor-safe CMS fields.</p>\n<p>This case exists to show how MEOWMATRIX frames NL market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for NL work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>lcp scenario:</strong> 1.8s on reference mobile profile (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "website",
+      "client_name": "Fictional brand (NL demo)",
+      "technologies": [
+        "CMS",
+        "Tailwind CSS",
+        "Laravel"
+      ],
+      "results": {
+        "lcp_scenario": "1.8s on reference mobile profile (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "nl",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 106,
+      "meta_title": "Atelier Noord — brand site + CMS (demo) | Demo case",
+      "meta_description": "Fictional Rotterdam design studio marketing site with structured case modules and editor-safe CMS fields.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-ie-7",
+      "slug": "demo-ie-atlantic-goods",
+      "title": "Atlantic Goods Co. — Ireland→UK/EU store (demo)",
+      "description": "Fictional Irish D2C brand selling to IE/UK/EU: EUR checkout with GBP awareness notes and cross-border delivery messaging.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Irish D2C brand selling to IE/UK/EU: EUR checkout with GBP awareness notes and cross-border delivery messaging.</p>\n<p>This case exists to show how MEOWMATRIX frames IE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for IE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>cross border share scenario:</strong> 44% of concept orders outside IE (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "ecommerce",
+      "client_name": "Fictional brand (IE demo)",
+      "technologies": [
+        "Laravel",
+        "Stripe-class payments",
+        "Multi-zone shipping"
+      ],
+      "results": {
+        "cross_border_share_scenario": "44% of concept orders outside IE (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "ie",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 107,
+      "meta_title": "Atlantic Goods Co. — Ireland→UK/EU store (demo) | Demo case",
+      "meta_description": "Fictional Irish D2C brand selling to IE/UK/EU: EUR checkout with GBP awareness notes and cross-border delivery messaging.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-ie-8",
+      "slug": "demo-ie-greenledger-saas",
+      "title": "GreenLedger — SME sustainability microsite (demo)",
+      "description": "Fictional Irish SaaS marketing site with product narrative, pricing placeholder structure (no prices), and demo request flow.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Irish SaaS marketing site with product narrative, pricing placeholder structure (no prices), and demo request flow.</p>\n<p>This case exists to show how MEOWMATRIX frames IE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for IE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>demo request rate scenario:</strong> 3.4% of visits (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "saas",
+      "client_name": "Fictional brand (IE demo)",
+      "technologies": [
+        "Next.js-ready UI",
+        "Laravel API notes",
+        "Forms"
+      ],
+      "results": {
+        "demo_request_rate_scenario": "3.4% of visits (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "ie",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 108,
+      "meta_title": "GreenLedger — SME sustainability microsite (demo) | Demo cas",
+      "meta_description": "Fictional Irish SaaS marketing site with product narrative, pricing placeholder structure (no prices), and demo request flow.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-ie-9",
+      "slug": "demo-ie-harbour-b2b",
+      "title": "Harbour Wholesale — trade portal (demo)",
+      "description": "Fictional Irish wholesale portal: trade logins, net-price lists, and order history as a concept build.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Irish wholesale portal: trade logins, net-price lists, and order history as a concept build.</p>\n<p>This case exists to show how MEOWMATRIX frames IE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for IE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>quote to order scenario:</strong> 1.6× faster than email thread baseline (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "portal",
+      "client_name": "Fictional brand (IE demo)",
+      "technologies": [
+        "B2B portal",
+        "Roles",
+        "Laravel"
+      ],
+      "results": {
+        "quote_to_order_scenario": "1.6× faster than email thread baseline (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "ie",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 109,
+      "meta_title": "Harbour Wholesale — trade portal (demo) | Demo case",
+      "meta_description": "Fictional Irish wholesale portal: trade logins, net-price lists, and order history as a concept build.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-se-10",
+      "slug": "demo-se-fjallcart",
+      "title": "FjällCart Outdoor — Swedish e-commerce checkout (demo)",
+      "description": "Fictional outdoor retailer for Sweden: Swish + invoice payment patterns and delivery-choice UX as a concept storefront.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional outdoor retailer for Sweden: Swish + invoice payment patterns and delivery-choice UX as a concept storefront.</p>\n<p>This case exists to show how MEOWMATRIX frames SE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for SE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>swish share scenario:</strong> 38% of concept checkouts (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "ecommerce",
+      "client_name": "Fictional brand (SE demo)",
+      "technologies": [
+        "Laravel",
+        "Swish (scenario)",
+        "Invoice payments"
+      ],
+      "results": {
+        "swish_share_scenario": "38% of concept checkouts (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "se",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 110,
+      "meta_title": "FjällCart Outdoor — Swedish e-commerce checkout (demo) | Dem",
+      "meta_description": "Fictional outdoor retailer for Sweden: Swish + invoice payment patterns and delivery-choice UX as a concept storefront.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-se-11",
+      "slug": "demo-se-norrportal",
+      "title": "NorrPortal — Nordic B2B customer portal (demo)",
+      "description": "Fictional Swedish manufacturer portal for Nordic buyers: account prices, SEK/EUR display notes, and phased module rollout.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Swedish manufacturer portal for Nordic buyers: account prices, SEK/EUR display notes, and phased module rollout.</p>\n<p>This case exists to show how MEOWMATRIX frames SE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for SE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>self serve reorder scenario:</strong> 55% of repeat lines in prototype (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "portal",
+      "client_name": "Fictional brand (SE demo)",
+      "technologies": [
+        "B2B",
+        "Multi-currency display",
+        "Laravel"
+      ],
+      "results": {
+        "self_serve_reorder_scenario": "55% of repeat lines in prototype (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "se",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 111,
+      "meta_title": "NorrPortal — Nordic B2B customer portal (demo) | Demo case",
+      "meta_description": "Fictional Swedish manufacturer portal for Nordic buyers: account prices, SEK/EUR display notes, and phased module rollout.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    },
+    {
+      "source_key": "demo-portfolio-se-12",
+      "slug": "demo-se-lagom-content",
+      "title": "Lagom Content Hub — education-style portal (demo)",
+      "description": "Fictional Swedish content/education hub with learner roles and resource libraries — demo concept only.",
+      "content": "<p><strong>Demo / concept project.</strong> Fictional Swedish content/education hub with learner roles and resource libraries — demo concept only.</p>\n<p>This case exists to show how MEOWMATRIX frames SE market context (payments, delivery, marketplaces) inside a storefront or portal narrative. It is not a client engagement.</p>\n<h2>Scenario focus</h2>\n<p>We explored information architecture, checkout or portal flows, and CMS editability appropriate for English-language buyers evaluating a Ukrainian studio for SE work.</p>\n<h2>Illustrative scenario figures</h2>\n<ul><li><strong>weekly active learners scenario:</strong> 1.2k in synthetic dataset (illustrative) — illustrative scenario only</li></ul>\n<p>Do not treat these numbers as promises or past performance.</p>",
+      "category": "portal",
+      "client_name": "Fictional brand (SE demo)",
+      "technologies": [
+        "Education portal",
+        "Roles",
+        "CMS modules"
+      ],
+      "results": {
+        "weekly_active_learners_scenario": "1.2k in synthetic dataset (illustrative)"
+      },
+      "is_featured": false,
+      "is_demo": true,
+      "markets": [
+        "se",
+        "eu"
+      ],
+      "demo_label": "Demo / concept project",
+      "demo_disclaimer": "This is a fictional demo / concept project for illustration on meowmatrix.eu country sites. Brand names are invented. Any metrics are illustrative scenario figures, not achieved client results. No client testimonials are claimed.",
+      "sort_order": 112,
+      "meta_title": "Lagom Content Hub — education-style portal (demo) | Demo cas",
+      "meta_description": "Fictional Swedish content/education hub with learner roles and resource libraries — demo concept only.",
+      "is_active": true,
+      "challenges": "Demonstrate local market checkout/portal patterns without implying a real client engagement.",
+      "solutions": "Label the case clearly as demo/concept, use fictional branding, and mark metrics as illustrative scenarios.",
+      "project_url": null,
+      "image_url": null
+    }
+  ]
+}

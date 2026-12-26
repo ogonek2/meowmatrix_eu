@@ -30,10 +30,31 @@ if (! function_exists('media_public_url')) {
 if (! function_exists('site_url')) {
     function site_url(string $path = '/'): string
     {
+        // On public market hosts, build absolute URLs for the current country/EU host.
+        // Never call Market while resolving a CMS request (would mis-detect / recurse).
+        if (app()->bound('request') && request() !== null) {
+            $host = strtolower((string) request()->getHost());
+            if ($host !== ''
+                && ! \App\Support\Host::isCmsRequest()
+                && \App\Support\Market::isPublicHost($host)) {
+                return \App\Support\Market::urlFor(
+                    \App\Support\Market::code(),
+                    $path
+                );
+            }
+        }
+
         $base = rtrim((string) config('meowmatrix.site_url', config('app.url')), '/');
         $path = '/'.ltrim($path, '/');
 
         return $path === '/' ? $base.'/' : $base.$path;
+    }
+}
+
+if (! function_exists('market_url')) {
+    function market_url(string $code, string $path = '/'): string
+    {
+        return \App\Support\Market::urlFor($code, $path);
     }
 }
 

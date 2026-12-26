@@ -4,11 +4,17 @@
 <section class="container-page py-14 md:py-18">
     @include('partials.breadcrumbs')
     <p class="eyebrow">{{ $item->category ?: 'Case study' }}</p>
+    @if($item->is_demo)
+        <p class="demo-badge demo-badge--page mt-4">{{ $item->demoBadgeLabel() }}</p>
+    @endif
     <h1 class="display mt-4 max-w-4xl">{{ $item->title }}</h1>
     @if($item->client_name)
         <p class="mt-4 text-sm font-semibold text-accent">{{ $item->client_name }}</p>
     @endif
     <p class="lede mt-6">{{ strip_tags($item->description) }}</p>
+    @if($item->is_demo)
+        <p class="demo-disclaimer mt-4">{{ $item->demoDisclaimerText() }}</p>
+    @endif
 </section>
 
 @if($item->imageUrl())
