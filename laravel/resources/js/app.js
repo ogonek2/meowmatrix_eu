@@ -18,6 +18,7 @@ function initMobileNav() {
 
     const links = panel.querySelectorAll('a');
     const bar = header.querySelector('.header-bar');
+    const desktopNavQuery = window.matchMedia('(min-width: 1024px)');
 
     const syncHeaderOffset = () => {
         if (! bar) return;
@@ -28,6 +29,9 @@ function initMobileNav() {
     };
 
     const setOpen = (open) => {
+        if (open && desktopNavQuery.matches) {
+            open = false;
+        }
         header.classList.toggle('is-nav-open', open);
         document.body.classList.toggle('is-nav-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -46,6 +50,7 @@ function initMobileNav() {
 
     toggle.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (desktopNavQuery.matches) return;
         setOpen(! isOpen());
     });
 
@@ -70,8 +75,16 @@ function initMobileNav() {
         setOpen(false);
     });
 
+    const onViewportChange = () => {
+        if (desktopNavQuery.matches) setOpen(false);
+        syncHeaderOffset();
+    };
+
     syncHeaderOffset();
-    window.addEventListener('resize', syncHeaderOffset);
+    window.addEventListener('resize', onViewportChange, { passive: true });
+    if (typeof desktopNavQuery.addEventListener === 'function') {
+        desktopNavQuery.addEventListener('change', onViewportChange);
+    }
 }
 
 function initCookieBanner() {

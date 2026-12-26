@@ -1,8 +1,28 @@
+@php
+    $navItems = [
+        ['route' => 'services.*', 'url' => route('services.index'), 'label' => 'Services'],
+        ['route' => 'cases.*', 'url' => route('cases.index'), 'label' => 'Cases'],
+        ['route' => 'blog.*', 'url' => route('blog.index'), 'label' => 'Blog'],
+        ['route' => 'team.*', 'url' => route('team.index'), 'label' => 'Team'],
+        ['route' => 'how-we-work', 'url' => route('how-we-work'), 'label' => 'How we work'],
+        ['route' => 'faq', 'url' => route('faq'), 'label' => 'FAQ'],
+        ['route' => 'brief', 'url' => route('brief'), 'label' => 'Brief'],
+    ];
+@endphp
 <header class="site-header" data-site-header>
     <div class="header-bar">
         <a href="{{ route('home') }}" class="brand" aria-label="MEOWMATRIX home">
             @include('partials.brand-logo', ['compact' => true])
         </a>
+
+        <nav class="header-nav" aria-label="Primary">
+            @foreach($navItems as $item)
+                <a
+                    class="header-nav-link {{ request()->routeIs($item['route']) ? 'is-active' : '' }}"
+                    href="{{ $item['url'] }}"
+                >{{ $item['label'] }}</a>
+            @endforeach
+        </nav>
 
         <div class="header-actions">
             <button type="button" class="btn-primary header-cta-contact" data-consult-open>Contact us</button>
@@ -23,7 +43,7 @@
         </div>
     </div>
 
-    {{-- Links stay in SSR HTML for SEO; visually revealed when open --}}
+    {{-- Mobile drawer: same destinations; revealed only below the desktop nav breakpoint --}}
     <div
         id="site-nav"
         class="nav-drawer"
@@ -32,13 +52,12 @@
     >
         <div class="nav-drawer-inner">
             <nav class="nav-drawer-links" aria-label="Primary">
-                <a class="nav-drawer-link {{ request()->routeIs('services.*') ? 'is-active' : '' }}" href="{{ route('services.index') }}">Services</a>
-                <a class="nav-drawer-link {{ request()->routeIs('cases.*') ? 'is-active' : '' }}" href="{{ route('cases.index') }}">Cases</a>
-                <a class="nav-drawer-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}" href="{{ route('blog.index') }}">Blog</a>
-                <a class="nav-drawer-link {{ request()->routeIs('team.*') ? 'is-active' : '' }}" href="{{ route('team.index') }}">Team</a>
-                <a class="nav-drawer-link {{ request()->routeIs('how-we-work') ? 'is-active' : '' }}" href="{{ route('how-we-work') }}">How we work</a>
-                <a class="nav-drawer-link {{ request()->routeIs('faq') ? 'is-active' : '' }}" href="{{ route('faq') }}">FAQ</a>
-                <a class="nav-drawer-link {{ request()->routeIs('brief') ? 'is-active' : '' }}" href="{{ route('brief') }}">Brief</a>
+                @foreach($navItems as $item)
+                    <a
+                        class="nav-drawer-link {{ request()->routeIs($item['route']) ? 'is-active' : '' }}"
+                        href="{{ $item['url'] }}"
+                    >{{ $item['label'] }}</a>
+                @endforeach
             </nav>
             <a href="mailto:{{ config('meowmatrix.contact_email') }}" class="nav-drawer-email">
                 {{ config('meowmatrix.contact_email') }}

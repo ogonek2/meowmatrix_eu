@@ -127,9 +127,10 @@
         @apply mx-auto w-full max-w-[1180px] px-4 sm:px-6 md:px-8;
     }
 
-    /* —— Header: fixed bar + ZZZ burger (desktop & mobile) —— */
+    /* —— Header: fixed bar; desktop inline nav + mobile burger —— */
     :root {
         --site-header-offset: 3.55rem;
+        --site-nav-desktop: 1024px;
     }
 
     @media (min-width: 640px) {
@@ -155,6 +156,7 @@
         border-bottom: 2px solid #2a2a2e;
         background: #0a0a0b;
         max-width: 100%;
+        overflow-x: clip;
     }
 
     .header-bar {
@@ -177,6 +179,12 @@
         }
     }
 
+    @media (min-width: 1024px) {
+        .header-bar {
+            gap: 1rem;
+        }
+    }
+
     .brand {
         display: inline-flex;
         flex: 0 1 auto;
@@ -185,6 +193,13 @@
         min-width: 0;
         /* Contact + burger leave room for the full wordmark */
         max-width: calc(100vw - 9.75rem);
+    }
+
+    @media (min-width: 1024px) {
+        .brand {
+            flex: 0 0 auto;
+            max-width: none;
+        }
     }
 
     .brand-mark {
@@ -237,6 +252,72 @@
         align-items: center;
         gap: 0.4rem;
         isolation: isolate;
+        margin-left: auto;
+    }
+
+    /* Desktop / wide tablet: full primary links in the bar */
+    .header-nav {
+        display: none;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 0.15rem 0.85rem;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .header-nav-link {
+        flex: 0 0 auto;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #d4d4d8;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 0.35rem 0;
+        border-bottom: 2px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .header-nav-link:hover,
+    .header-nav-link:focus-visible {
+        color: #fff;
+        border-bottom-color: var(--color-accent);
+        outline: none;
+    }
+
+    .header-nav-link.is-active {
+        color: #fff;
+        border-bottom-color: var(--color-accent);
+    }
+
+    @media (min-width: 1024px) {
+        .header-nav {
+            display: flex;
+        }
+
+        .burger-btn {
+            display: none !important;
+        }
+
+        .nav-drawer,
+        .nav-backdrop {
+            display: none !important;
+        }
+    }
+
+    @media (min-width: 1180px) {
+        .header-nav {
+            gap: 0.2rem 1.05rem;
+        }
+
+        .header-nav-link {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+        }
     }
 
     /* Narrow phones: full MEOWMATRIX + Contact + burger, no overlap */
