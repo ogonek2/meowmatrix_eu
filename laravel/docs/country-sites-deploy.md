@@ -90,3 +90,15 @@ Safe guarantees:
 - Portfolio: `is_demo`, `markets`, `demo_label`, `demo_disclaimer` are fillable for editors.
 - Blog posts: `markets` JSON (e.g. `["pl","eu"]`) controls host visibility; `null` = all hosts.
 - Services remain shared across hosts (rewritten EN); market flavour is in page chrome + country copy config (`config/meowmatrix.php` → `markets.*.copy`).
+
+## Multilingual (en / pl / nl / sv)
+
+```bash
+php artisan migrate --force
+php artisan meowmatrix:apply-eu-content-refresh
+php artisan meowmatrix:apply-i18n-translations
+```
+
+- Market default locales (no URL prefix): `pl`→Polish, `nl`→Dutch, `se`→Swedish, `ie`/`eu`→English.
+- Other languages use `/{locale}/...` on the same host.
+- CMS: choose language on login; switch with EN|PL|NL|SV tabs — saves never overwrite other locales.

@@ -8,12 +8,15 @@ use App\Models\BlogPost;
 use App\Models\Faq;
 use App\Models\Portfolio;
 use App\Models\Service;
+use App\Support\LocalizesContent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class BlogController extends Controller
 {
+    use LocalizesContent;
+
     public function index(Request $request): View
     {
         $categorySlug = $request->query('category');
@@ -24,6 +27,7 @@ class BlogController extends Controller
         }
 
         $posts = $query->paginate(12)->withQueryString();
+        $this->localizeCollection($posts->getCollection());
         $categories = BlogCategory::query()->active()->ordered()->withCount(['posts' => fn ($q) => $q->published()])->get();
 
         $canonicalQuery = [];
@@ -35,9 +39,9 @@ class BlogController extends Controller
         }
         $canonical = '/blog'.($canonicalQuery !== [] ? '?'.http_build_query($canonicalQuery) : '');
 
-        $title = 'Web Development Blog for European Teams | MEOWMATRIX';
+        $title = __('Web Development Blog for European Teams | MEOWMATRIX');
         if ($posts->currentPage() > 1) {
-            $title = 'Blog — page '.$posts->currentPage().' | MEOWMATRIX';
+            $title = __('Blog — page :page | MEOWMATRIX', ['page' => $posts->currentPage()]);
         }
 
         return view('site.blog.index', [
@@ -45,12 +49,12 @@ class BlogController extends Controller
             'categories' => $categories,
             'activeCategory' => $categorySlug,
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Blog', 'url' => route('blog.index')],
+                ['label' => __('Home'), 'url' => locale_route('home')],
+                ['label' => __('Blog'), 'url' => locale_route('blog.index')],
             ],
             'seo' => [
                 'title' => $title,
-                'description' => 'Practical guides on UX, conversion, technical SEO, architecture and full-stack delivery for European product teams.',
+                'description' => __('Practical guides on UX, conversion, technical SEO, architecture and full-stack delivery for European product teams.'),
                 'canonical' => $canonical,
                 'rel_prev' => $posts->previousPageUrl(),
                 'rel_next' => $posts->nextPageUrl(),
@@ -66,19 +70,20 @@ class BlogController extends Controller
             ->where('slug', $slug)
             ->with(['category', 'tags'])
             ->firstOrFail();
+        $this->localizeModel($post);
 
-        $relatedPosts = BlogPost::query()
+        $relatedPosts = $this->localizeCollection(BlogPost::query()
             ->published()
             ->forMarket()
             ->where('id', '!=', $post->id)
             ->when($post->blog_category_id, fn ($q) => $q->where('blog_category_id', $post->blog_category_id))
             ->ordered()
             ->limit(3)
-            ->get();
+            ->get());
 
-        $relatedServices = Service::query()->active()->roots()->inMainList()->ordered()->limit(4)->get();
-        $relatedCases = Portfolio::query()->active()->forMarket()->ordered()->limit(3)->get();
-        $faqs = Faq::query()->active()->ordered()->limit(4)->get();
+        $relatedServices = $this->localizeCollection(Service::query()->active()->roots()->inMainList()->ordered()->limit(4)->get());
+        $relatedCases = $this->localizeCollection(Portfolio::query()->active()->forMarket()->ordered()->limit(3)->get());
+        $faqs = $this->localizeCollection(Faq::query()->active()->ordered()->limit(4)->get());
 
         $description = $post->meta_description
             ?: Str::limit(trim(strip_tags((string) ($post->excerpt ?: $post->content))), 160);
@@ -90,10 +95,10 @@ class BlogController extends Controller
             'relatedCases' => $relatedCases,
             'faqs' => $faqs,
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Blog', 'url' => route('blog.index')],
-                ['label' => $post->category?->name ?? 'Article', 'url' => $post->category ? route('blog.index', ['category' => $post->category->slug]) : null],
-                ['label' => $post->title, 'url' => route('blog.show', $post->slug)],
+                ['label' => __('Home'), 'url' => locale_route('home')],
+                ['label' => __('Blog'), 'url' => locale_route('blog.index')],
+                ['label' => $post->category?->name ?? __('Article'), 'url' => $post->category ? locale_route('blog.index', ['category' => $post->category->slug]) : null],
+                ['label' => $post->title, 'url' => locale_route('blog.show', $post->slug)],
             ],
             'seo' => [
                 'title' => $post->meta_title ?: ($post->title.' | MEOWMATRIX Blog'),
