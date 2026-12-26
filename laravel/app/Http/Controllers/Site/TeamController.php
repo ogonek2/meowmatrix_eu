@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use App\Models\TeamMember;
+use App\Support\LocalizesContent;
 use App\Support\TeamProfilePresenter;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -12,13 +13,15 @@ use Illuminate\View\View;
 
 class TeamController extends Controller
 {
+    use LocalizesContent;
+
     public function index(): View
     {
         return view('site.team.index', [
-            'items' => TeamMember::query()->active()->ordered()->get(),
+            'items' => $this->localizeCollection(TeamMember::query()->active()->ordered()->get()),
             'seo' => [
-                'title' => 'Team | MEOWMATRIX',
-                'description' => 'Meet the MEOWMATRIX team — designers, engineers, and strategists working with European product teams.',
+                'title' => __('Team | MEOWMATRIX'),
+                'description' => __('Meet the MEOWMATRIX team — designers, engineers, and strategists working with European product teams.'),
                 'canonical' => '/team',
             ],
         ]);
@@ -32,13 +35,15 @@ class TeamController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
+        $this->localizeModel($member);
+
         $profile = TeamProfilePresenter::present($member);
 
-        $peers = TeamMember::query()
+        $peers = $this->localizeCollection(TeamMember::query()
             ->active()
             ->where('show_on_detail_page', true)
             ->ordered()
-            ->get();
+            ->get());
 
         $index = $peers->search(fn (TeamMember $peer) => $peer->id === $member->id);
         $previous = $index === false ? null : $peers->get($index === 0 ? $peers->count() - 1 : $index - 1);
@@ -50,13 +55,13 @@ class TeamController extends Controller
             'peers' => $peers,
             'previous' => $previous?->id === $member->id ? null : $previous,
             'next' => $next?->id === $member->id ? null : $next,
-            'relatedCases' => $this->relatedCases($profile['technologies']),
+            'relatedCases' => $this->localizeCollection($this->relatedCases($profile['technologies'])),
             'accent' => team_safe_accent($member->color ?? null),
             'accentInk' => team_accent_ink(team_safe_accent($member->color ?? null)),
             'breadcrumbs' => [
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Team', 'url' => route('team.index')],
-                ['label' => $member->name, 'url' => route('team.show', $member->slug)],
+                ['label' => __('Home'), 'url' => locale_route('home')],
+                ['label' => __('Team'), 'url' => locale_route('team.index')],
+                ['label' => $member->name, 'url' => locale_route('team.show', $member->slug)],
             ],
             'seo' => [
                 'title' => $member->name.' — '.$member->role.' | MEOWMATRIX',

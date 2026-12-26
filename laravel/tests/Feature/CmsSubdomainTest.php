@@ -63,16 +63,22 @@ class CmsSubdomainTest extends TestCase
 
     public function test_cms_host_admin_alias_redirect_targets(): void
     {
-        // Mirrors routes/web.php CMS-host /admin and /admin/{path} handlers
+        // CMS-host /admin aliases must land on absolute https CMS URLs.
         $root = Request::create('https://cms.meowmatrix.eu/admin?ref=nav', 'GET');
+        $rootUrl = Host::cmsUrl('/');
         $rootQs = $root->getQueryString();
-        $this->assertSame('/?ref=nav', '/'.($rootQs ? '?'.$rootQs : ''));
+        if ($rootQs) {
+            $rootUrl .= (str_contains($rootUrl, '?') ? '&' : '?').$rootQs;
+        }
+        $this->assertSame('https://cms.meowmatrix.eu/?ref=nav', $rootUrl);
 
         $login = Request::create('https://cms.meowmatrix.eu/admin/login?tab=1', 'GET');
-        $path = 'login';
-        $target = '/'.ltrim($path, '/');
+        $loginUrl = Host::cmsUrl('/login');
         $loginQs = $login->getQueryString();
-        $this->assertSame('/login?tab=1', $target.($loginQs ? '?'.$loginQs : ''));
+        if ($loginQs) {
+            $loginUrl .= (str_contains($loginUrl, '?') ? '&' : '?').$loginQs;
+        }
+        $this->assertSame('https://cms.meowmatrix.eu/login?tab=1', $loginUrl);
     }
 
     public function test_ensure_public_host_bounces_site_paths_off_cms_host(): void

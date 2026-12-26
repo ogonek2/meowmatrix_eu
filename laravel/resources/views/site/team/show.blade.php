@@ -15,13 +15,13 @@
 
     $heroFacts = collect([
         ['label' => __('Experience'), 'value' => $profile['experience_years'] ? __(':count yrs', ['count' => $profile['experience_years']]) : null],
-        ['label' => __('Seniority'), 'value' => $profile['seniority_level'] ? Str::title($profile['seniority_level']) : null],
+        ['label' => __('Seniority'), 'value' => $profile['seniority_level'] ? __(Str::lower($profile['seniority_level'])) : null],
         ['label' => __('Location'), 'value' => $profile['location']],
     ]);
 
     if ($isSparse) {
         $heroFacts = $heroFacts->merge([
-            ['label' => __('Format'), 'value' => $profile['work_format'] ? Str::title($profile['work_format']) : null],
+            ['label' => __('Format'), 'value' => $profile['work_format'] ? __(Str::lower($profile['work_format'])) : null],
             ['label' => __('English'), 'value' => $profile['english_level']],
             ['label' => __('Timezone'), 'value' => $profile['timezone']],
         ]);
@@ -32,7 +32,7 @@
     $asideFacts = $isSparse
         ? collect()
         : collect([
-            ['label' => __('Format'), 'value' => $profile['work_format'] ? Str::title($profile['work_format']) : null],
+            ['label' => __('Format'), 'value' => $profile['work_format'] ? __(Str::lower($profile['work_format'])) : null],
             ['label' => __('English'), 'value' => $profile['english_level']],
             ['label' => __('Timezone'), 'value' => $profile['timezone']],
             ['label' => __('Focus tools'), 'value' => $skills->isNotEmpty() ? $skills->take(3)->implode(' · ') : null],

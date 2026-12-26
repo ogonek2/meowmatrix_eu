@@ -20,6 +20,7 @@ class TeamMember extends Model
         'role',
         'short_bio',
         'bio',
+        'location',
     ];
 
     protected $fillable = [

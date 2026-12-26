@@ -343,5 +343,14 @@
   "Your name": "Your name",
   "Your name *": "Your name",
   "Your project": "Your project",
-  "Your rights": "Your rights"
+  "Your rights": "Your rights",
+  "web": "web",
+  "ecommerce": "ecommerce",
+  "Team | MEOWMATRIX": "Team | MEOWMATRIX",
+  "Meet the MEOWMATRIX team — designers, engineers, and strategists working with European product teams.": "Meet the MEOWMATRIX team — designers, engineers, and strategists working with European product teams.",
+  "junior": "Junior",
+  "middle": "Middle",
+  "senior": "Senior",
+  "hybrid": "Hybrid",
+  "office": "Office"
 }

@@ -77,6 +77,7 @@ class TeamMemberController extends Controller
             'role' => ['required', 'string', 'max:255'],
             'short_bio' => ['nullable', 'string'],
             'bio' => ['nullable', 'string'],
+            'location' => ['nullable', 'string', 'max:255'],
         ]);
 
         $data['slug'] = $data['slug'] ?: Str::slug($data['name']);

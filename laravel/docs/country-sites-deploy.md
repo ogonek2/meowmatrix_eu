@@ -95,9 +95,12 @@ Safe guarantees:
 
 ```bash
 php artisan migrate --force
-php artisan meowmatrix:apply-eu-content-refresh
-php artisan meowmatrix:apply-i18n-translations
+php artisan meowmatrix:apply-i18n-translations --only-missing
+php artisan cache:clear
+php artisan view:clear
 ```
+
+`--only-missing` writes translation fields that are still empty and leaves existing CMS edits, including English source rows, unchanged. Do not run a full `db:seed`.
 
 - Market default locales (no URL prefix): `pl`→Polish, `nl`→Dutch, `se`→Swedish, `ie`/`eu`→English.
 - Other languages use `/{locale}/...` on the same host.

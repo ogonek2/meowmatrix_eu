@@ -1,0 +1,221 @@
+[
+  {
+    "source_key": "crm-portfolio-14",
+    "title": "Foxy Books — plattform och forum för en bokklubb",
+    "description": "Communityplattform för en barnbokklubb med forum och uppföljning av läsningen.",
+    "content": "<p>Communityplattform för en barnbokklubb med forum och uppföljning av läsningen.</p>",
+    "client_name": "Foxy Books (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "Webhook-integration",
+      "Användarautentisering och roller",
+      "Vue.js",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Foxy Books — plattform och forum för en bokklubb | Fallstudie",
+    "meta_description": "Communityplattform för en barnbokklubb med forum och uppföljning av läsningen."
+  },
+  {
+    "source_key": "crm-portfolio-12",
+    "title": "NOEMAmed — e-handel för medicinska premiumkläder",
+    "description": "Webbutik för medicinska premiumkläder med en genomarbetad katalog.",
+    "content": "<p>Webbutik för medicinska premiumkläder med en genomarbetad katalog.</p>",
+    "client_name": "NOEMAmed (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "Scss",
+      "SaaS",
+      "JavaScript",
+      "PHP",
+      "Filament",
+      "BunnyCDN"
+    ],
+    "meta_title": "NOEMAmed — e-handel för medicinska premiumkläder | Fallstudie",
+    "meta_description": "Webbutik för medicinska premiumkläder med en genomarbetad katalog."
+  },
+  {
+    "source_key": "crm-portfolio-8",
+    "title": "ENOT-24 — webbplats för kemtvätt",
+    "description": "Tjänstewebbplats för ett kemtvättsföretag med tydliga erbjudanden och kontaktvägar.",
+    "content": "<p>Tjänstewebbplats för ett kemtvättsföretag med tydliga erbjudanden och kontaktvägar.</p>",
+    "client_name": "ENOT-24",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind CSS",
+      "Filament",
+      "PHP",
+      "JavaScript",
+      "API"
+    ],
+    "meta_title": "ENOT-24 — webbplats för kemtvätt | Fallstudie",
+    "meta_description": "Tjänstewebbplats för ett kemtvättsföretag med tydliga erbjudanden och kontaktvägar."
+  },
+  {
+    "source_key": "crm-portfolio-17",
+    "title": "Bilyi Kit — kemtvätt och skorestaurering",
+    "description": "Webbplats för professionell kemtvätt och skorestaurering.",
+    "content": "<p>Webbplats för professionell kemtvätt och skorestaurering.</p>",
+    "client_name": "Bilyi Kit (Lviv / Kiev, Ukraina)",
+    "technologies": [
+      "PHP",
+      "JavaScript",
+      "HTML",
+      "Scss",
+      "Sass",
+      "CSS"
+    ],
+    "meta_title": "Bilyi Kit — kemtvätt och skorestaurering | Fallstudie",
+    "meta_description": "Webbplats för professionell kemtvätt och skorestaurering."
+  },
+  {
+    "source_key": "crm-portfolio-16",
+    "title": "Vesela Varenychka — e-handel och leverans av frysvaror",
+    "description": "Webbutik och leveranstjänst för frysta halvfabrikat.",
+    "content": "<p>Webbutik och leveranstjänst för frysta halvfabrikat.</p>",
+    "client_name": "Vesela Varenychka (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Vesela Varenychka — e-handel och leverans av frysvaror | Fallstudie",
+    "meta_description": "Webbutik och leveranstjänst för frysta halvfabrikat."
+  },
+  {
+    "source_key": "crm-portfolio-18",
+    "title": "Zmart — marknadsplats för hem och teknik",
+    "description": "Skalbar e-handelsmarknadsplats för hemprodukter och elektronik.",
+    "content": "<p>Skalbar e-handelsmarknadsplats för hemprodukter och elektronik.</p>",
+    "client_name": "zmart (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "JavaScript",
+      "CDN",
+      "Filament",
+      "PHP"
+    ],
+    "meta_title": "Zmart — marknadsplats för hem och teknik | Fallstudie",
+    "meta_description": "Skalbar e-handelsmarknadsplats för hemprodukter och elektronik."
+  },
+  {
+    "source_key": "crm-portfolio-15",
+    "title": "Stichting VOLYA — webbplattform för en ideell stiftelse (Nederländerna)",
+    "description": "Webbplattform för en välgörenhetsstiftelse som verkar mellan Nederländerna och Ukraina.",
+    "content": "<p>Webbplattform för en välgörenhetsstiftelse som verkar mellan Nederländerna och Ukraina.</p>",
+    "client_name": "Stichting VOLYA (Nederländerna / Ukraina)",
+    "technologies": [
+      "TypeScript",
+      "Tailwind CSS",
+      "Stripe API",
+      "Flerspråkighet (i18n)",
+      "Webhook- och CRM-integration",
+      "Vue.js",
+      "Laravel",
+      "PHP",
+      "JavaScript",
+      "Google Auth API"
+    ],
+    "meta_title": "Stichting VOLYA — webbplattform för en ideell stiftelse (Nederländerna) | Fallstudie",
+    "meta_description": "Webbplattform för en välgörenhetsstiftelse som verkar mellan Nederländerna och Ukraina."
+  },
+  {
+    "source_key": "crm-portfolio-13",
+    "title": "TeploService — e-handel för värme och klimat",
+    "description": "Webbutik och tjänstesajt för värme och ventilation.",
+    "content": "<p>Webbutik och tjänstesajt för värme och ventilation.</p>",
+    "client_name": "TeploService (Tjernivtsi, Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Scss",
+      "SaaS",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "TeploService — e-handel för värme och klimat | Fallstudie",
+    "meta_description": "Webbutik och tjänstesajt för värme och ventilation."
+  },
+  {
+    "source_key": "crm-portfolio-11",
+    "title": "XO STORE BRAND — e-handel för hållbart mode i Polen",
+    "description": "E-handelsupplevelse för ett klädmärke i Polen och EU.",
+    "content": "<p>E-handelsupplevelse för ett klädmärke i Polen och EU.</p>",
+    "client_name": "XO STORE (Polen / EU)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "XO STORE BRAND — e-handel för hållbart mode i Polen | Fallstudie",
+    "meta_description": "E-handelsupplevelse för ett klädmärke i Polen och EU."
+  },
+  {
+    "source_key": "crm-portfolio-10",
+    "title": "Professionell BMW-bilservice i Kiev",
+    "description": "Webbplats för en specialiserad BMW-verkstad i Kiev.",
+    "content": "<p>Webbplats för en specialiserad BMW-verkstad i Kiev.</p>",
+    "client_name": "ALFA-TECH-SERVICE",
+    "technologies": [
+      "Vue.js",
+      "Tailwind.css",
+      "HTML",
+      "SCSS",
+      "SASS"
+    ],
+    "meta_title": "Professionell BMW-bilservice i Kiev | Fallstudie",
+    "meta_description": "Webbplats för en specialiserad BMW-verkstad i Kiev."
+  },
+  {
+    "source_key": "crm-portfolio-19",
+    "title": "Mtoys — leksaker för lek och presenter",
+    "description": "E-handelsupplevelse för en leksakshandlare.",
+    "content": "<p>E-handelsupplevelse för en leksakshandlare.</p>",
+    "client_name": "MTOYS",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Tailwind.css",
+      "SAAS",
+      "Google Ads",
+      "HTML5"
+    ],
+    "meta_title": "Mtoys — leksaker för lek och presenter | Fallstudie",
+    "meta_description": "E-handelsupplevelse för en leksakshandlare."
+  },
+  {
+    "source_key": "crm-portfolio-20",
+    "title": "DOMEXO — varor för hem, kök och badrum",
+    "description": "E-handelsprojekt för en katalog med hemprodukter.",
+    "content": "<p>E-handelsprojekt för en katalog med hemprodukter.</p>",
+    "client_name": "DOMEXO",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Filament",
+      "API",
+      "HTML5",
+      "SASS",
+      "Tailwind.css",
+      "Google Ads"
+    ],
+    "meta_title": "DOMEXO — varor för hem, kök och badrum | Fallstudie",
+    "meta_description": "E-handelsprojekt för en katalog med hemprodukter."
+  }
+]

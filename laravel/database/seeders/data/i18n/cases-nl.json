@@ -1,0 +1,221 @@
+[
+  {
+    "source_key": "crm-portfolio-14",
+    "title": "Foxy Books — platform en forum voor een boekenclub",
+    "description": "Communityplatform voor een kinderboekenclub met forum en leesregistratie.",
+    "content": "<p>Communityplatform voor een kinderboekenclub met forum en leesregistratie.</p>",
+    "client_name": "Foxy Books (Oekraïne)",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "Webhook-integratie",
+      "Gebruikersauthenticatie en rollen",
+      "Vue.js",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Foxy Books — platform en forum voor een boekenclub | Casestudy",
+    "meta_description": "Communityplatform voor een kinderboekenclub met forum en leesregistratie."
+  },
+  {
+    "source_key": "crm-portfolio-12",
+    "title": "NOEMAmed — webshop voor premium medische kleding",
+    "description": "Webshop voor premium medische kleding met een verzorgde catalogus.",
+    "content": "<p>Webshop voor premium medische kleding met een verzorgde catalogus.</p>",
+    "client_name": "NOEMAmed (Oekraïne)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "Scss",
+      "SaaS",
+      "JavaScript",
+      "PHP",
+      "Filament",
+      "BunnyCDN"
+    ],
+    "meta_title": "NOEMAmed — webshop voor premium medische kleding | Casestudy",
+    "meta_description": "Webshop voor premium medische kleding met een verzorgde catalogus."
+  },
+  {
+    "source_key": "crm-portfolio-8",
+    "title": "ENOT-24 — website voor een stomerij",
+    "description": "Dienstwebsite voor een stomerij met een helder aanbod en duidelijke contactroutes.",
+    "content": "<p>Dienstwebsite voor een stomerij met een helder aanbod en duidelijke contactroutes.</p>",
+    "client_name": "ENOT-24",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind CSS",
+      "Filament",
+      "PHP",
+      "JavaScript",
+      "API"
+    ],
+    "meta_title": "ENOT-24 — website voor een stomerij | Casestudy",
+    "meta_description": "Dienstwebsite voor een stomerij met een helder aanbod en duidelijke contactroutes."
+  },
+  {
+    "source_key": "crm-portfolio-17",
+    "title": "Bilyi Kit — stomerij en schoenrestauratie",
+    "description": "Website voor een professionele stomerij en schoenrestauratie.",
+    "content": "<p>Website voor een professionele stomerij en schoenrestauratie.</p>",
+    "client_name": "Bilyi Kit (Lviv / Kiev, Oekraïne)",
+    "technologies": [
+      "PHP",
+      "JavaScript",
+      "HTML",
+      "Scss",
+      "Sass",
+      "CSS"
+    ],
+    "meta_title": "Bilyi Kit — stomerij en schoenrestauratie | Casestudy",
+    "meta_description": "Website voor een professionele stomerij en schoenrestauratie."
+  },
+  {
+    "source_key": "crm-portfolio-16",
+    "title": "Vesela Varenychka — webshop en bezorging van diepvriesproducten",
+    "description": "Webshop en bezorgdienst voor diepvries-halfproducten.",
+    "content": "<p>Webshop en bezorgdienst voor diepvries-halfproducten.</p>",
+    "client_name": "Vesela Varenychka (Oekraïne)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Vesela Varenychka — webshop en bezorging van diepvriesproducten | Casestudy",
+    "meta_description": "Webshop en bezorgdienst voor diepvries-halfproducten."
+  },
+  {
+    "source_key": "crm-portfolio-18",
+    "title": "Zmart — marktplaats voor wonen en techniek",
+    "description": "Schaalbare e-commercemarktplaats voor huishoudartikelen en elektronica.",
+    "content": "<p>Schaalbare e-commercemarktplaats voor huishoudartikelen en elektronica.</p>",
+    "client_name": "zmart (Oekraïne)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "JavaScript",
+      "CDN",
+      "Filament",
+      "PHP"
+    ],
+    "meta_title": "Zmart — marktplaats voor wonen en techniek | Casestudy",
+    "meta_description": "Schaalbare e-commercemarktplaats voor huishoudartikelen en elektronica."
+  },
+  {
+    "source_key": "crm-portfolio-15",
+    "title": "Stichting VOLYA — webplatform voor een non-profitorganisatie (Nederland)",
+    "description": "Webplatform voor een liefdadigheidsstichting die tussen Nederland en Oekraïne werkt.",
+    "content": "<p>Webplatform voor een liefdadigheidsstichting die tussen Nederland en Oekraïne werkt.</p>",
+    "client_name": "Stichting VOLYA (Nederland / Oekraïne)",
+    "technologies": [
+      "TypeScript",
+      "Tailwind CSS",
+      "Stripe API",
+      "Meertaligheid (i18n)",
+      "Webhook- en CRM-integratie",
+      "Vue.js",
+      "Laravel",
+      "PHP",
+      "JavaScript",
+      "Google Auth API"
+    ],
+    "meta_title": "Stichting VOLYA — webplatform voor een non-profitorganisatie (Nederland) | Casestudy",
+    "meta_description": "Webplatform voor een liefdadigheidsstichting die tussen Nederland en Oekraïne werkt."
+  },
+  {
+    "source_key": "crm-portfolio-13",
+    "title": "TeploService — webshop voor verwarming en klimaat",
+    "description": "Webshop en servicesite voor verwarming en ventilatie.",
+    "content": "<p>Webshop en servicesite voor verwarming en ventilatie.</p>",
+    "client_name": "TeploService (Tsjernivtsi, Oekraïne)",
+    "technologies": [
+      "Laravel",
+      "Scss",
+      "SaaS",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "TeploService — webshop voor verwarming en klimaat | Casestudy",
+    "meta_description": "Webshop en servicesite voor verwarming en ventilatie."
+  },
+  {
+    "source_key": "crm-portfolio-11",
+    "title": "XO STORE BRAND — e-commerce voor duurzame mode in Polen",
+    "description": "E-commerce-merkervaring voor een kledinglabel in Polen en de EU.",
+    "content": "<p>E-commerce-merkervaring voor een kledinglabel in Polen en de EU.</p>",
+    "client_name": "XO STORE (Polen / EU)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "XO STORE BRAND — e-commerce voor duurzame mode in Polen | Casestudy",
+    "meta_description": "E-commerce-merkervaring voor een kledinglabel in Polen en de EU."
+  },
+  {
+    "source_key": "crm-portfolio-10",
+    "title": "Professionele BMW-autoservice in Kiev",
+    "description": "Website voor een gespecialiseerd BMW-servicecentrum in Kiev.",
+    "content": "<p>Website voor een gespecialiseerd BMW-servicecentrum in Kiev.</p>",
+    "client_name": "ALFA-TECH-SERVICE",
+    "technologies": [
+      "Vue.js",
+      "Tailwind.css",
+      "HTML",
+      "SCSS",
+      "SASS"
+    ],
+    "meta_title": "Professionele BMW-autoservice in Kiev | Casestudy",
+    "meta_description": "Website voor een gespecialiseerd BMW-servicecentrum in Kiev."
+  },
+  {
+    "source_key": "crm-portfolio-19",
+    "title": "Mtoys — speelgoed om mee te spelen en cadeau te geven",
+    "description": "E-commerce-ervaring voor een speelgoedwinkel.",
+    "content": "<p>E-commerce-ervaring voor een speelgoedwinkel.</p>",
+    "client_name": "MTOYS",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Tailwind.css",
+      "SAAS",
+      "Google Ads",
+      "HTML5"
+    ],
+    "meta_title": "Mtoys — speelgoed om mee te spelen en cadeau te geven | Casestudy",
+    "meta_description": "E-commerce-ervaring voor een speelgoedwinkel."
+  },
+  {
+    "source_key": "crm-portfolio-20",
+    "title": "DOMEXO — artikelen voor huis, keuken en badkamer",
+    "description": "E-commercecase voor een catalogus met woonartikelen.",
+    "content": "<p>E-commercecase voor een catalogus met woonartikelen.</p>",
+    "client_name": "DOMEXO",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Filament",
+      "API",
+      "HTML5",
+      "SASS",
+      "Tailwind.css",
+      "Google Ads"
+    ],
+    "meta_title": "DOMEXO — artikelen voor huis, keuken en badkamer | Casestudy",
+    "meta_description": "E-commercecase voor een catalogus met woonartikelen."
+  }
+]

@@ -89,6 +89,18 @@ class LocaleRoutingTest extends TestCase
         $response->assertSee('hreflang="nl"', false);
         $response->assertSee('hreflang="sv"', false);
         $response->assertSee('hreflang="x-default"', false);
+        $response->assertDontSee('hreflang="pl-GB"', false);
+        $response->assertDontSee('hreflang="nl-GB"', false);
+        $response->assertDontSee('hreflang="sv-GB"', false);
+
+        foreach (['meowmatrix.eu', 'pl.meowmatrix.eu', 'nl.meowmatrix.eu', 'ie.meowmatrix.eu', 'se.meowmatrix.eu'] as $host) {
+            $html = $this->get('http://'.$host.'/')->assertOk()->getContent();
+            preg_match_all('/hreflang="([^"]+)"/', $html, $matches);
+            $this->assertNotEmpty($matches[1], $host);
+            foreach ($matches[1] as $code) {
+                $this->assertContains($code, ['en', 'en-IE', 'en-PL', 'en-NL', 'en-SE', 'pl', 'nl', 'sv', 'uk', 'x-default'], $host.' '.$code);
+            }
+        }
     }
 
     public function test_locale_path_helper(): void

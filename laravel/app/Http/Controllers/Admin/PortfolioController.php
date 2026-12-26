@@ -82,10 +82,16 @@ class PortfolioController extends Controller
             'demo_disclaimer' => ['nullable', 'string'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
+            'client_name' => ['nullable', 'string', 'max:255'],
+            'technologies' => ['nullable', 'string'],
         ]);
 
         $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
-        $request->merge(['slug' => $data['slug']]);
+        $data['technologies'] = array_values(array_filter(array_map('trim', explode(',', (string) ($data['technologies'] ?? '')))));
+        $request->merge([
+            'slug' => $data['slug'],
+            'technologies' => $data['technologies'],
+        ]);
 
         return $this->translationPayload($request, (new Portfolio)->translatableAttributes());
     }

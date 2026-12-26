@@ -1,0 +1,51 @@
+[
+  {
+    "source_key": "crm-team-16",
+    "name": "Andrii Kortaev",
+    "role": "Fullstackutvecklare",
+    "short_bio": "Andrii Kortaev — Fullstackutvecklare på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  },
+  {
+    "source_key": "crm-team-17",
+    "name": "Antoshchuk Sofiya",
+    "role": "Marknadsföring i sociala medier",
+    "short_bio": "Antoshchuk Sofiya — Marknadsföring i sociala medier på MEOWMATRIX.",
+    "location": "Kiev, Ukraina"
+  },
+  {
+    "source_key": "crm-team-7",
+    "name": "Artem Havriliuk",
+    "role": "Digital strateg",
+    "short_bio": "Artem Havriliuk — Digital strateg på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  },
+  {
+    "source_key": "crm-team-8",
+    "name": "Viktor Lieskov",
+    "role": "Senior utvecklare",
+    "short_bio": "Viktor Lieskov — Senior utvecklare på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  },
+  {
+    "source_key": "crm-team-13",
+    "name": "Arkadii Nechyporenko",
+    "role": "Internetmarknadsföring",
+    "short_bio": "Arkadii Nechyporenko — Internetmarknadsföring på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  },
+  {
+    "source_key": "crm-team-9",
+    "name": "Vladyslav Fenchenko",
+    "role": "Google Ads",
+    "short_bio": "Vladyslav Fenchenko — Google Ads på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  },
+  {
+    "source_key": "crm-team-11",
+    "name": "Dmytro Pozniakov",
+    "role": "Front-endutvecklare",
+    "short_bio": "Dmytro Pozniakov — Front-endutvecklare på MEOWMATRIX.",
+    "location": "MEOWMATRIX Studio"
+  }
+]

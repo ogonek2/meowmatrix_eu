@@ -1,0 +1,221 @@
+[
+  {
+    "source_key": "crm-portfolio-14",
+    "title": "Foxy Books — platforma klubu książki i forum",
+    "description": "Platforma społecznościowa dla dziecięcego klubu książki z forum i śledzeniem postępów w czytaniu.",
+    "content": "<p>Platforma społecznościowa dla dziecięcego klubu książki z forum i śledzeniem postępów w czytaniu.</p>",
+    "client_name": "Foxy Books (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "Integracja webhooków",
+      "Uwierzytelnianie i role użytkowników",
+      "Vue.js",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Foxy Books — platforma klubu książki i forum | Studium przypadku",
+    "meta_description": "Platforma społecznościowa dla dziecięcego klubu książki z forum i śledzeniem postępów w czytaniu."
+  },
+  {
+    "source_key": "crm-portfolio-12",
+    "title": "NOEMAmed — sklep z odzieżą medyczną premium",
+    "description": "Sklep internetowy z ekskluzywną odzieżą medyczną i dopracowanym katalogiem.",
+    "content": "<p>Sklep internetowy z ekskluzywną odzieżą medyczną i dopracowanym katalogiem.</p>",
+    "client_name": "NOEMAmed (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "Scss",
+      "SaaS",
+      "JavaScript",
+      "PHP",
+      "Filament",
+      "BunnyCDN"
+    ],
+    "meta_title": "NOEMAmed — sklep z odzieżą medyczną premium | Studium przypadku",
+    "meta_description": "Sklep internetowy z ekskluzywną odzieżą medyczną i dopracowanym katalogiem."
+  },
+  {
+    "source_key": "crm-portfolio-8",
+    "title": "ENOT-24 — strona serwisu pralni chemicznej",
+    "description": "Strona usługowa dla pralni chemicznej z czytelną ofertą i wygodnym kontaktem.",
+    "content": "<p>Strona usługowa dla pralni chemicznej z czytelną ofertą i wygodnym kontaktem.</p>",
+    "client_name": "ENOT-24",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind CSS",
+      "Filament",
+      "PHP",
+      "JavaScript",
+      "API"
+    ],
+    "meta_title": "ENOT-24 — strona serwisu pralni chemicznej | Studium przypadku",
+    "meta_description": "Strona usługowa dla pralni chemicznej z czytelną ofertą i wygodnym kontaktem."
+  },
+  {
+    "source_key": "crm-portfolio-17",
+    "title": "Bilyi Kit — pralnia chemiczna i renowacja obuwia",
+    "description": "Strona profesjonalnej pralni chemicznej i usługi renowacji obuwia.",
+    "content": "<p>Strona profesjonalnej pralni chemicznej i usługi renowacji obuwia.</p>",
+    "client_name": "Bilyi Kit (Lwów / Kijów, Ukraina)",
+    "technologies": [
+      "PHP",
+      "JavaScript",
+      "HTML",
+      "Scss",
+      "Sass",
+      "CSS"
+    ],
+    "meta_title": "Bilyi Kit — pralnia chemiczna i renowacja obuwia | Studium przypadku",
+    "meta_description": "Strona profesjonalnej pralni chemicznej i usługi renowacji obuwia."
+  },
+  {
+    "source_key": "crm-portfolio-16",
+    "title": "Vesela Varenychka — sklep z mrożonkami i dostawa",
+    "description": "Sklep internetowy i dostawa mrożonych półproduktów.",
+    "content": "<p>Sklep internetowy i dostawa mrożonych półproduktów.</p>",
+    "client_name": "Vesela Varenychka (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript",
+      "Filament"
+    ],
+    "meta_title": "Vesela Varenychka — sklep z mrożonkami i dostawa | Studium przypadku",
+    "meta_description": "Sklep internetowy i dostawa mrożonych półproduktów."
+  },
+  {
+    "source_key": "crm-portfolio-18",
+    "title": "Zmart — marketplace artykułów domowych i elektroniki",
+    "description": "Skalowalny marketplace e-commerce z artykułami do domu i elektroniką.",
+    "content": "<p>Skalowalny marketplace e-commerce z artykułami do domu i elektroniką.</p>",
+    "client_name": "zmart (Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "JavaScript",
+      "CDN",
+      "Filament",
+      "PHP"
+    ],
+    "meta_title": "Zmart — marketplace artykułów domowych i elektroniki | Studium przypadku",
+    "meta_description": "Skalowalny marketplace e-commerce z artykułami do domu i elektroniką."
+  },
+  {
+    "source_key": "crm-portfolio-15",
+    "title": "Stichting VOLYA — platforma fundacji non-profit (Holandia)",
+    "description": "Platforma internetowa fundacji charytatywnej działającej między Holandią a Ukrainą.",
+    "content": "<p>Platforma internetowa fundacji charytatywnej działającej między Holandią a Ukrainą.</p>",
+    "client_name": "Stichting VOLYA (Holandia / Ukraina)",
+    "technologies": [
+      "TypeScript",
+      "Tailwind CSS",
+      "API Stripe",
+      "Wielojęzyczność (i18n)",
+      "Integracja webhooków i CRM",
+      "Vue.js",
+      "Laravel",
+      "PHP",
+      "JavaScript",
+      "API Google Auth"
+    ],
+    "meta_title": "Stichting VOLYA — platforma fundacji non-profit (Holandia) | Studium przypadku",
+    "meta_description": "Platforma internetowa fundacji charytatywnej działającej między Holandią a Ukrainą."
+  },
+  {
+    "source_key": "crm-portfolio-13",
+    "title": "TeploService — sklep z ogrzewaniem i klimatyzacją",
+    "description": "Sklep internetowy i strona usługowa dla ogrzewania i wentylacji.",
+    "content": "<p>Sklep internetowy i strona usługowa dla ogrzewania i wentylacji.</p>",
+    "client_name": "TeploService (Czerniowce, Ukraina)",
+    "technologies": [
+      "Laravel",
+      "Scss",
+      "SaaS",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "TeploService — sklep z ogrzewaniem i klimatyzacją | Studium przypadku",
+    "meta_description": "Sklep internetowy i strona usługowa dla ogrzewania i wentylacji."
+  },
+  {
+    "source_key": "crm-portfolio-11",
+    "title": "XO STORE BRAND — e-commerce zrównoważonej mody w Polsce",
+    "description": "Doświadczenie marki e-commerce dla odzieżowej etykiety w Polsce i UE.",
+    "content": "<p>Doświadczenie marki e-commerce dla odzieżowej etykiety w Polsce i UE.</p>",
+    "client_name": "XO STORE (Polska / UE)",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "Tailwind.css",
+      "SaaS",
+      "Scss",
+      "PHP",
+      "JavaScript"
+    ],
+    "meta_title": "XO STORE BRAND — e-commerce zrównoważonej mody w Polsce | Studium przypadku",
+    "meta_description": "Doświadczenie marki e-commerce dla odzieżowej etykiety w Polsce i UE."
+  },
+  {
+    "source_key": "crm-portfolio-10",
+    "title": "Profesjonalny serwis BMW w Kijowie",
+    "description": "Strona wyspecjalizowanego serwisu BMW w Kijowie.",
+    "content": "<p>Strona wyspecjalizowanego serwisu BMW w Kijowie.</p>",
+    "client_name": "ALFA-TECH-SERVICE",
+    "technologies": [
+      "Vue.js",
+      "Tailwind.css",
+      "HTML",
+      "SCSS",
+      "SASS"
+    ],
+    "meta_title": "Profesjonalny serwis BMW w Kijowie | Studium przypadku",
+    "meta_description": "Strona wyspecjalizowanego serwisu BMW w Kijowie."
+  },
+  {
+    "source_key": "crm-portfolio-19",
+    "title": "Mtoys — zabawki do zabawy i na prezent",
+    "description": "Sklep internetowy dla sprzedawcy zabawek.",
+    "content": "<p>Sklep internetowy dla sprzedawcy zabawek.</p>",
+    "client_name": "MTOYS",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Tailwind.css",
+      "SAAS",
+      "Google Ads",
+      "HTML5"
+    ],
+    "meta_title": "Mtoys — zabawki do zabawy i na prezent | Studium przypadku",
+    "meta_description": "Sklep internetowy dla sprzedawcy zabawek."
+  },
+  {
+    "source_key": "crm-portfolio-20",
+    "title": "DOMEXO — artykuły do domu, kuchni i łazienki",
+    "description": "Realizacja e-commerce dla katalogu artykułów domowych.",
+    "content": "<p>Realizacja e-commerce dla katalogu artykułów domowych.</p>",
+    "client_name": "DOMEXO",
+    "technologies": [
+      "Laravel",
+      "Headless",
+      "Vue.js",
+      "Filament",
+      "API",
+      "HTML5",
+      "SASS",
+      "Tailwind.css",
+      "Google Ads"
+    ],
+    "meta_title": "DOMEXO — artykuły do domu, kuchni i łazienki | Studium przypadku",
+    "meta_description": "Realizacja e-commerce dla katalogu artykułów domowych."
+  }
+]

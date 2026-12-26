@@ -3,7 +3,7 @@
 @section('content')
 <section class="container-page py-14 md:py-18">
     @include('partials.breadcrumbs')
-    <p class="eyebrow">{{ $item->category ?: __('Case study') }}</p>
+    <p class="eyebrow">{{ $item->category ? __($item->category) : __('Case study') }}</p>
     @if($item->is_demo)
         <p class="demo-badge demo-badge--page mt-4">{{ $item->demoBadgeLabel() }}</p>
     @endif

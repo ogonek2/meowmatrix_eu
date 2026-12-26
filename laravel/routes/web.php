@@ -27,16 +27,23 @@ if ($cmsHost !== '') {
     Route::domain($cmsHost)->group(function () {
         // Legacy /admin* URLs on the CMS host → root-mounted admin paths
         Route::get('/admin', function (Request $request) {
+            $url = Host::cmsUrl('/');
             $qs = $request->getQueryString();
+            if ($qs) {
+                $url .= (str_contains($url, '?') ? '&' : '?').$qs;
+            }
 
-            return redirect('/'.($qs ? '?'.$qs : ''), 301);
+            return redirect()->away($url, 301);
         });
 
         Route::get('/admin/{path}', function (string $path, Request $request) {
-            $target = '/'.ltrim($path, '/');
+            $url = Host::cmsUrl('/'.ltrim($path, '/'));
             $qs = $request->getQueryString();
+            if ($qs) {
+                $url .= (str_contains($url, '?') ? '&' : '?').$qs;
+            }
 
-            return redirect($target.($qs ? '?'.$qs : ''), 301);
+            return redirect()->away($url, 301);
         })->where('path', '.*');
 
         Route::get('/robots.txt', function () {

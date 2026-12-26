@@ -222,13 +222,18 @@ final class Locale
      */
     public static function hreflang(string $marketCode, string $locale): string
     {
+        // Language-only codes for pl/nl/sv. Never emit invalid pairs such as pl-GB.
+        // English keeps the existing regional values used by the country hosts.
         return match (true) {
-            $marketCode === 'eu' && $locale === self::EN => 'en',
-            $marketCode === 'pl' && $locale === self::PL => 'pl',
-            $marketCode === 'nl' && $locale === self::NL => 'nl',
-            $marketCode === 'se' && $locale === self::SV => 'sv',
-            $marketCode === 'ie' && $locale === self::EN => 'en-IE',
-            default => $locale.'-'.strtoupper($marketCode === 'eu' ? 'GB' : $marketCode),
+            $locale === self::EN && $marketCode === 'ie' => 'en-IE',
+            $locale === self::EN && $marketCode === 'pl' => 'en-PL',
+            $locale === self::EN && $marketCode === 'nl' => 'en-NL',
+            $locale === self::EN && $marketCode === 'se' => 'en-SE',
+            $locale === self::EN => 'en',
+            $locale === self::PL => 'pl',
+            $locale === self::NL => 'nl',
+            $locale === self::SV => 'sv',
+            default => $locale,
         };
     }
 

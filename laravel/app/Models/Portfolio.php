@@ -17,6 +17,8 @@ class Portfolio extends Model
         'slug',
         'description',
         'content',
+        'client_name',
+        'technologies',
         'challenges',
         'solutions',
         'demo_label',

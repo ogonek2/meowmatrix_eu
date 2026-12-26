@@ -8,9 +8,9 @@ use Illuminate\Support\Str;
 class TeamProfilePresenter
 {
     /**
-     * @var array<string, array<string, mixed>>|null
+     * @var array<string, array<string, array<string, mixed>>>
      */
-    protected static ?array $fallbacks = null;
+    protected static array $fallbacks = [];
 
     /**
      * Resolved public profile fields for EU pages (CMS first, bundled English fallbacks second).
@@ -60,7 +60,7 @@ class TeamProfilePresenter
 
         $seoSource = $introduction
             ?: (filled($bioHtml) ? trim(strip_tags($bioHtml)) : null)
-            ?: ($member->name.' — '.$member->role.' at MEOWMATRIX');
+            ?: ($member->name.' — '.$member->role.' | MEOWMATRIX');
 
         return [
             'introduction' => $introduction,
@@ -96,13 +96,22 @@ class TeamProfilePresenter
      */
     public static function fallbacks(): array
     {
-        if (self::$fallbacks === null) {
+        $locale = Locale::code();
+        if (! isset(self::$fallbacks[$locale])) {
             /** @var array<string, array<string, mixed>> $data */
             $data = require resource_path('data/team-profile-fallbacks.php');
-            self::$fallbacks = $data;
+            $localized = resource_path('data/team-profile-fallbacks-'.$locale.'.php');
+            if ($locale !== Locale::EN && is_file($localized)) {
+                /** @var array<string, array<string, mixed>> $extra */
+                $extra = require $localized;
+                foreach ($extra as $slug => $fields) {
+                    $data[$slug] = array_merge($data[$slug] ?? [], $fields);
+                }
+            }
+            self::$fallbacks[$locale] = $data;
         }
 
-        return self::$fallbacks;
+        return self::$fallbacks[$locale];
     }
 
     /**
@@ -115,9 +124,14 @@ class TeamProfilePresenter
             return true;
         }
 
-        $expected = $name.' — '.$role.' at MEOWMATRIX.';
+        $expected = [
+            $name.' — '.$role.' at MEOWMATRIX.',
+            $name.' — '.$role.' w MEOWMATRIX.',
+            $name.' — '.$role.' bij MEOWMATRIX.',
+            $name.' — '.$role.' på MEOWMATRIX.',
+        ];
 
-        return $value === $expected;
+        return in_array($value, $expected, true);
     }
 
     /**
