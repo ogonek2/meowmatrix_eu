@@ -6,10 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOTS = [
-    Path("/workspace/wt-i18n-demos"),
-    Path("/workspace"),
-]
+WORKTREE = Path("/workspace/wt-i18n-demos")
 EXPORT = Path(
     "/workspace/wt-i18n-content/laravel/database/seeders/data/i18n/blog-posts-en-export.json"
 )
@@ -49,31 +46,33 @@ def load_meta(root: Path) -> dict:
     return {p["source_key"]: p for p in rows}
 
 
-def find_part(roots: list[Path], lang: str, source_key: str) -> dict | None:
-    for root in roots:
-        path = (
-            root
-            / "laravel/database/seeders/data/i18n"
-            / PARTS_NAME
-            / lang
-            / f"{source_key}.json"
-        )
-        if path.is_file():
-            return json.loads(path.read_text(encoding="utf-8"))
+def part_path(lang: str, source_key: str) -> Path:
+    return (
+        WORKTREE
+        / "laravel/database/seeders/data/i18n"
+        / PARTS_NAME
+        / lang
+        / f"{source_key}.json"
+    )
+
+
+def find_part(lang: str, source_key: str) -> dict | None:
+    path = part_path(lang, source_key)
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
     return None
 
 
-def merge_existing_out(roots: list[Path], lang: str) -> dict[str, dict]:
-    """Load records already present in blog-posts-{lang}.json from any root."""
+def merge_existing_out(lang: str) -> dict[str, dict]:
+    """Load records already present in blog-posts-{lang}.json in the worktree."""
     merged: dict[str, dict] = {}
-    for root in roots:
-        path = root / "laravel/database/seeders/data/i18n" / OUT_NAME.format(lang=lang)
-        if not path.is_file():
-            continue
-        for rec in json.loads(path.read_text(encoding="utf-8")):
-            sk = rec.get("source_key")
-            if sk and sk not in merged:
-                merged[sk] = rec
+    path = WORKTREE / "laravel/database/seeders/data/i18n" / OUT_NAME.format(lang=lang)
+    if not path.is_file():
+        return merged
+    for rec in json.loads(path.read_text(encoding="utf-8")):
+        sk = rec.get("source_key")
+        if sk and sk not in merged:
+            merged[sk] = rec
     return merged
 
 
@@ -96,11 +95,11 @@ def build_record(en: dict, meta: dict, trans: dict) -> dict:
 
 def main() -> None:
     posts = json.loads(EXPORT.read_text(encoding="utf-8"))
-    meta_by_root = {str(r): load_meta(r) for r in ROOTS}
+    meta_by_key = load_meta(WORKTREE)
 
     any_missing = False
     for lang in LANGS:
-        existing = merge_existing_out(ROOTS, lang)
+        existing = merge_existing_out(lang)
         out_records: list[dict] = []
         missing: list[str] = []
         for en in posts:
@@ -108,12 +107,9 @@ def main() -> None:
             if sk in existing and all(existing[sk].get(f) for f in TRANS_FIELDS):
                 out_records.append(existing[sk])
                 continue
-            part = find_part(ROOTS, lang, sk)
+            part = find_part(lang, sk)
             if part and all(part.get(f) for f in TRANS_FIELDS):
-                meta = (
-                    meta_by_root[str(ROOTS[0])].get(sk)
-                    or meta_by_root[str(ROOTS[1])].get(sk, {})
-                )
+                meta = meta_by_key.get(sk, {})
                 out_records.append(build_record(en, meta, part))
                 continue
             missing.append(sk)
@@ -127,14 +123,13 @@ def main() -> None:
             )
             continue
 
-        for root in ROOTS:
-            out_path = root / "laravel/database/seeders/data/i18n" / OUT_NAME.format(lang=lang)
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(
-                json.dumps(out_records, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
-            print(f"Wrote {out_path} ({len(out_records)} records)")
+        out_path = WORKTREE / "laravel/database/seeders/data/i18n" / OUT_NAME.format(lang=lang)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps(out_records, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Wrote {out_path} ({len(out_records)} records)")
 
     if any_missing:
         sys.exit(1)

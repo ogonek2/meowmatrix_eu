@@ -12,7 +12,7 @@ import argostranslate.translate
 EXPORT = Path(
     "/workspace/wt-i18n-content/laravel/database/seeders/data/i18n/blog-posts-en-export.json"
 )
-ROOTS = [Path("/workspace/wt-i18n-demos"), Path("/workspace")]
+WORKTREE = Path("/workspace/wt-i18n-demos")
 LANGS = ("pl", "nl", "sv")
 FIELDS = ["title", "excerpt", "meta_title", "meta_description", "content"]
 
@@ -56,9 +56,9 @@ def translate_html(html: str, to: str) -> str:
     return translated
 
 
-def part_path(root: Path, lang: str, source_key: str) -> Path:
+def part_path(lang: str, source_key: str) -> Path:
     return (
-        root
+        WORKTREE
         / "laravel/database/seeders/data/i18n/blog-parts"
         / lang
         / f"{source_key}.json"
@@ -66,23 +66,21 @@ def part_path(root: Path, lang: str, source_key: str) -> Path:
 
 
 def part_exists(source_key: str, lang: str) -> bool:
-    for root in ROOTS:
-        p = part_path(root, lang, source_key)
-        if p.is_file():
-            try:
-                data = json.loads(p.read_text(encoding="utf-8"))
-                if all(data.get(f) for f in FIELDS):
-                    return True
-            except json.JSONDecodeError:
-                pass
+    p = part_path(lang, source_key)
+    if p.is_file():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if all(data.get(f) for f in FIELDS):
+                return True
+        except json.JSONDecodeError:
+            pass
     return False
 
 
 def write_part(lang: str, source_key: str, data: dict) -> None:
-    for root in ROOTS:
-        dest = part_path(root, lang, source_key)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    dest = part_path(lang, source_key)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def missing_keys_for_lang(posts: list[dict], lang: str) -> list[str]:
