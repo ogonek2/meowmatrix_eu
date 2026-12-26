@@ -42,8 +42,24 @@ class SitePagesTest extends TestCase
             'name' => 'Ada Lovelace',
             'role' => 'Engineer',
             'short_bio' => 'Builds reliable products.',
+            'technologies' => ['Laravel', 'PHP'],
+            'experience_years' => 8,
+            'seniority_level' => 'senior',
+            'location' => 'London',
             'is_active' => true,
             'show_on_detail_page' => true,
+            'sort_order' => 1,
+        ]);
+
+        TeamMember::query()->create([
+            'source_key' => 'test-team-2',
+            'slug' => 'grace-hopper',
+            'name' => 'Grace Hopper',
+            'role' => 'Strategist',
+            'short_bio' => 'Shapes product direction.',
+            'is_active' => true,
+            'show_on_detail_page' => true,
+            'sort_order' => 2,
         ]);
 
         Testimonial::query()->create([
@@ -86,8 +102,18 @@ class SitePagesTest extends TestCase
         $this->get('/cases/stichting-volya')->assertOk()->assertSee('BreadcrumbList');
         $this->get('/blog')->assertOk()->assertSee('How SEO supports European startups');
         $this->get('/blog/how-seo-supports-european-startups')->assertOk()->assertSee('BlogPosting');
-        $this->get('/team')->assertOk()->assertSee('Ada Lovelace');
-        $this->get('/team/ada-lovelace')->assertOk();
+        $this->get('/team')->assertOk()->assertSee('Ada Lovelace')->assertSee('/team/ada-lovelace', false);
+        $this->get('/team/ada-lovelace')
+            ->assertOk()
+            ->assertSee('Ada Lovelace')
+            ->assertSee('Builds reliable products.')
+            ->assertSee('Laravel')
+            ->assertSee('London')
+            ->assertSee('"@type": "Person"', false)
+            ->assertSee('Contact the studio')
+            ->assertSee('More teammates')
+            ->assertSee('Grace Hopper')
+            ->assertSee('/team/grace-hopper', false);
         $this->get('/how-we-work')->assertOk();
         $this->get('/brief')->assertOk();
         $this->get('/faq')->assertOk()->assertSee('Do you work with EU clients?');

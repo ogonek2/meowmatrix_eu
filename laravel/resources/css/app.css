@@ -1161,43 +1161,561 @@
         font-size: 1.85rem;
     }
 
-    .team-profile-layout {
-        display: grid;
-        gap: 1.5rem;
+    /* —— Team profile (individual teammate) —— */
+    .team-profile-page {
+        --team-accent: var(--color-accent);
+        --team-accent-ink: #0a0a0b;
     }
 
-    @media (min-width: 768px) {
-        .team-profile-layout {
-            grid-template-columns: 0.85fr 1.15fr;
-            align-items: start;
+    .team-profile-top {
+        position: relative;
+        z-index: 1;
+        padding-top: 1.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .team-profile-hero {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 1rem;
+        align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+        .team-profile-hero {
+            grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.2fr);
             gap: 2rem;
+            align-items: center;
         }
     }
 
-    .team-profile-copy {
+    .team-profile-portrait {
         position: relative;
-        padding: 1.25rem 1.35rem;
-        background: rgba(20, 20, 22, 0.72);
+        aspect-ratio: 4 / 5;
+        max-height: min(72vh, 640px);
+        overflow: hidden;
         border: 2px solid #000;
-        box-shadow: 6px 6px 0 0 #000;
-        backdrop-filter: blur(6px);
+        background: #141418;
+        box-shadow:
+            8px 8px 0 0 #000,
+            0 0 0 1px color-mix(in srgb, var(--team-accent) 55%, transparent);
+        animation: team-profile-rise 0.7s ease both;
     }
 
-    .team-profile-copy .team-tech {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
+    .team-profile-portrait-frame {
+        position: absolute;
+        inset: 0.55rem;
+        z-index: 2;
+        border: 1px solid color-mix(in srgb, var(--team-accent) 70%, transparent);
+        pointer-events: none;
+        mix-blend-mode: soft-light;
+    }
+
+    .team-profile-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        filter: contrast(1.05) saturate(0.95);
+        transition: transform 0.55s ease;
+    }
+
+    .team-profile-portrait:hover .team-profile-photo {
+        transform: scale(1.03);
+    }
+
+    .team-profile-photo-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: 5rem;
+        color: var(--team-accent);
+        background: #101014;
+    }
+
+    .team-profile-badge {
+        position: absolute;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        z-index: 3;
+        padding: 0.28rem 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: var(--team-accent-ink);
+        background: var(--team-accent);
+        border: 2px solid #000;
+        box-shadow: 3px 3px 0 0 #000;
+    }
+
+    .team-profile-identity {
+        position: relative;
+        z-index: 1;
+        padding: 1.35rem 1.4rem 1.5rem;
+        background: rgba(16, 16, 20, 0.82);
+        border: 2px solid #000;
+        box-shadow: 7px 7px 0 0 #000;
+        backdrop-filter: blur(8px);
+        animation: team-profile-rise 0.75s ease 0.08s both;
+    }
+
+    .team-profile-role {
+        margin-top: 0.65rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--team-accent);
+    }
+
+    .team-profile-name {
+        margin-top: 0.35rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 3px 3px 0 #000;
+    }
+
+    .team-profile-lede {
+        margin-top: 1rem;
+        max-width: 38rem;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: var(--color-mist-100);
+    }
+
+    .team-profile-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
         margin-top: 1.25rem;
     }
 
-    .team-profile-copy .team-tech span {
+    @media (min-width: 640px) {
+        .team-profile-facts {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .team-profile-fact {
+        padding: 0.65rem 0.7rem;
+        background: #0c0c0e;
+        border: 2px solid #000;
+        box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--team-accent) 80%, #000);
+    }
+
+    .team-profile-fact dt {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-mist-300);
+    }
+
+    .team-profile-fact dd {
+        margin-top: 0.25rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .team-profile-socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.15rem;
+    }
+
+    .team-profile-social {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #fff;
+        background: #1a1a1f;
+        border: 2px solid #000;
+        box-shadow: 2px 2px 0 0 var(--team-accent);
+        transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .team-profile-social:hover,
+    .team-profile-social:focus-visible {
+        color: var(--team-accent-ink);
+        background: var(--team-accent);
+        outline: none;
+        transform: translate(-1px, -1px);
+    }
+
+    .team-profile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: 1.35rem;
+    }
+
+    .team-profile-body {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 1.25rem;
+        padding-top: 0.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+        .team-profile-body {
+            grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+            align-items: start;
+            gap: 1.5rem;
+        }
+    }
+
+    .team-profile-main {
+        display: grid;
+        gap: 1.15rem;
+    }
+
+    .team-profile-aside {
+        display: grid;
+        gap: 1.15rem;
+    }
+
+    .team-profile-panel {
+        position: relative;
+        padding: 1.25rem 1.3rem 1.4rem;
+        background: rgba(18, 18, 22, 0.88);
+        border: 2px solid #000;
+        box-shadow: 6px 6px 0 0 #000;
+        animation: team-profile-rise 0.7s ease both;
+    }
+
+    .team-profile-panel--aside {
+        background: rgba(14, 14, 18, 0.92);
+        box-shadow: 6px 6px 0 0 color-mix(in srgb, var(--team-accent) 55%, #000);
+    }
+
+    .team-profile-heading {
+        margin-top: 0.45rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 3vw, 2.1rem);
+        line-height: 1.05;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    .team-profile-section-note {
+        margin-top: 0.65rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: var(--color-mist-300);
+    }
+
+    .team-profile-bio {
+        margin-top: 1rem;
+    }
+
+    .team-profile-bio-fallback {
+        margin-top: 1rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--color-mist-100);
+    }
+
+    .team-profile-empty-note {
+        margin-top: 0.85rem;
+        padding: 0.75rem 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        line-height: 1.45;
+        color: var(--color-mist-300);
+        background: #0c0c0e;
+        border: 2px dashed color-mix(in srgb, var(--team-accent) 45%, #333);
+    }
+
+    .team-profile-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.1rem;
+        list-style: none;
+        padding: 0;
+    }
+
+    .team-profile-skills li {
         border: 2px solid #000;
         background: #121216;
-        padding: 0.25rem 0.55rem;
-        font-size: 0.7rem;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.78rem;
         font-weight: 600;
         color: var(--color-mist-100);
-        box-shadow: 2px 2px 0 0 var(--color-accent);
+        box-shadow: 2px 2px 0 0 var(--team-accent);
+    }
+
+    .team-profile-cases {
+        display: grid;
+        gap: 0.85rem;
+        margin-top: 1.1rem;
+    }
+
+    @media (min-width: 640px) {
+        .team-profile-cases {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1100px) {
+        .team-profile-cases {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .team-profile-case {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        text-decoration: none;
+        color: inherit;
+        background: #0c0c0e;
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0 0 #000;
+        overflow: hidden;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .team-profile-case:hover,
+    .team-profile-case:focus-visible {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 var(--team-accent);
+        outline: none;
+    }
+
+    .team-profile-case-image {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        background: #16161a;
+    }
+
+    .team-profile-case-copy {
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.85rem 0.9rem 1rem;
+    }
+
+    .team-profile-case-meta,
+    .team-profile-case-client {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-mist-300);
+    }
+
+    .team-profile-case-title {
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #fff;
+    }
+
+    .team-profile-snapshot {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        list-style: none;
+        padding: 0;
+    }
+
+    .team-profile-snapshot li {
+        display: grid;
+        gap: 0.2rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .team-profile-snapshot li:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .team-profile-snapshot span {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-mist-300);
+    }
+
+    .team-profile-snapshot strong {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .team-profile-nav-wrap {
+        position: relative;
+        z-index: 1;
+        padding-bottom: 1.5rem;
+    }
+
+    .team-profile-nav {
+        padding: 1.25rem 1.2rem 1.35rem;
+        background: rgba(12, 12, 14, 0.9);
+        border: 2px solid #000;
+        box-shadow: 7px 7px 0 0 #000;
+    }
+
+    .team-profile-nav-controls {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .team-profile-nav-controls {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .team-profile-nav-dir {
+        display: grid;
+        gap: 0.25rem;
+        padding: 0.85rem 1rem;
+        text-decoration: none;
+        color: inherit;
+        background: #16161a;
+        border: 2px solid #000;
+        box-shadow: 3px 3px 0 0 var(--team-accent);
+        transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .team-profile-nav-dir:hover,
+    .team-profile-nav-dir:focus-visible {
+        background: #1e1e24;
+        transform: translate(-1px, -1px);
+        outline: none;
+    }
+
+    .team-profile-nav-dir--next {
+        text-align: right;
+    }
+
+    .team-profile-nav-dir-label {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--team-accent);
+    }
+
+    .team-profile-nav-dir-name {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .team-profile-peer-rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(148px, 1fr);
+        gap: 0.65rem;
+        margin-top: 1.1rem;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        scrollbar-width: thin;
+    }
+
+    .team-profile-peer {
+        display: grid;
+        grid-template-rows: 110px auto;
+        min-width: 0;
+        text-decoration: none;
+        color: inherit;
+        background: #101014;
+        border: 2px solid #000;
+        box-shadow: 3px 3px 0 0 #000;
+        overflow: hidden;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .team-profile-peer:hover,
+    .team-profile-peer:focus-visible {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0 0 var(--team-accent);
+        outline: none;
+    }
+
+    .team-profile-peer.is-current {
+        border-color: var(--team-accent);
+        box-shadow: 4px 4px 0 0 var(--team-accent);
+    }
+
+    .team-profile-peer-photo,
+    .team-profile-peer-fallback {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        object-position: center top;
+        background: #16161a;
+    }
+
+    .team-profile-peer-fallback {
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: var(--team-accent);
+    }
+
+    .team-profile-peer-copy {
+        display: grid;
+        gap: 0.15rem;
+        padding: 0.55rem 0.6rem 0.7rem;
+    }
+
+    .team-profile-peer-role {
+        font-family: var(--font-mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--color-mist-300);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .team-profile-peer-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @keyframes team-profile-rise {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .nav-link {
@@ -1415,15 +1933,30 @@
         animation: none !important;
     }
 
+    .team-profile-portrait,
+    .team-profile-identity,
+    .team-profile-panel {
+        animation: none !important;
+    }
+
     .team-card:hover,
-    .team-card:focus-visible {
+    .team-card:focus-visible,
+    .team-profile-case:hover,
+    .team-profile-case:focus-visible,
+    .team-profile-peer:hover,
+    .team-profile-peer:focus-visible,
+    .team-profile-nav-dir:hover,
+    .team-profile-nav-dir:focus-visible,
+    .team-profile-social:hover,
+    .team-profile-social:focus-visible {
         transform: none;
     }
 
     .team-card:hover .team-card-photo,
     .team-card:focus-visible .team-card-photo,
     .team-card:hover .team-card-fallback,
-    .team-card:focus-visible .team-card-fallback {
+    .team-card:focus-visible .team-card-fallback,
+    .team-profile-portrait:hover .team-profile-photo {
         transform: none;
     }
 
