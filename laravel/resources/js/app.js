@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCookieBanner();
     initConsultationModal();
     initAjaxForms();
+    initTeamProfileMotion();
 });
 
 function initMobileNav() {
@@ -175,4 +176,87 @@ function initAjaxForms() {
             }
         });
     });
+}
+
+function initTeamProfileMotion() {
+    const page = document.querySelector('[data-team-profile]');
+    if (! page) return;
+
+    const reveals = page.querySelectorAll('.team-profile-reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const showReveals = () => {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+    };
+
+    if (reduceMotion.matches || ! ('IntersectionObserver' in window)) {
+        showReveals();
+    } else {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+    }
+
+    const bg = page.querySelector('[data-parallax-bg]');
+    const portrait = page.querySelector('[data-parallax-portrait]');
+    if (! bg && ! portrait) return;
+
+    const desktopQuery = window.matchMedia('(min-width: 900px)');
+    let ticking = false;
+
+    const clearParallax = () => {
+        if (bg) bg.style.transform = '';
+        if (portrait) portrait.style.transform = '';
+    };
+
+    const updateParallax = () => {
+        ticking = false;
+        if (reduceMotion.matches || ! desktopQuery.matches) {
+            clearParallax();
+            return;
+        }
+
+        const rect = page.getBoundingClientRect();
+        const view = window.innerHeight || 1;
+        // 0 near top of page in view → 1 as section scrolls through
+        const progress = Math.min(1, Math.max(0, -rect.top / (rect.height + view)));
+
+        if (bg) {
+            bg.style.transform = `translate3d(0, ${progress * 48}px, 0)`;
+        }
+        if (portrait) {
+            portrait.style.transform = `translate3d(0, ${progress * -28}px, 0)`;
+        }
+    };
+
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+    };
+
+    const syncListeners = () => {
+        if (reduceMotion.matches || ! desktopQuery.matches) {
+            clearParallax();
+            return;
+        }
+        updateParallax();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', syncListeners, { passive: true });
+    if (typeof desktopQuery.addEventListener === 'function') {
+        desktopQuery.addEventListener('change', syncListeners);
+        reduceMotion.addEventListener('change', syncListeners);
+    }
+    syncListeners();
 }

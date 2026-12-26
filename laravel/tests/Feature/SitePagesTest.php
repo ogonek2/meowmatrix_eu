@@ -114,7 +114,8 @@ class SitePagesTest extends TestCase
             ->assertSee('More teammates')
             ->assertSee('Grace Hopper')
             ->assertSee('/team/grace-hopper', false)
-            ->assertDontSee('will appear here when it is added in the EU CMS');
+            ->assertDontSee('will appear here when it is added in the EU CMS')
+            ->assertDontSee('Public detail for this teammate is limited');
         $this->get('/how-we-work')->assertOk();
         $this->get('/brief')->assertOk();
         $this->get('/faq')->assertOk()->assertSee('Do you work with EU clients?');
