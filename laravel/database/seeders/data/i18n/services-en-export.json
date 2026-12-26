@@ -2281,10 +2281,10 @@
   {
     "source_key": "crm-service-35",
     "slug": "why-laravel-beats-ready-made-cms",
-    "title": "Why Laravel beats ready-made CMS for online stores",
-    "lead": "Why Laravel beats ready-made CMS for online stores — Ready-made CMS platforms ship quickly for standard catalogs, but custom pricing, B2B rules, marketplace logic, and complex integrations often hit plugin walls.",
-    "description": "<p>Why Laravel beats ready-made CMS for online stores — Ready-made CMS platforms ship quickly for standard catalogs, but custom pricing, B2B rules, marketplace logic, and complex integrations often hit plugin walls.</p>",
-    "content": "<h2>Why choose Laravel over ready-made e-commerce CMS platforms?</h2>\n<p>Ready-made CMS platforms ship quickly for standard catalogs, but custom pricing, B2B rules, marketplace logic, and complex integrations often hit plugin walls. Laravel gives you a maintainable application core: clear domain models, testable checkout flows, and integrations that match how your business actually sells—without fighting theme constraints.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Laravel vs ready-made e-commerce CMS",
+    "lead": "When custom pricing, B2B rules and integrations outgrow boxed platforms — and Laravel is the better core.",
+    "description": "<p>When custom pricing, B2B rules and integrations outgrow boxed platforms — and Laravel is the better core.</p>",
+    "content": "<h2>Laravel vs ready-made e-commerce CMS</h2>\n<p>When custom pricing, B2B rules and integrations outgrow boxed platforms — and Laravel is the better core.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -2318,16 +2318,16 @@
     "target_audience": "Founders and e-commerce leads evaluating Laravel commerce.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Why Laravel beats ready-made CMS for online stores | MEOWMAT",
-    "meta_description": "Why Laravel beats ready-made CMS for online stores — Ready-made CMS platforms ship quickly for standard catalogs, but custom pricing, B2B rules,…"
+    "meta_title": "Laravel vs ready-made e-commerce CMS | MEOWMATRIX",
+    "meta_description": "When custom pricing, B2B rules and integrations outgrow boxed platforms — and Laravel is the better core."
   },
   {
     "source_key": "crm-service-36",
     "slug": "can-you-scale-a-laravel-store",
-    "title": "Can you scale an e-commerce store on Laravel?",
-    "lead": "Can you scale an e-commerce store on Laravel? — Yes.",
-    "description": "<p>Can you scale an e-commerce store on Laravel? — Yes.</p>",
-    "content": "<h2>Can you scale an e-commerce store built on Laravel?</h2>\n<p>Yes. Laravel stores scale with careful architecture: queue-backed order processing, cached catalog reads, horizontal app servers, and database indexing tuned for search and filters. We plan for growth from the first release so seasonal traffic and catalog expansion do not force a rewrite.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Laravel store scalability",
+    "lead": "Queue-backed orders, cached catalogs and indexing planned for seasonal traffic and catalog growth.",
+    "description": "<p>Queue-backed orders, cached catalogs and indexing planned for seasonal traffic and catalog growth.</p>",
+    "content": "<h2>Laravel store scalability</h2>\n<p>Queue-backed orders, cached catalogs and indexing planned for seasonal traffic and catalog growth.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -2361,16 +2361,16 @@
     "target_audience": "Founders and e-commerce leads evaluating Laravel commerce.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you scale an e-commerce store on Laravel? | MEOWMATRIX",
-    "meta_description": "Can you scale an e-commerce store on Laravel? — Yes."
+    "meta_title": "Laravel store scalability | MEOWMATRIX",
+    "meta_description": "Queue-backed orders, cached catalogs and indexing planned for seasonal traffic and catalog growth."
   },
   {
     "source_key": "crm-service-37",
     "slug": "is-the-store-seo-optimised",
-    "title": "Will the e-commerce store be SEO-optimised?",
-    "lead": "Will the e-commerce store be SEO-optimised? — We treat SEO as part of the store architecture: clean URLs, crawlable category trees, structured product data, performance budgets, and editable meta fields.",
-    "description": "<p>Will the e-commerce store be SEO-optimised? — We treat SEO as part of the store architecture: clean URLs, crawlable category trees, structured product data, performance budgets, and editable meta fields.</p>",
-    "content": "<h2>Will the e-commerce store be SEO-optimised?</h2>\n<p>We treat SEO as part of the store architecture: clean URLs, crawlable category trees, structured product data, performance budgets, and editable meta fields. Technical SEO is paired with content templates so merchandising teams can publish without breaking search foundations.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "E-commerce SEO optimisation",
+    "lead": "Clean URLs, crawlable trees, structured product data and editable meta built into the store.",
+    "description": "<p>Clean URLs, crawlable trees, structured product data and editable meta built into the store.</p>",
+    "content": "<h2>E-commerce SEO optimisation</h2>\n<p>Clean URLs, crawlable trees, structured product data and editable meta built into the store.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -2404,16 +2404,16 @@
     "target_audience": "Founders and e-commerce leads evaluating Laravel commerce.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Will the e-commerce store be SEO-optimised? | MEOWMATRIX",
-    "meta_description": "Will the e-commerce store be SEO-optimised? — We treat SEO as part of the store architecture: clean URLs, crawlable category trees, structured product…"
+    "meta_title": "E-commerce SEO optimisation | MEOWMATRIX",
+    "meta_description": "Clean URLs, crawlable trees, structured product data and editable meta built into the store."
   },
   {
     "source_key": "crm-service-38",
     "slug": "payment-and-delivery-integrations",
-    "title": "Can you integrate payment systems and delivery?",
-    "lead": "Can you integrate payment systems and delivery? — Yes.",
-    "description": "<p>Can you integrate payment systems and delivery? — Yes.</p>",
-    "content": "<h2>Can you integrate payment systems and delivery providers?</h2>\n<p>Yes. We connect card gateways, local payment methods, and carriers or locker networks that matter in your markets. Integrations cover checkout, refunds, shipping rates, tracking events, and operational exceptions—designed so finance and warehouse teams stay in sync.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Payment and delivery integrations",
+    "lead": "Card gateways, local payment methods, carriers and lockers — checkout through tracking kept in sync.",
+    "description": "<p>Card gateways, local payment methods, carriers and lockers — checkout through tracking kept in sync.</p>",
+    "content": "<h2>Payment and delivery integrations</h2>\n<p>Card gateways, local payment methods, carriers and lockers — checkout through tracking kept in sync.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -2447,16 +2447,16 @@
     "target_audience": "Founders and e-commerce leads evaluating Laravel commerce.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you integrate payment systems and delivery? | MEOWMATRIX",
-    "meta_description": "Can you integrate payment systems and delivery? — Yes."
+    "meta_title": "Payment and delivery integrations | MEOWMATRIX",
+    "meta_description": "Card gateways, local payment methods, carriers and lockers — checkout through tracking kept in sync."
   },
   {
     "source_key": "crm-service-39",
     "slug": "mobile-app-from-online-store",
-    "title": "Can you build a mobile app from the online store?",
-    "lead": "Can you build a mobile app from the online store? — When the store exposes a clean API (or headless commerce layer), native or cross-platform apps can reuse catalog, cart, and account logic.",
-    "description": "<p>Can you build a mobile app from the online store? — When the store exposes a clean API (or headless commerce layer), native or cross-platform apps can reuse catalog, cart, and account logic.</p>",
-    "content": "<h2>Can you build a mobile app on top of the online store?</h2>\n<p>When the store exposes a clean API (or headless commerce layer), native or cross-platform apps can reuse catalog, cart, and account logic. We advise when an app adds real value versus a refined mobile web experience first.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Mobile app from the online store",
+    "lead": "Native or cross-platform apps reusing catalog, cart and account APIs when mobile adds real value.",
+    "description": "<p>Native or cross-platform apps reusing catalog, cart and account APIs when mobile adds real value.</p>",
+    "content": "<h2>Mobile app from the online store</h2>\n<p>Native or cross-platform apps reusing catalog, cart and account APIs when mobile adds real value.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -2490,8 +2490,8 @@
     "target_audience": "Founders and e-commerce leads evaluating Laravel commerce.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you build a mobile app from the online store? | MEOWMATR",
-    "meta_description": "Can you build a mobile app from the online store? — When the store exposes a clean API (or headless commerce layer), native or cross-platform apps can…"
+    "meta_title": "Mobile app from the online store | MEOWMATRIX",
+    "meta_description": "Native or cross-platform apps reusing catalog, cart and account APIs when mobile adds real value."
   },
   {
     "source_key": "crm-service-40",
@@ -3098,10 +3098,10 @@
   {
     "source_key": "crm-service-30",
     "slug": "how-long-does-portal-development-take",
-    "title": "How long does web portal development take?",
-    "lead": "How long does web portal development take? — Timelines depend on modules, integrations, and compliance needs.",
-    "description": "<p>How long does web portal development take? — Timelines depend on modules, integrations, and compliance needs.</p>",
-    "content": "<h2>How long does web portal development take?</h2>\n<p>Timelines depend on modules, integrations, and compliance needs. A focused MVP with authentication, core content, and one key workflow often lands in a phased release; larger multi-role portals expand after the first production cut. We scope milestones so stakeholders see working software early.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Portal development timeline",
+    "lead": "Clear milestones for portal MVPs and multi-role rollouts — scoped so stakeholders see working software early.",
+    "description": "<p>Clear milestones for portal MVPs and multi-role rollouts — scoped so stakeholders see working software early.</p>",
+    "content": "<h2>Portal development timeline</h2>\n<p>Clear milestones for portal MVPs and multi-role rollouts — scoped so stakeholders see working software early.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -3135,16 +3135,16 @@
     "target_audience": "Stakeholders planning portal delivery and growth.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "How long does web portal development take? | MEOWMATRIX",
-    "meta_description": "How long does web portal development take? — Timelines depend on modules, integrations, and compliance needs."
+    "meta_title": "Portal development timeline | MEOWMATRIX",
+    "meta_description": "Clear milestones for portal MVPs and multi-role rollouts — scoped so stakeholders see working software early."
   },
   {
     "source_key": "crm-service-31",
     "slug": "can-you-scale-a-web-portal",
-    "title": "Can you scale a web portal?",
-    "lead": "Can you scale a web portal? — Portals scale when roles, modules, and data access are designed for growth.",
-    "description": "<p>Can you scale a web portal? — Portals scale when roles, modules, and data access are designed for growth.</p>",
-    "content": "<h2>Can you scale a web portal?</h2>\n<p>Portals scale when roles, modules, and data access are designed for growth. We use queue workers for heavy jobs, caching for hot reads, and modular features so new departments or partners can be onboarded without destabilising the core.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Web portal scalability",
+    "lead": "Architecture for roles, modules and data access that grows with new departments and partners.",
+    "description": "<p>Architecture for roles, modules and data access that grows with new departments and partners.</p>",
+    "content": "<h2>Web portal scalability</h2>\n<p>Architecture for roles, modules and data access that grows with new departments and partners.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -3178,16 +3178,16 @@
     "target_audience": "Stakeholders planning portal delivery and growth.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you scale a web portal? | MEOWMATRIX",
-    "meta_description": "Can you scale a web portal? — Portals scale when roles, modules, and data access are designed for growth."
+    "meta_title": "Web portal scalability | MEOWMATRIX",
+    "meta_description": "Architecture for roles, modules and data access that grows with new departments and partners."
   },
   {
     "source_key": "crm-service-32",
     "slug": "can-you-integrate-the-portal",
-    "title": "Can you integrate the portal with other systems?",
-    "lead": "Can you integrate the portal with other systems? — Yes—CRM, ERP, identity providers, payment tools, and internal APIs.",
-    "description": "<p>Can you integrate the portal with other systems? — Yes—CRM, ERP, identity providers, payment tools, and internal APIs.</p>",
-    "content": "<h2>Can you integrate the portal with other systems?</h2>\n<p>Yes—CRM, ERP, identity providers, payment tools, and internal APIs. We map data ownership, error handling, and sync direction so the portal becomes a reliable hub rather than a brittle spreadsheet mirror.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Portal system integrations",
+    "lead": "CRM, ERP, identity and internal APIs wired so the portal becomes a reliable hub.",
+    "description": "<p>CRM, ERP, identity and internal APIs wired so the portal becomes a reliable hub.</p>",
+    "content": "<h2>Portal system integrations</h2>\n<p>CRM, ERP, identity and internal APIs wired so the portal becomes a reliable hub.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -3221,16 +3221,16 @@
     "target_audience": "Stakeholders planning portal delivery and growth.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you integrate the portal with other systems? | MEOWMATRI",
-    "meta_description": "Can you integrate the portal with other systems? — Yes—CRM, ERP, identity providers, payment tools, and internal APIs."
+    "meta_title": "Portal system integrations | MEOWMATRIX",
+    "meta_description": "CRM, ERP, identity and internal APIs wired so the portal becomes a reliable hub."
   },
   {
     "source_key": "crm-service-33",
     "slug": "mobile-app-for-portal",
-    "title": "Can you create a mobile app for the portal?",
-    "lead": "Can you create a mobile app for the portal? — If field teams or customers need offline-friendly or push-driven workflows, we can extend the portal via API into a mobile client.",
-    "description": "<p>Can you create a mobile app for the portal? — If field teams or customers need offline-friendly or push-driven workflows, we can extend the portal via API into a mobile client.</p>",
-    "content": "<h2>Can you create a mobile app for the portal?</h2>\n<p>If field teams or customers need offline-friendly or push-driven workflows, we can extend the portal via API into a mobile client. Many portals start with a responsive web shell and add apps once usage patterns justify them.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Mobile app for the portal",
+    "lead": "API-backed mobile clients when field teams need offline or push-driven workflows.",
+    "description": "<p>API-backed mobile clients when field teams need offline or push-driven workflows.</p>",
+    "content": "<h2>Mobile app for the portal</h2>\n<p>API-backed mobile clients when field teams need offline or push-driven workflows.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -3264,16 +3264,16 @@
     "target_audience": "Stakeholders planning portal delivery and growth.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you create a mobile app for the portal? | MEOWMATRIX",
-    "meta_description": "Can you create a mobile app for the portal? — If field teams or customers need offline-friendly or push-driven workflows, we can extend the portal via…"
+    "meta_title": "Mobile app for the portal | MEOWMATRIX",
+    "meta_description": "API-backed mobile clients when field teams need offline or push-driven workflows."
   },
   {
     "source_key": "crm-service-34",
     "slug": "phased-portal-launch",
-    "title": "Can you launch the portal in phases?",
-    "lead": "Can you launch the portal in phases? — Phased launches are our default for portals: authenticate and publish core content first, then add service modules, integrations, and role expansions.",
-    "description": "<p>Can you launch the portal in phases? — Phased launches are our default for portals: authenticate and publish core content first, then add service modules, integrations, and role expansions.</p>",
-    "content": "<h2>Can you launch the portal in phases?</h2>\n<p>Phased launches are our default for portals: authenticate and publish core content first, then add service modules, integrations, and role expansions. Each phase ships measurable value without waiting for a perfect big-bang release.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
+    "title": "Phased portal launch",
+    "lead": "Ship authentication and core content first, then modules and integrations in measurable phases.",
+    "description": "<p>Ship authentication and core content first, then modules and integrations in measurable phases.</p>",
+    "content": "<h2>Phased portal launch</h2>\n<p>Ship authentication and core content first, then modules and integrations in measurable phases.</p>\n<p>We answer this with architecture and delivery practice, not slogans. Discovery clarifies constraints—markets, peak load, compliance, and who operates the system after launch—so recommendations stay grounded.</p>\n<p>If you are comparing approaches, we can outline trade-offs and a phased plan. For a scoped conversation, email <a href=\"mailto:office@honbadger.com\">office@honbadger.com</a> or use the site form.</p>",
     "benefits": [
       "Direct answer grounded in delivery practice",
       "Trade-offs made explicit",
@@ -3307,8 +3307,8 @@
     "target_audience": "Stakeholders planning portal delivery and growth.",
     "cta_title": "Talk through your brief",
     "cta_subtitle": "Share goals and constraints—we will reply with a practical next step.",
-    "meta_title": "Can you launch the portal in phases? | MEOWMATRIX",
-    "meta_description": "Can you launch the portal in phases? — Phased launches are our default for portals: authenticate and publish core content first, then add service…"
+    "meta_title": "Phased portal launch | MEOWMATRIX",
+    "meta_description": "Ship authentication and core content first, then modules and integrations in measurable phases."
   },
   {
     "source_key": "crm-service-19",

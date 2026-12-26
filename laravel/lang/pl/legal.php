@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'privacy' => [
+        'intro' => 'MEOWMATRIX („my”) prowadzi serwis meowmatrix.eu. Niniejsza polityka wyjaśnia, jak przetwarzamy dane osobowe, gdy korzystasz z witryny lub się z nami kontaktujesz.',
+        'controller_heading' => 'Administrator',
+        'controller_body' => 'Kontakt: :email. Publiczny kontakt odbywa się wyłącznie przez ten e-mail lub formularz na stronie.',
+        'collect_heading' => 'Jakie dane zbieramy',
+        'collect' => [
+            'Dane z formularzy kontaktowych i briefu, które przesyłasz (imię, e-mail, telefon, firma, wiadomość, szczegóły projektu).',
+            'Dane techniczne potrzebne do zabezpieczenia serwisu (adres IP, user agent) przy wysyłce formularzy.',
+            'Wybór zgody na pliki cookie (akceptuj / odrzuć).',
+            'Opcjonalne dane analityczne dopiero po zaakceptowaniu cookies.',
+        ],
+        'purposes_heading' => 'Cele i podstawy prawne',
+        'purposes' => [
+            'Odpowiedzi na zapytania i przygotowanie ofert — prawnie uzasadniony interes / działania przed zawarciem umowy.',
+            'Przechowywanie rejestrów zgód — obowiązek prawny / rozliczalność na podstawie RODO.',
+            'Opcjonalne e-maile marketingowe — zgoda (można wycofać).',
+            'Bezpieczeństwo i zapobieganie nadużyciom — prawnie uzasadniony interes.',
+        ],
+        'recipients_heading' => 'Odbiorcy',
+        'recipients_body' => 'Dostawca hostingu (ukraine.com.ua), opcjonalne wewnętrzne powiadomienia o formularzach oraz e-mail transakcyjny, jeśli jest skonfigurowany. Nie sprzedajemy danych osobowych.',
+        'transfers_heading' => 'Transfery międzynarodowe',
+        'transfers_body' => 'Nasz zespół i hosting mogą przetwarzać dane w Ukrainie. W razie potrzeby stosujemy odpowiednie zabezpieczenia i środki umowne.',
+        'retention_heading' => 'Okres przechowywania',
+        'retention_body' => 'Zapytania i briefy przechowujemy tak długo, jak to potrzebne do obsługi sprawy oraz przez ograniczony okres follow-up, chyba że dłuższy okres wynika z prawa lub aktywnego projektu.',
+        'rights_heading' => 'Twoje prawa',
+        'rights_body' => 'Możesz żądać dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia oraz sprzeciwu, a także złożyć skargę do organu nadzorczego. Skontaktuj się z nami pod adresem e-mail powyżej.',
+    ],
+    'terms' => [
+        'intro' => 'Korzystając z meowmatrix.eu, akceptujesz niniejszy regulamin. Strona informuje o usługach MEOWMATRIX i sposobach kontaktu.',
+        'advice_heading' => 'Brak gwarancji porad profesjonalnych',
+        'advice_body' => 'Treści na tej stronie mają charakter ogólny. Propozycje projektów, terminy i wyceny potwierdzamy wyłącznie na piśmie.',
+        'use_heading' => 'Dozwolone użytkowanie',
+        'use_body' => 'Nie nadużywaj formularzy, nie próbuj nieautoryzowanego dostępu ani nie zakłócaj działania serwisu. Możemy blokować ruch abusywny.',
+        'ip_heading' => 'Własność intelektualna',
+        'ip_body' => 'Projekt, teksty i branding należą do MEOWMATRIX, o ile nie wskazano inaczej. Case studies podlegają umowom z klientami.',
+        'liability_heading' => 'Odpowiedzialność',
+        'liability_body' => 'W najszerszym zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za szkody pośrednie lub wynikowe związane z korzystaniem z witryny.',
+        'contact_heading' => 'Kontakt',
+    ],
+    'cookies' => [
+        'necessary_heading' => 'Niezbędne pliki cookie',
+        'necessary_body' => 'Używamy cookies wymaganych do bezpieczeństwa (CSRF), ciągłości sesji w panelu admina oraz zapisania Twojej preferencji cookies.',
+        'analytics_heading' => 'Opcjonalna analityka',
+        'analytics_body' => 'Cookies lub skrypty analityczne ładują się dopiero po kliknięciu :accept na banerze zgody. Wybór :reject pozostawia pełną funkcjonalność strony bez opcjonalnego śledzenia.',
+        'manage_heading' => 'Zarządzanie preferencjami',
+        'manage_body' => 'Wyczyść cookies witryny w przeglądarce, aby ponownie zobaczyć baner, albo napisz na :email.',
+    ],
+];
