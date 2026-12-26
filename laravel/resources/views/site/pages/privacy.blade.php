@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('content')
-<article class="container-page prose max-w-3xl py-16 md:py-24 prose-headings:font-extrabold prose-headings:text-ink-950 prose-a:text-accent">
+<article class="container-page prose max-w-3xl py-16 md:py-24 prose-headings:font-extrabold prose-headings:text-white prose-p:text-mist-200 prose-strong:text-white prose-li:text-mist-200 prose-a:text-accent">
     <h1>Privacy Policy</h1>
     <p class="text-mist-300">Last updated: December 2026</p>
     <p>MEOWMATRIX (“we”, “us”) operates meowmatrix.eu. This policy explains how we process personal data when you use our website or contact us.</p>

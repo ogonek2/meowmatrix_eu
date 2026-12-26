@@ -7,7 +7,7 @@
     <div class="container-page pointer-events-auto">
         <div class="cookie-bar flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="max-w-2xl">
-                <p class="text-sm font-semibold text-ink-950">Cookies</p>
+                <p class="text-sm font-semibold text-white">Cookies</p>
                 <p class="mt-1 text-xs leading-relaxed text-mist-300 sm:text-sm">
                     Necessary cookies keep the site running. Analytics load only if you accept.
                     <a class="text-accent underline" href="{{ route('cookies') }}">Cookie policy</a>.

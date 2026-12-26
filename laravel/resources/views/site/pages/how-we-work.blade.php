@@ -15,8 +15,8 @@
     ] as [$n,$t,$d])
         <article class="panel">
             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ $n }}</p>
-            <h2 class="mt-3 text-xl font-extrabold text-ink-950">{{ $t }}</h2>
-            <p class="mt-3 text-sm text-mist-300">{{ $d }}</p>
+            <h2 class="mt-3 text-xl font-extrabold text-white">{{ $t }}</h2>
+            <p class="mt-3 text-sm text-mist-200">{{ $d }}</p>
         </article>
     @endforeach
 </section>
@@ -26,7 +26,7 @@
     <p class="lede mt-4">Laravel on the backend; Vue, React, Next.js or Nuxt on the front — chosen for the product, not fashion.</p>
     <div class="mt-8 flex flex-wrap gap-3">
         @foreach(['Laravel','PHP','MySQL','Redis','Vue 3','Nuxt','React','Next.js','Tailwind','Stripe','GA4'] as $tag)
-            <span class="rounded-full border border-ink-950/10 bg-mist-100 px-4 py-2 text-sm font-medium">{{ $tag }}</span>
+            <span class="border-2 border-black bg-ink-900 px-4 py-2 text-sm font-medium text-mist-100">{{ $tag }}</span>
         @endforeach
     </div>
 </section>
@@ -41,8 +41,8 @@
 <section class="container-page py-16 md:py-20">
     <div class="glass-strong overflow-hidden rounded-[1.75rem] px-8 py-10 md:flex md:items-center md:justify-between md:px-10 md:py-12">
         <div>
-            <h2 class="text-2xl font-extrabold text-ink-950">Ready to scope a project?</h2>
-            <p class="mt-2 text-mist-300">Start with a short call or a structured brief.</p>
+            <h2 class="text-2xl font-extrabold text-white">Ready to scope a project?</h2>
+            <p class="mt-2 text-mist-200">Start with a short call or a structured brief.</p>
         </div>
         <div class="mt-6 flex gap-3 md:mt-0">
             <button type="button" class="btn-primary" data-consult-open>Book a call</button>

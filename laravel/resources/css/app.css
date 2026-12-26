@@ -2076,8 +2076,22 @@
         min-height: calc(100vh - var(--site-header-offset, 4.5rem));
     }
 
+    /* Mobile: keep the form readable; desktop uses full .container-page width */
     .brief-page-inner {
-        max-width: 42rem;
+        max-width: 40rem;
+    }
+
+    @media (min-width: 768px) {
+        .brief-page-inner {
+            max-width: 56rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .brief-page-inner {
+            /* Match site container (do not exceed .container-page) */
+            max-width: 73.75rem; /* 1180px */
+        }
     }
 
     .brief-intro {

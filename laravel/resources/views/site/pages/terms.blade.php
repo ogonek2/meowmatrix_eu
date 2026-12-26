@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('content')
-<article class="container-page prose max-w-3xl py-16 md:py-24 prose-headings:font-extrabold prose-headings:text-ink-950 prose-a:text-accent">
+<article class="container-page prose max-w-3xl py-16 md:py-24 prose-headings:font-extrabold prose-headings:text-white prose-p:text-mist-200 prose-strong:text-white prose-li:text-mist-200 prose-a:text-accent">
     <h1>Terms of Service</h1>
     <p class="text-mist-300">Last updated: December 2026</p>
     <p>By using meowmatrix.eu you agree to these terms. The site provides information about MEOWMATRIX services and ways to contact us.</p>

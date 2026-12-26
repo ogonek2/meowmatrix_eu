@@ -32,7 +32,7 @@
                 <ul class="mt-6 grid gap-3 sm:grid-cols-2">
                     @foreach($service->children as $child)
                         <li>
-                            <a class="glass flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-ink-950 transition hover:bg-white/80"
+                            <a class="glass flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-mist-100 transition hover:bg-white/10 hover:text-white"
                                href="{{ route('services.show', [$service->slug, $child->slug]) }}">
                                 <span>{{ $child->title }}</span>
                                 <span aria-hidden="true" class="text-accent">→</span>
