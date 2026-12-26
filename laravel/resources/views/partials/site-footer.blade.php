@@ -1,7 +1,7 @@
 <footer class="section-glass mt-24">
     <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-            <a href="{{ route('home') }}" aria-label="MEOWMATRIX home">
+            <a href="{{ route('home') }}" class="brand" aria-label="MEOWMATRIX home">
                 @include('partials.brand-logo', ['compact' => true])
             </a>
             <p class="mt-5 max-w-md text-sm leading-relaxed text-mist-300">

@@ -159,22 +159,17 @@
 
     .brand {
         display: inline-flex;
-        flex-shrink: 1;
+        flex: 0 1 auto;
         align-items: center;
-        gap: 0.35rem;
+        gap: 0.3rem;
         min-width: 0;
-        max-width: min(52vw, 12.5rem);
-    }
-
-    @media (min-width: 400px) {
-        .brand {
-            flex-shrink: 0;
-            max-width: none;
-        }
+        max-width: min(100%, calc(100vw - 11.5rem));
+        overflow: hidden;
     }
 
     .brand-mark {
-        height: 1.55rem;
+        flex-shrink: 0;
+        height: 1.45rem;
         width: auto;
         object-fit: contain;
         object-position: left;
@@ -194,6 +189,10 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
     }
 
     @media (min-width: 640px) {
@@ -208,12 +207,54 @@
 
     .header-actions {
         display: flex;
+        flex: 0 0 auto;
         flex-shrink: 0;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.4rem;
         isolation: isolate;
-        min-width: 0;
-        max-width: 100%;
+    }
+
+    /* Narrow phones: keep logo + Contact + burger without overlap */
+    @media (max-width: 360px) {
+        .header-bar {
+            gap: 0.35rem;
+            padding-inline: 0.55rem;
+        }
+
+        .brand-mark {
+            height: 1.3rem;
+        }
+
+        .brand-name {
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
+        }
+
+        .header-actions {
+            gap: 0.3rem;
+        }
+
+        .header-actions .header-cta-contact {
+            padding: 0.4rem 0.5rem;
+            font-size: 0.6rem;
+        }
+
+        .burger-btn {
+            width: 2.15rem;
+            height: 2.05rem;
+        }
+    }
+
+    @media (max-width: 330px) {
+        .brand-name {
+            font-size: 0.62rem;
+            letter-spacing: 0.01em;
+        }
+
+        .header-actions .header-cta-contact {
+            padding: 0.35rem 0.42rem;
+            font-size: 0.55rem;
+        }
     }
 
     /* No skew on header CTAs — tilted hit boxes were covering the burger */
