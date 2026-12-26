@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
-    <link rel="icon" href="/images/logo-white-nobg.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/badger-logo.png" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
     <script type="application/ld+json">
@@ -40,7 +40,7 @@
             'name' => 'MEOWMATRIX',
             'url' => site_url('/'),
             'email' => config('meowmatrix.contact_email'),
-            'logo' => site_url('/images/logo-white-nobg.svg'),
+            'logo' => site_url('/images/badger-logo.png'),
             'sameAs' => array_values(array_filter([
                 config('meowmatrix.instagram_url'),
                 config('meowmatrix.telegram_manager'),
@@ -49,9 +49,10 @@
         ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}
     </script>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen flex flex-col">
+    {{-- flex + main grow keeps footer/cookie from colliding with short pages --}}
     @include('partials.site-header')
-    <main>
+    <main class="flex-1">
         @yield('content')
     </main>
     @include('partials.site-footer')

@@ -1,15 +1,14 @@
-<footer class="mt-24 border-t border-white/10 bg-ink-900/50">
+<footer class="mt-24 border-t border-white/10 bg-ink-900">
     <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-            <div class="flex items-center gap-3">
-                <img src="/images/logo-white-nobg.svg" alt="" class="h-9 w-9">
-                <span class="font-mono text-sm tracking-[0.18em]">MEOWMATRIX</span>
-            </div>
-            <p class="mt-4 max-w-md text-sm leading-relaxed text-mist-300">
+            <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="MEOWMATRIX home">
+                <img src="/images/badger-logo.png" alt="MEOWMATRIX" class="h-11 w-auto max-w-[160px] object-contain object-left">
+            </a>
+            <p class="mt-5 max-w-md text-sm leading-relaxed text-mist-300">
                 Ukrainian product studio working with clients across Europe. Strategy, design and engineering in one orbit.
             </p>
             <p class="mt-4 font-mono text-xs text-mist-300">
-                <a class="hover:text-sky-400" href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a>
+                <a class="hover:text-accent" href="mailto:{{ config('meowmatrix.contact_email') }}">{{ config('meowmatrix.contact_email') }}</a>
             </p>
         </div>
         <div>

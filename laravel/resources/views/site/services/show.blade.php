@@ -3,16 +3,18 @@
 @section('content')
 <section class="container-page py-16 md:py-20">
     <nav class="mb-6 font-mono text-xs text-mist-300" aria-label="Breadcrumb">
-        <a href="{{ route('services.index') }}" class="hover:text-sky-400">Services</a>
+        <a href="{{ route('services.index') }}" class="hover:text-accent">Services</a>
         @if($service->parent_id)
             <span> / </span>
-            <a href="{{ route('services.show', $parent->slug) }}" class="hover:text-sky-400">{{ $parent->title }}</a>
+            <a href="{{ route('services.show', $parent->slug) }}" class="hover:text-accent">{{ $parent->title }}</a>
         @endif
         <span> / </span>
         <span class="text-white">{{ $service->title }}</span>
     </nav>
-    <p class="eyebrow">{{ $service->icon ?: 'Service' }}</p>
-    <h1 class="display mt-4 max-w-4xl">{{ $service->title }}</h1>
+    <div class="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-card-yellow text-ink-950">
+        @include('partials.service-icon', ['name' => $service->icon, 'class' => 'h-8 w-8'])
+    </div>
+    <h1 class="display mt-2 max-w-4xl">{{ $service->title }}</h1>
     @if($service->lead)
         <p class="lede mt-6">{{ strip_tags($service->lead) }}</p>
     @endif
@@ -32,7 +34,7 @@
         @endif
 
         @if(!empty($service->benefits))
-            <h2 class="mt-10 text-2xl font-semibold text-white">What you get</h2>
+            <h2 class="mt-10 text-2xl font-bold text-white">What you get</h2>
             <ul class="mt-4 space-y-2">
                 @foreach($service->benefits as $b)
                     <li>{{ is_array($b) ? ($b['text'] ?? json_encode($b)) : $b }}</li>
@@ -41,7 +43,7 @@
         @endif
 
         @if(!empty($service->process_steps))
-            <h2 class="mt-10 text-2xl font-semibold text-white">How we deliver</h2>
+            <h2 class="mt-10 text-2xl font-bold text-white">How we deliver</h2>
             <ol class="mt-4 space-y-3">
                 @foreach($service->process_steps as $step)
                     <li class="panel">
@@ -72,7 +74,7 @@
                 <p class="eyebrow">Related</p>
                 <ul class="mt-4 space-y-2 text-sm">
                     @foreach($service->children as $child)
-                        <li><a class="text-mist-200 hover:text-sky-400" href="{{ route('services.show', [$service->slug, $child->slug]) }}">{{ $child->title }}</a></li>
+                        <li><a class="text-mist-200 hover:text-accent" href="{{ route('services.show', [$service->slug, $child->slug]) }}">{{ $child->title }}</a></li>
                     @endforeach
                 </ul>
             </div>

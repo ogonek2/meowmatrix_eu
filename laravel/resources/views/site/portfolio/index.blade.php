@@ -8,13 +8,15 @@
 </section>
 <section class="container-page grid gap-5 pb-24 md:grid-cols-2">
     @forelse($items as $item)
-        <a href="{{ route('cases.show', $item->slug) }}" class="panel overflow-hidden p-0">
+        <a href="{{ route('cases.show', $item->slug) }}" class="group overflow-hidden rounded-2xl border border-white/10 bg-ink-900 transition hover:-translate-y-1 hover:border-accent/40">
             @if($item->imageUrl())
-                <img src="{{ $item->imageUrl() }}" alt="" class="aspect-[16/10] w-full object-cover" loading="lazy">
+                <img src="{{ $item->imageUrl() }}" alt="" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
+            @else
+                <div class="aspect-[16/10] bg-gradient-to-br from-accent/35 to-card-teal/25"></div>
             @endif
             <div class="p-6">
-                <p class="font-mono text-xs uppercase tracking-wider text-sky-400">{{ $item->client_name ?: $item->category }}</p>
-                <h2 class="mt-2 text-2xl font-semibold text-white">{{ $item->title }}</h2>
+                <p class="font-mono text-xs uppercase tracking-wider text-accent">{{ $item->client_name ?: $item->category }}</p>
+                <h2 class="mt-2 text-2xl font-bold text-white">{{ $item->title }}</h2>
                 <p class="mt-3 text-sm text-mist-300">{{ \Illuminate\Support\Str::limit(strip_tags($item->description), 140) }}</p>
             </div>
         </a>

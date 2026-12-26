@@ -5,7 +5,7 @@
     <p class="eyebrow">{{ $item->category ?: 'Case study' }}</p>
     <h1 class="display mt-4 max-w-4xl">{{ $item->title }}</h1>
     @if($item->client_name)
-        <p class="mt-4 font-mono text-sm text-sky-400">{{ $item->client_name }}</p>
+        <p class="mt-4 font-mono text-sm text-accent">{{ $item->client_name }}</p>
     @endif
     <p class="lede mt-6">{{ strip_tags($item->description) }}</p>
 </section>
@@ -22,11 +22,11 @@
             {!! $item->content !!}
         @endif
         @if($item->challenges)
-            <h2 class="text-2xl font-semibold text-white">Challenge</h2>
+            <h2 class="text-2xl font-bold text-white">Challenge</h2>
             <p>{{ $item->challenges }}</p>
         @endif
         @if($item->solutions)
-            <h2 class="text-2xl font-semibold text-white">Solution</h2>
+            <h2 class="text-2xl font-bold text-white">Solution</h2>
             <p>{{ $item->solutions }}</p>
         @endif
     </div>

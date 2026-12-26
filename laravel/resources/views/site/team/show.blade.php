@@ -5,9 +5,13 @@
     <div class="panel text-center">
         @if($member->photoUrl())
             <img src="{{ $member->photoUrl() }}" alt="" class="mx-auto h-40 w-40 rounded-full object-cover">
+        @else
+            <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-ink-800 font-mono text-4xl text-accent">
+                {{ \Illuminate\Support\Str::substr($member->name, 0, 1) }}
+            </div>
         @endif
-        <h1 class="mt-5 text-3xl font-semibold text-white">{{ $member->name }}</h1>
-        <p class="mt-2 font-mono text-xs uppercase tracking-wider text-sky-400">{{ $member->role }}</p>
+        <h1 class="mt-5 text-3xl font-bold text-white">{{ $member->name }}</h1>
+        <p class="mt-2 font-mono text-xs uppercase tracking-wider text-accent">{{ $member->role }}</p>
         @if($member->location)
             <p class="mt-3 text-sm text-mist-300">{{ $member->location }}</p>
         @endif

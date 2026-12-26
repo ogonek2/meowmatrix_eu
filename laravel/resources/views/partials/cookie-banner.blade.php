@@ -3,19 +3,19 @@
     $hasChoice = request()->cookie($cookieName);
 @endphp
 @unless($hasChoice)
-<div class="fixed inset-x-0 bottom-0 z-50 p-4" data-cookie-banner role="dialog" aria-label="Cookie consent">
-    <div class="container-page">
-        <div class="panel flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<div class="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 pointer-events-none" data-cookie-banner role="dialog" aria-label="Cookie consent">
+    <div class="container-page pointer-events-auto">
+        <div class="cookie-bar flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="max-w-2xl">
-                <p class="font-semibold text-white">Cookies</p>
-                <p class="mt-1 text-sm text-mist-300">
-                    We use necessary cookies to run the site. Optional analytics cookies load only if you accept.
-                    Read our <a class="text-sky-400 underline" href="{{ route('cookies') }}">cookie policy</a>.
+                <p class="text-sm font-semibold text-white">Cookies</p>
+                <p class="mt-1 text-xs leading-relaxed text-mist-300 sm:text-sm">
+                    Necessary cookies keep the site running. Analytics load only if you accept.
+                    <a class="text-accent underline" href="{{ route('cookies') }}">Cookie policy</a>.
                 </p>
             </div>
-            <div class="flex flex-col gap-2 sm:flex-row">
-                <button type="button" class="btn-ghost" data-cookie-choice="rejected">Reject</button>
-                <button type="button" class="btn-primary" data-cookie-choice="accepted">Accept</button>
+            <div class="flex shrink-0 gap-2">
+                <button type="button" class="btn-ghost px-4 py-2 text-xs" data-cookie-choice="rejected">Reject</button>
+                <button type="button" class="btn-primary px-4 py-2 text-xs" data-cookie-choice="accepted">Accept</button>
             </div>
         </div>
     </div>
