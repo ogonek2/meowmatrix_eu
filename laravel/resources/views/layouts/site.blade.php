@@ -14,8 +14,7 @@
         $title = $seo['title'] ?? 'MEOWMATRIX — European web & product studio';
         $description = $seo['description'] ?? 'Strategy, design and development for European product teams.';
         $logicalCanonical = $seo['canonical'] ?? \App\Support\Locale::currentLogicalPath();
-        $canonicalPath = \App\Support\Locale::pathFor($logicalCanonical, $currentLocale);
-        $canonical = site_url($logicalCanonical === '/' ? '/' : $logicalCanonical);
+        $canonical = \App\Support\Locale::canonicalUrl($logicalCanonical, $currentLocale);
         $ogType = $seo['og_type'] ?? 'website';
         $ogImage = $seo['og_image'] ?? \App\Support\Market::url('/images/og-default.png');
         if ($ogImage && ! str_starts_with($ogImage, 'http')) {
@@ -41,16 +40,10 @@
     @if(!empty($seo['rel_next']))
         <link rel="next" href="{{ $seo['rel_next'] }}">
     @endif
-    {{-- Alternates for every market × locale (default locale unprefixed on that host) --}}
-    @foreach(config('meowmatrix.markets', []) as $code => $m)
-        @foreach(\App\Support\Locale::codes() as $loc)
-            <link rel="alternate" hreflang="{{ \App\Support\Locale::hreflang($code, $loc) }}" href="{{ locale_url($pathForAlts, $loc, $code) }}">
-        @endforeach
+    {{-- One reciprocal URL per hreflang code (preferred market host per locale) --}}
+    @foreach(\App\Support\Locale::alternateLinks($pathForAlts) as $alt)
+        <link rel="alternate" hreflang="{{ $alt['hreflang'] }}" href="{{ $alt['url'] }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ locale_url($pathForAlts === '/' ? '/' : $pathForAlts, 'en', 'eu') }}">
-    @if(!empty(config('meowmatrix.hreflang.uk')))
-        <link rel="alternate" hreflang="uk" href="{{ rtrim(config('meowmatrix.hreflang.uk'), '/') }}/">
-    @endif
     @if($gsc)
         <meta name="google-site-verification" content="{{ $gsc }}">
     @endif

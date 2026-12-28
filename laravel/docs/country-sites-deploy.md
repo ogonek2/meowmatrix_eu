@@ -11,7 +11,7 @@ Do **not** run this from the agent environment against production. Owner deploys
   - `nl.meowmatrix.eu` — Netherlands
   - `ie.meowmatrix.eu` — Ireland
   - `se.meowmatrix.eu` — Sweden
-- Country switcher, self-canonicals, regional `hreflang` (`en`, `en-PL`, `en-NL`, `en-IE`, `en-SE`), host-local sitemaps/robots.
+- Country switcher; preferred-host canonicals + reciprocal `hreflang` (`en`, `en-IE`, `pl`, `nl`, `sv`, `x-default`, optional `uk`); host-local sitemaps listing only that host’s owned locale.
 - **12** demo / concept cases (3 per country), clearly labelled; **12** real cases unchanged.
 - **8** market blog articles (2 per country), visible on that country host **and** the main EU site.
 - CMS remains on `cms.meowmatrix.eu` only (not public on country hosts).
@@ -81,7 +81,7 @@ Safe guarantees:
 3. Each country host home shows local eyebrow/lede and country switcher.
 4. `/cases` shows demo badges on demo cards; real cases unchanged.
 5. `/blog` on main + country hosts lists the 8 market articles (markets include `eu` + country).
-6. `/sitemap.xml` and `/robots.txt` use the **current** host.
+6. `/sitemap.xml` and `/robots.txt` use the **current** host; each sitemap lists only the locale that host owns for SEO (~¼ of the previous four-locale listing). Homepage `hreflang` has one URL per code (e.g. `pl` → `https://pl.meowmatrix.eu/…` only).
 7. `https://cms.meowmatrix.eu/` still serves CMS; `/admin` on public hosts still redirects to CMS.
 8. Consent-gated GA `G-DYW7XKFF52` and `public/google0220a24d3a78e343.html` unchanged.
 

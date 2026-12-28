@@ -157,4 +157,51 @@ class MarketHostsTest extends TestCase
             ->assertOk()
             ->assertSee('nl.meowmatrix.eu', false);
     }
+
+    public function test_sitemap_lists_only_canonical_locale_urls_per_host(): void
+    {
+        $expectations = [
+            'meowmatrix.eu' => [
+                'include' => ['http://meowmatrix.eu/', 'http://meowmatrix.eu/services'],
+                'exclude' => ['http://meowmatrix.eu/pl', 'http://meowmatrix.eu/nl', 'http://meowmatrix.eu/sv', 'pl.meowmatrix.eu', 'nl.meowmatrix.eu'],
+            ],
+            'pl.meowmatrix.eu' => [
+                'include' => ['http://pl.meowmatrix.eu/', 'http://pl.meowmatrix.eu/services'],
+                'exclude' => ['http://pl.meowmatrix.eu/en', 'http://pl.meowmatrix.eu/nl', 'http://pl.meowmatrix.eu/sv', 'meowmatrix.eu/pl'],
+            ],
+            'nl.meowmatrix.eu' => [
+                'include' => ['http://nl.meowmatrix.eu/', 'http://nl.meowmatrix.eu/services'],
+                'exclude' => ['http://nl.meowmatrix.eu/en', 'http://nl.meowmatrix.eu/pl', 'http://nl.meowmatrix.eu/sv'],
+            ],
+            'ie.meowmatrix.eu' => [
+                'include' => ['http://ie.meowmatrix.eu/', 'http://ie.meowmatrix.eu/services'],
+                'exclude' => ['http://ie.meowmatrix.eu/pl', 'http://ie.meowmatrix.eu/nl', 'http://ie.meowmatrix.eu/sv'],
+            ],
+            'se.meowmatrix.eu' => [
+                'include' => ['http://se.meowmatrix.eu/', 'http://se.meowmatrix.eu/services'],
+                'exclude' => ['http://se.meowmatrix.eu/en', 'http://se.meowmatrix.eu/pl', 'http://se.meowmatrix.eu/nl'],
+            ],
+        ];
+
+        foreach ($expectations as $host => $rules) {
+            $xml = $this->get('http://'.$host.'/sitemap.xml')->assertOk()->getContent();
+            preg_match_all('#<loc>([^<]+)</loc>#', $xml, $matches);
+            $locs = $matches[1];
+            $this->assertNotEmpty($locs, $host);
+
+            foreach ($rules['include'] as $url) {
+                $this->assertContains($url, $locs, $host.' missing '.$url);
+            }
+            foreach ($rules['exclude'] as $needle) {
+                foreach ($locs as $loc) {
+                    $this->assertStringNotContainsString($needle, $loc, $host.' should not list '.$loc);
+                }
+            }
+
+            // Exactly one locale owned per host → no /en|/pl|/nl|/sv prefixes on that host's locs
+            foreach ($locs as $loc) {
+                $this->assertDoesNotMatchRegularExpression('#://'.$host.'/(en|pl|nl|sv)(/|$)#', $loc, $host.' non-default locale in sitemap: '.$loc);
+            }
+        }
+    }
 }
