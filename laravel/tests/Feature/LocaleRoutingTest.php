@@ -80,25 +80,77 @@ class LocaleRoutingTest extends TestCase
         $this->get('http://meowmatrix.eu/')->assertSee('lang="en"', false);
     }
 
-    public function test_hreflang_includes_locale_alternates(): void
+    public function test_hreflang_is_reciprocal_with_one_url_per_language(): void
     {
-        $response = $this->get('http://meowmatrix.eu/');
-
-        $response->assertOk();
-        $response->assertSee('hreflang="pl"', false);
-        $response->assertSee('hreflang="nl"', false);
-        $response->assertSee('hreflang="sv"', false);
-        $response->assertSee('hreflang="x-default"', false);
-        $response->assertDontSee('hreflang="pl-GB"', false);
-        $response->assertDontSee('hreflang="nl-GB"', false);
-        $response->assertDontSee('hreflang="sv-GB"', false);
+        $expected = [
+            'en' => 'http://meowmatrix.eu/',
+            'en-IE' => 'http://ie.meowmatrix.eu/',
+            'pl' => 'http://pl.meowmatrix.eu/',
+            'nl' => 'http://nl.meowmatrix.eu/',
+            'sv' => 'http://se.meowmatrix.eu/',
+            'x-default' => 'http://meowmatrix.eu/',
+        ];
 
         foreach (['meowmatrix.eu', 'pl.meowmatrix.eu', 'nl.meowmatrix.eu', 'ie.meowmatrix.eu', 'se.meowmatrix.eu'] as $host) {
             $html = $this->get('http://'.$host.'/')->assertOk()->getContent();
-            preg_match_all('/hreflang="([^"]+)"/', $html, $matches);
-            $this->assertNotEmpty($matches[1], $host);
-            foreach ($matches[1] as $code) {
-                $this->assertContains($code, ['en', 'en-IE', 'en-PL', 'en-NL', 'en-SE', 'pl', 'nl', 'sv', 'uk', 'x-default'], $host.' '.$code);
+            preg_match_all('/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/', $html, $matches, PREG_SET_ORDER);
+
+            $byCode = [];
+            foreach ($matches as $row) {
+                $code = $row[1];
+                $this->assertArrayNotHasKey($code, $byCode, $host.' duplicates hreflang='.$code);
+                $byCode[$code] = $row[2];
+            }
+
+            foreach ($expected as $code => $url) {
+                $this->assertSame($url, $byCode[$code] ?? null, $host.' hreflang='.$code);
+            }
+
+            $this->assertArrayNotHasKey('en-PL', $byCode, $host);
+            $this->assertArrayNotHasKey('en-NL', $byCode, $host);
+            $this->assertArrayNotHasKey('en-SE', $byCode, $host);
+            $this->assertArrayNotHasKey('pl-GB', $byCode, $host);
+        }
+    }
+
+    public function test_canonical_points_at_preferred_host_for_each_locale(): void
+    {
+        $cases = [
+            // [request URL, expected canonical]
+            ['http://meowmatrix.eu/', 'http://meowmatrix.eu/'],
+            ['http://meowmatrix.eu/pl', 'http://pl.meowmatrix.eu/'],
+            ['http://meowmatrix.eu/nl', 'http://nl.meowmatrix.eu/'],
+            ['http://meowmatrix.eu/sv', 'http://se.meowmatrix.eu/'],
+            ['http://pl.meowmatrix.eu/', 'http://pl.meowmatrix.eu/'],
+            ['http://pl.meowmatrix.eu/en', 'http://meowmatrix.eu/'],
+            ['http://pl.meowmatrix.eu/nl', 'http://nl.meowmatrix.eu/'],
+            ['http://nl.meowmatrix.eu/', 'http://nl.meowmatrix.eu/'],
+            ['http://nl.meowmatrix.eu/en', 'http://meowmatrix.eu/'],
+            ['http://nl.meowmatrix.eu/pl', 'http://pl.meowmatrix.eu/'],
+            ['http://se.meowmatrix.eu/', 'http://se.meowmatrix.eu/'],
+            ['http://se.meowmatrix.eu/en', 'http://meowmatrix.eu/'],
+            ['http://ie.meowmatrix.eu/', 'http://ie.meowmatrix.eu/'],
+            ['http://ie.meowmatrix.eu/pl', 'http://pl.meowmatrix.eu/'],
+            ['http://ie.meowmatrix.eu/sv', 'http://se.meowmatrix.eu/'],
+        ];
+
+        foreach ($cases as [$url, $canonical]) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertMatchesRegularExpression(
+                '/<link rel="canonical" href="'.preg_quote($canonical, '/').'">/',
+                $html,
+                $url
+            );
+        }
+    }
+
+    public function test_language_switcher_still_offers_all_locales_on_each_host(): void
+    {
+        foreach (['meowmatrix.eu', 'pl.meowmatrix.eu', 'nl.meowmatrix.eu', 'ie.meowmatrix.eu', 'se.meowmatrix.eu'] as $host) {
+            $html = $this->get('http://'.$host.'/')->assertOk()->getContent();
+            $this->assertStringContainsString('data-language-switcher', $html, $host);
+            foreach (['English', 'Polski', 'Nederlands', 'Svenska'] as $label) {
+                $this->assertStringContainsString($label, $html, $host.' missing '.$label);
             }
         }
     }

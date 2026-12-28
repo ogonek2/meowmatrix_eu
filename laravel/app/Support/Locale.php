@@ -218,17 +218,95 @@ final class Locale
     }
 
     /**
+     * Market host that owns a content locale for SEO (canonical + hreflang + sitemap).
+     *
+     * One primary host per language avoids five URLs claiming hreflang="pl".
+     * English: Ireland keeps en-IE on ie.*; everywhere else prefers the EU host.
+     */
+    public static function preferredMarketForLocale(string $locale, ?string $currentMarket = null): string
+    {
+        return match ($locale) {
+            self::PL => 'pl',
+            self::NL => 'nl',
+            self::SV => 'se',
+            self::EN => ($currentMarket === 'ie') ? 'ie' : 'eu',
+            default => 'eu',
+        };
+    }
+
+    public static function isCanonicalMarketForLocale(string $locale, ?string $market = null): bool
+    {
+        $market ??= Market::code();
+
+        return self::preferredMarketForLocale($locale, $market) === $market;
+    }
+
+    /**
+     * Absolute canonical URL for a logical path in the active (or given) locale.
+     * Points at the preferred market host for that locale, not necessarily the
+     * host the visitor is currently on.
+     */
+    public static function canonicalUrl(string $logicalPath, ?string $locale = null, ?string $currentMarket = null): string
+    {
+        $locale ??= self::code();
+        $currentMarket ??= Market::code();
+        $query = '';
+        if (str_contains($logicalPath, '?')) {
+            [$logicalPath, $qs] = explode('?', $logicalPath, 2);
+            $query = '?'.$qs;
+        }
+
+        $market = self::preferredMarketForLocale($locale, $currentMarket);
+
+        return self::urlFor($logicalPath, $locale, $market).$query;
+    }
+
+    /**
+     * Reciprocal hreflang set: exactly one URL per language / regional code.
+     *
+     * @return list<array{hreflang: string, url: string}>
+     */
+    public static function alternateLinks(string $logicalPath): array
+    {
+        $query = '';
+        if (str_contains($logicalPath, '?')) {
+            [$logicalPath, $qs] = explode('?', $logicalPath, 2);
+            $query = '?'.$qs;
+        }
+
+        $links = [
+            ['hreflang' => 'en', 'url' => self::urlFor($logicalPath, self::EN, 'eu').$query],
+            ['hreflang' => 'en-IE', 'url' => self::urlFor($logicalPath, self::EN, 'ie').$query],
+            ['hreflang' => 'pl', 'url' => self::urlFor($logicalPath, self::PL, 'pl').$query],
+            ['hreflang' => 'nl', 'url' => self::urlFor($logicalPath, self::NL, 'nl').$query],
+            ['hreflang' => 'sv', 'url' => self::urlFor($logicalPath, self::SV, 'se').$query],
+            ['hreflang' => 'x-default', 'url' => self::urlFor($logicalPath, self::EN, 'eu').$query],
+        ];
+
+        $uk = config('meowmatrix.hreflang.uk');
+        if (is_string($uk) && $uk !== '') {
+            $links[] = [
+                'hreflang' => 'uk',
+                'url' => rtrim($uk, '/').'/',
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
      * BCP47 / hreflang value for a market + content locale pair.
+     *
+     * Prefer alternateLinks() for page head tags. This helper remains for
+     * callers that need a single code for a preferred market/locale pair.
      */
     public static function hreflang(string $marketCode, string $locale): string
     {
         // Language-only codes for pl/nl/sv. Never emit invalid pairs such as pl-GB.
-        // English keeps the existing regional values used by the country hosts.
+        // English: EU = en, Ireland = en-IE. Non-preferred English hosts are not
+        // emitted as separate hreflang entries (they canonicalise to EU).
         return match (true) {
             $locale === self::EN && $marketCode === 'ie' => 'en-IE',
-            $locale === self::EN && $marketCode === 'pl' => 'en-PL',
-            $locale === self::EN && $marketCode === 'nl' => 'en-NL',
-            $locale === self::EN && $marketCode === 'se' => 'en-SE',
             $locale === self::EN => 'en',
             $locale === self::PL => 'pl',
             $locale === self::NL => 'nl',

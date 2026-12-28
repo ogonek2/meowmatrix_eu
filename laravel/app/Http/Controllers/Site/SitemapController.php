@@ -32,8 +32,16 @@ class SitemapController extends Controller
             ['path' => '/cookie-policy', 'priority' => '0.3'],
         ];
 
+        // Only list locales this market host owns for SEO. Visitors can still
+        // switch language on every host; non-canonical language URLs stay live
+        // but are omitted here so GSC does not see cross-host duplicates.
+        $sitemapLocales = array_values(array_filter(
+            Locale::codes(),
+            fn (string $locale): bool => Locale::isCanonicalMarketForLocale($locale, $market)
+        ));
+
         foreach ($logicalPages as $page) {
-            foreach (Locale::codes() as $locale) {
+            foreach ($sitemapLocales as $locale) {
                 $urls[] = [
                     'loc' => Locale::urlFor($page['path'], $locale, $market),
                     'priority' => $page['priority'],
@@ -42,7 +50,7 @@ class SitemapController extends Controller
         }
 
         foreach (Service::query()->active()->roots()->ordered()->with('children')->get() as $service) {
-            foreach (Locale::codes() as $locale) {
+            foreach ($sitemapLocales as $locale) {
                 $urls[] = [
                     'loc' => Locale::urlFor('/services/'.$service->slug, $locale, $market),
                     'lastmod' => optional($service->updated_at)->toAtomString(),
@@ -53,7 +61,7 @@ class SitemapController extends Controller
                 if (! $child->is_active) {
                     continue;
                 }
-                foreach (Locale::codes() as $locale) {
+                foreach ($sitemapLocales as $locale) {
                     $urls[] = [
                         'loc' => Locale::urlFor('/services/'.$service->slug.'/'.$child->slug, $locale, $market),
                         'lastmod' => optional($child->updated_at)->toAtomString(),
@@ -64,7 +72,7 @@ class SitemapController extends Controller
         }
 
         foreach (Portfolio::query()->active()->forMarket()->ordered()->get() as $case) {
-            foreach (Locale::codes() as $locale) {
+            foreach ($sitemapLocales as $locale) {
                 $urls[] = [
                     'loc' => Locale::urlFor('/cases/'.$case->slug, $locale, $market),
                     'lastmod' => optional($case->updated_at)->toAtomString(),
@@ -74,7 +82,7 @@ class SitemapController extends Controller
         }
 
         foreach (BlogPost::query()->published()->forMarket()->ordered()->get() as $post) {
-            foreach (Locale::codes() as $locale) {
+            foreach ($sitemapLocales as $locale) {
                 $urls[] = [
                     'loc' => Locale::urlFor('/blog/'.$post->slug, $locale, $market),
                     'lastmod' => optional($post->updated_at)->toAtomString(),
@@ -84,7 +92,7 @@ class SitemapController extends Controller
         }
 
         foreach (TeamMember::query()->active()->where('show_on_detail_page', true)->ordered()->get() as $member) {
-            foreach (Locale::codes() as $locale) {
+            foreach ($sitemapLocales as $locale) {
                 $urls[] = [
                     'loc' => Locale::urlFor('/team/'.$member->slug, $locale, $market),
                     'lastmod' => optional($member->updated_at)->toAtomString(),
