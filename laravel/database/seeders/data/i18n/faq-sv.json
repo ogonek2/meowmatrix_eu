@@ -1,0 +1,58 @@
+[
+  {
+    "source_key": "crm-faq-1",
+    "question": "Vilka tekniker specialiserar ni er på?",
+    "answer": "<p>Vi bygger med moderna stackar som går att underhålla — från marknadswebbplatser till komplexa plattformar.</p><p>På backend arbetar vi främst med Laravel. På frontend använder vi Vue, React, Next.js eller Nuxt beroende på SEO- och produktbehov.</p>",
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-7",
+    "question": "Hur lång tid tar ett typiskt projekt?",
+    "answer": "<p>Tidsplanen beror på omfattningen. En fokuserad landningssida eller företagssajt kan lanseras på några veckor; skräddarsydd e-handel eller portaler tar oftast några månader med tydliga milstolpar.</p>",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-2",
+    "question": "Arbetar ni med kunder utanför Ukraina?",
+    "answer": "<p>Ja. Vi är ett ukrainskt team som samarbetar med kunder i hela Europa — distansarbete, kommunikation på engelska och processer som fungerar för EU-marknaden.</p>",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-8",
+    "question": "Hur uppskattar ni ett projekt?",
+    "answer": "<p>Vi börjar med discovery: mål, begränsningar och must-haves. Ni får en transparent offert med antaganden, milstolpar och vad som ligger utanför scope.</p>",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-3",
+    "question": "Kan ni ta över en befintlig produkt?",
+    "answer": "<p>Ja. Vi granskar kodbas, hosting och risker och föreslår stabilisering och en iterationsplan innan större funktionsutveckling.</p>",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-9",
+    "question": "Erbjuder ni support efter lansering?",
+    "answer": "<p>Ja — underhåll, prestanda, SEO och fortsatt produktutveckling på retainer- eller projektbasis.</p>",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-4",
+    "question": "Hur fungerar betalning för europeiska kunder?",
+    "answer": "<p>Affärsvillkor fastställer vi skriftligt före start. Fakturor och betalningsmetoder bekräftas i avtalet.</p>",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-10",
+    "question": "Vad behöver ni för att komma igång?",
+    "answer": "<p>En kort brief räcker: mål, målgrupp, referenser, begränsningar och tidsplan. Ni kan använda vår online-brief eller boka ett introduktionssamtal.</p>",
+    "sort_order": 7,
+    "is_active": true
+  }
+]

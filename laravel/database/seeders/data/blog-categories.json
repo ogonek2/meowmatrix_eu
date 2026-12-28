@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "source_key": "crm-blog-cat-1",
+      "name": "Architecture",
+      "slug": "architecture",
+      "description": "Technical architecture and system design insights.",
+      "sort_order": 1
+    },
+    {
+      "source_key": "crm-blog-cat-2",
+      "name": "Web Development",
+      "slug": "web-development",
+      "description": "Web development, UX, SEO and product delivery.",
+      "sort_order": 2
+    }
+  ]
+}

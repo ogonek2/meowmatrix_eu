@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'privacy' => [
+        'intro' => 'MEOWMATRIX (“we”, “us”) operates meowmatrix.eu. This policy explains how we process personal data when you use our website or contact us.',
+        'controller_heading' => 'Controller',
+        'controller_body' => 'Contact: :email. Public contact is this email or the on-site feedback form only.',
+        'collect_heading' => 'What we collect',
+        'collect' => [
+            'Contact and brief form data you submit (name, email, phone, company, message, project details).',
+            'Technical data needed to secure the site (IP address, user agent) when forms are submitted.',
+            'Cookie preference choice (accept/reject).',
+            'Optional analytics data only after you accept cookies.',
+        ],
+        'purposes_heading' => 'Purposes and legal bases',
+        'purposes' => [
+            'Responding to enquiries and preparing proposals — legitimate interests / steps prior to a contract.',
+            'Storing consent records — legal obligation / accountability under GDPR.',
+            'Optional marketing emails — consent (can be withdrawn).',
+            'Security and abuse prevention — legitimate interests.',
+        ],
+        'recipients_heading' => 'Recipients',
+        'recipients_body' => 'Hosting provider (ukraine.com.ua), optional internal staff notification tooling for form alerts, and transactional email if configured. We do not sell personal data.',
+        'transfers_heading' => 'International transfers',
+        'transfers_body' => 'Our team and hosting may process data in Ukraine. Where required, we rely on appropriate safeguards and contractual measures.',
+        'retention_heading' => 'Retention',
+        'retention_body' => 'Enquiry and brief records are kept while needed to handle your request and for a limited follow-up period, unless a longer retention is required by law or an active project.',
+        'rights_heading' => 'Your rights',
+        'rights_body' => 'You may request access, rectification, erasure, restriction, portability, and objection, and you may lodge a complaint with a supervisory authority. Contact us at the email above.',
+    ],
+    'terms' => [
+        'intro' => 'By using meowmatrix.eu you agree to these terms. The site provides information about MEOWMATRIX services and ways to contact us.',
+        'advice_heading' => 'No professional advice warranty',
+        'advice_body' => 'Content on this website is for general information. Project proposals, timelines and pricing are confirmed only in writing.',
+        'use_heading' => 'Acceptable use',
+        'use_body' => 'Do not misuse forms, attempt unauthorized access, or disrupt the service. We may block abusive traffic.',
+        'ip_heading' => 'Intellectual property',
+        'ip_body' => 'Site design, text and branding belong to MEOWMATRIX unless otherwise stated. Case studies remain subject to client agreements.',
+        'liability_heading' => 'Liability',
+        'liability_body' => 'To the fullest extent permitted by law, we are not liable for indirect or consequential losses arising from use of this website.',
+        'contact_heading' => 'Contact',
+    ],
+    'cookies' => [
+        'necessary_heading' => 'Necessary cookies',
+        'necessary_body' => 'We use cookies required for security (CSRF), session continuity for the admin area, and storing your cookie preference.',
+        'analytics_heading' => 'Optional analytics',
+        'analytics_body' => 'Analytics cookies or scripts load only after you press :accept on the consent banner. Choosing :reject keeps the site fully usable without optional tracking.',
+        'manage_heading' => 'Managing preferences',
+        'manage_body' => 'Clear site cookies in your browser to see the banner again, or contact :email.',
+    ],
+];

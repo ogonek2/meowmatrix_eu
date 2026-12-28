@@ -1,0 +1,58 @@
+[
+  {
+    "source_key": "crm-faq-1",
+    "question": "W jakich technologiach się specjalizujecie?",
+    "answer": "<p>Budujemy na nowoczesnych stosach, które da się utrzymywać — od stron marketingowych po złożone platformy.</p><p>Po stronie backendu przede wszystkim Laravel. Na frontendzie Vue, React, Next.js lub Nuxt — w zależności od SEO i potrzeb produktu.</p>",
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-7",
+    "question": "Ile trwa typowy projekt?",
+    "answer": "<p>Harmonogram zależy od zakresu. Skupiony landing lub strona firmowa może ruszyć w tygodnie; sklep lub portal zwykle zajmuje kilka miesięcy z jasnymi kamieniami milowymi.</p>",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-2",
+    "question": "Czy pracujecie z klientami spoza Ukrainy?",
+    "answer": "<p>Tak. Jesteśmy ukraińskim zespołem współpracującym z klientami w Europie — praca zdalna, komunikacja po angielsku i procesy przyjazne rynkowi UE.</p>",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-8",
+    "question": "Jak wyceniacie projekt?",
+    "answer": "<p>Zaczynamy od discovery: cele, ograniczenia i must-have. Dostajecie przejrzystą wycenę z założeniami, kamieniami milowymi i tym, co jest poza zakresem.</p>",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-3",
+    "question": "Czy możecie przejąć istniejący produkt?",
+    "answer": "<p>Tak. Audytujemy kod, hosting i ryzyka, potem proponujemy stabilizację i plan iteracji przed większymi funkcjami.</p>",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-9",
+    "question": "Czy zapewniacie wsparcie po starcie?",
+    "answer": "<p>Tak — utrzymanie, wydajność, SEO i dalszy rozwój produktu w modelu retainera lub projektowym.</p>",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-4",
+    "question": "Jak wyglądają płatności dla klientów z Europy?",
+    "answer": "<p>Warunki handlowe ustalamy na piśmie przed startem. Faktury i metody płatności potwierdzamy w umowie.</p>",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-10",
+    "question": "Czego potrzebujecie, żeby zacząć?",
+    "answer": "<p>Wystarczy krótki brief: cele, odbiorcy, referencje, ograniczenia i termin. Możecie wypełnić brief online albo umówić rozmowę wprowadzającą.</p>",
+    "sort_order": 7,
+    "is_active": true
+  }
+]

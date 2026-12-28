@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'privacy' => [
+        'intro' => 'MEOWMATRIX (“vi”) driver meowmatrix.eu. Denna policy förklarar hur vi behandlar personuppgifter när du använder webbplatsen eller kontaktar oss.',
+        'controller_heading' => 'Personuppgiftsansvarig',
+        'controller_body' => 'Kontakt: :email. Offentlig kontakt sker endast via denna e-post eller feedbackformuläret på webbplatsen.',
+        'collect_heading' => 'Vad vi samlar in',
+        'collect' => [
+            'Kontakt- och briefformulärdata som du skickar (namn, e-post, telefon, företag, meddelande, projektuppgifter).',
+            'Tekniska data som behövs för att säkra webbplatsen (IP-adress, user agent) vid formulärinskick.',
+            'Val av cookiepreferens (acceptera/avvisa).',
+            'Valfri analysdata först efter att du accepterat cookies.',
+        ],
+        'purposes_heading' => 'Ändamål och rättsliga grunder',
+        'purposes' => [
+            'Svara på förfrågningar och förbereda förslag — berättigat intresse / åtgärder inför avtal.',
+            'Lagra samtyckesregister — rättslig förpliktelse / ansvarsskyldighet enligt GDPR.',
+            'Valfria marknadsföringsmejl — samtycke (kan återkallas).',
+            'Säkerhet och missbruksförebyggande — berättigat intresse.',
+        ],
+        'recipients_heading' => 'Mottagare',
+        'recipients_body' => 'Hostingleverantör (ukraine.com.ua), valfria interna personalaviseringar för formulär samt transaktionsmejl om det är konfigurerat. Vi säljer inte personuppgifter.',
+        'transfers_heading' => 'Internationella överföringar',
+        'transfers_body' => 'Vårt team och hosting kan behandla data i Ukraina. När det krävs förlitar vi oss på lämpliga skyddsåtgärder och avtalsmässiga åtgärder.',
+        'retention_heading' => 'Lagringstid',
+        'retention_body' => 'Förfrågningar och briefs sparas så länge det behövs för att hantera din begäran och under en begränsad uppföljningsperiod, om inte lag eller aktivt projekt kräver längre lagring.',
+        'rights_heading' => 'Dina rättigheter',
+        'rights_body' => 'Du kan begära tillgång, rättelse, radering, begränsning, portabilitet och invändning, samt klaga till en tillsynsmyndighet. Kontakta oss via e-postadressen ovan.',
+    ],
+    'terms' => [
+        'intro' => 'Genom att använda meowmatrix.eu godkänner du dessa villkor. Webbplatsen ger information om MEOWMATRIX tjänster och kontaktvägar.',
+        'advice_heading' => 'Ingen garanti för professionell rådgivning',
+        'advice_body' => 'Innehåll på denna webbplats är allmän information. Projektförslag, tidplaner och priser bekräftas endast skriftligen.',
+        'use_heading' => 'Tillåten användning',
+        'use_body' => 'Missbruka inte formulär, försök inte obehörig åtkomst och stör inte tjänsten. Vi kan blockera missbrukstrafik.',
+        'ip_heading' => 'Immateriella rättigheter',
+        'ip_body' => 'Webbdesign, text och varumärke tillhör MEOWMATRIX om inte annat anges. Case studies omfattas av kundavtal.',
+        'liability_heading' => 'Ansvar',
+        'liability_body' => 'I den utsträckning lagen tillåter ansvarar vi inte för indirekta eller följdskador som uppstår vid användning av denna webbplats.',
+        'contact_heading' => 'Kontakt',
+    ],
+    'cookies' => [
+        'necessary_heading' => 'Nödvändiga cookies',
+        'necessary_body' => 'Vi använder cookies som krävs för säkerhet (CSRF), sessionskontinuitet i adminområdet och lagring av din cookiepreferens.',
+        'analytics_heading' => 'Valfri analys',
+        'analytics_body' => 'Analyscookies eller skript laddas först efter att du trycker :accept på samtyckesbannern. :reject behåller webbplatsen fullt användbar utan valfri spårning.',
+        'manage_heading' => 'Hantera preferenser',
+        'manage_body' => 'Rensa webbplatsens cookies i webbläsaren för att se bannern igen, eller kontakta :email.',
+    ],
+];

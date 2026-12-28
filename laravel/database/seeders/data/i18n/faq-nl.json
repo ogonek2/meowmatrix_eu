@@ -1,0 +1,58 @@
+[
+  {
+    "source_key": "crm-faq-1",
+    "question": "In welke technologieën specialiseren jullie je?",
+    "answer": "<p>We bouwen met moderne stacks die onderhoudbaar blijven — van marketingwebsites tot complexe platforms.</p><p>Op de backend werken we vooral met Laravel. Op de frontend gebruiken we Vue, React, Next.js of Nuxt, afhankelijk van SEO en productbehoeften.</p>",
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-7",
+    "question": "Hoe lang duurt een typisch project?",
+    "answer": "<p>Doorlooptijden hangen af van de scope. Een gerichte landing of bedrijfssite kan in weken live; maatwerk webshops of portals duren meestal enkele maanden met duidelijke mijlpalen.</p>",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-2",
+    "question": "Werken jullie met klanten buiten Oekraïne?",
+    "answer": "<p>Ja. We zijn een Oekraïens team dat samenwerkt met klanten in heel Europa — remote collaboration, Engelstalige communicatie en EU-vriendelijke commerciële processen.</p>",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-8",
+    "question": "Hoe maken jullie een offerte?",
+    "answer": "<p>We starten met discovery: doelen, randvoorwaarden en must-haves. Je krijgt een transparante raming met aannames, mijlpalen en wat buiten scope valt.</p>",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-3",
+    "question": "Kunnen jullie een bestaand product overnemen?",
+    "answer": "<p>Ja. We auditen de codebase, hosting en risico’s en stellen daarna stabilisatie en een iteratieplan voor vóór grotere feature-werkzaamheden.</p>",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-9",
+    "question": "Bieden jullie support na launch?",
+    "answer": "<p>Ja — onderhoud, performance, SEO en doorontwikkeling op retainer- of projectbasis.</p>",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-4",
+    "question": "Hoe werken betalingen voor Europese klanten?",
+    "answer": "<p>Commerciële voorwaarden leggen we schriftelijk vast vóór kickoff. Facturen en betaalmethoden bevestigen we per contract.</p>",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "source_key": "crm-faq-10",
+    "question": "Wat hebben jullie nodig om te starten?",
+    "answer": "<p>Een korte brief volstaat: doelen, doelgroep, referenties, constraints en planning. Je kunt onze online brief gebruiken of een kennismakingsgesprek boeken.</p>",
+    "sort_order": 7,
+    "is_active": true
+  }
+]

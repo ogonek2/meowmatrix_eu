@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'privacy' => [
+        'intro' => 'MEOWMATRIX (“wij”) beheert meowmatrix.eu. Dit beleid legt uit hoe we persoonsgegevens verwerken wanneer u onze website gebruikt of contact opneemt.',
+        'controller_heading' => 'Verwerkingsverantwoordelijke',
+        'controller_body' => 'Contact: :email. Openbaar contact verloopt alleen via dit e-mailadres of het feedbackformulier op de site.',
+        'collect_heading' => 'Wat we verzamelen',
+        'collect' => [
+            'Contact- en briefformuliergegevens die u indient (naam, e-mail, telefoon, bedrijf, bericht, projectdetails).',
+            'Technische gegevens voor sitebeveiliging (IP-adres, user agent) bij formulierverzending.',
+            'Cookievoorkeur (accepteren/weigeren).',
+            'Optionele analysedata pas nadat u cookies accepteert.',
+        ],
+        'purposes_heading' => 'Doelen en rechtsgrondslagen',
+        'purposes' => [
+            'Beantwoorden van vragen en voorbereiden van voorstellen — gerechtvaardigd belang / stappen voorafgaand aan een overeenkomst.',
+            'Bewaren van toestemmingsregistraties — wettelijke verplichting / verantwoordingsplicht onder de AVG.',
+            'Optionele marketingmails — toestemming (intrekbaar).',
+            'Beveiliging en misbruikpreventie — gerechtvaardigd belang.',
+        ],
+        'recipients_heading' => 'Ontvangers',
+        'recipients_body' => 'Hostingprovider (ukraine.com.ua), optionele interne meldingen voor formulieren en transactionele e-mail indien geconfigureerd. We verkopen geen persoonsgegevens.',
+        'transfers_heading' => 'Internationale doorgiften',
+        'transfers_body' => 'Ons team en hosting kunnen gegevens in Oekraïne verwerken. Waar nodig vertrouwen we op passende waarborgen en contractuele maatregelen.',
+        'retention_heading' => 'Bewaartermijn',
+        'retention_body' => 'Aanvragen en briefs bewaren we zolang nodig om uw verzoek te behandelen en voor een beperkte follow-upperiode, tenzij de wet of een actief project langer bewaren vereist.',
+        'rights_heading' => 'Uw rechten',
+        'rights_body' => 'U kunt inzage, rectificatie, wissen, beperking, overdraagbaarheid en bezwaar verzoeken, en een klacht indienen bij een toezichthouder. Neem contact op via het e-mailadres hierboven.',
+    ],
+    'terms' => [
+        'intro' => 'Door meowmatrix.eu te gebruiken stemt u in met deze voorwaarden. De site biedt informatie over MEOWMATRIX-diensten en contactmogelijkheden.',
+        'advice_heading' => 'Geen garantie op professioneel advies',
+        'advice_body' => 'Content op deze website is algemene informatie. Projectvoorstellen, planningen en prijzen worden alleen schriftelijk bevestigd.',
+        'use_heading' => 'Toegestaan gebruik',
+        'use_body' => 'Misbruik formulieren niet, probeer geen ongeautoriseerde toegang en verstoor de dienst niet. We kunnen misbruikverkeer blokkeren.',
+        'ip_heading' => 'Intellectuele eigendom',
+        'ip_body' => 'Siteontwerp, tekst en branding zijn van MEOWMATRIX tenzij anders vermeld. Cases blijven onderworpen aan klantovereenkomsten.',
+        'liability_heading' => 'Aansprakelijkheid',
+        'liability_body' => 'Voor zover wettelijk toegestaan zijn we niet aansprakelijk voor indirecte of gevolgschade door gebruik van deze website.',
+        'contact_heading' => 'Contact',
+    ],
+    'cookies' => [
+        'necessary_heading' => 'Noodzakelijke cookies',
+        'necessary_body' => 'We gebruiken cookies die nodig zijn voor beveiliging (CSRF), sessiecontinuïteit in de admin en het opslaan van uw cookievoorkeur.',
+        'analytics_heading' => 'Optionele analytics',
+        'analytics_body' => 'Analytics-cookies of -scripts laden pas nadat u :accept op de toestemmingsbanner kiest. :reject houdt de site volledig bruikbaar zonder optionele tracking.',
+        'manage_heading' => 'Voorkeuren beheren',
+        'manage_body' => 'Wis sitecookies in uw browser om de banner opnieuw te zien, of neem contact op via :email.',
+    ],
+];

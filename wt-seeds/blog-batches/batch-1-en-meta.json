@@ -1,0 +1,90 @@
+{
+  "crm-blog-7": {
+    "slug": "how-to-build-a-website-that-sells-ux-psychology-and-structure",
+    "title": "How to Build a Website That Sells: User Psychology, UX, and Site Structure",
+    "excerpt": "How do you build a website that genuinely brings in clients and increases sales? We look at user behaviour psychology, high-converting site structure, UX/UI principles, CTAs, social proof, and page speed — and which elements build trust, lift conversion, and turn an ordinary site into a real growth tool.",
+    "meta_title": "How to Build a Website That Sells: UX Psychology and Converting Structure",
+    "meta_description": "How to build a website that brings in clients and increases sales: user psychology, converting structure, UX/UI, CTAs, social proof, and page speed — explained for European B2B teams.",
+    "tags": ["website development", "sales-focused website", "UX design", "UI design", "site structure", "website conversion", "website marketing", "landing page creation", "SEO optimisation", "digital marketing", "business website", "digital marketing", "web development", "UX psychology"]
+  },
+  "crm-blog-8": {
+    "slug": "what-is-laravel-why-we-use-it-for-e-commerce",
+    "title": "What Is Laravel, Why We Use It, and Why It Is One of the Best Fits for E-Commerce",
+    "excerpt": "Laravel is among the most widely used PHP frameworks for modern web apps, CRM systems, and online stores. We explain what Laravel is, the business benefits, why developers worldwide rely on it, and why it is a strong choice for scalable e-commerce platforms.",
+    "meta_title": "What Is Laravel? Why the Framework Suits E-Commerce and Online Stores",
+    "meta_description": "Laravel for modern web apps, CRM, and online stores: what it is, business advantages, and why it is one of the best options for scalable e-commerce platforms.",
+    "tags": ["Laravel", "PHP framework", "online store development", "e-commerce platform", "backend development", "PHP development", "web app development", "Laravel API", "Laravel CMS", "digital development", "building an e-commerce platform"]
+  },
+  "crm-blog-9": {
+    "slug": "honest-timelines-why-a-website-is-not-built-in-a-week",
+    "title": "Honest Timelines: Why a Website Is Not Built in a Week",
+    "excerpt": "These are some of the questions we hear most often from clients — and they are completely fair. In a world that moves fast, you want results now. But when the site is a business tool, speed almost always trades against quality.",
+    "meta_title": "Why a Quality Website Cannot Be Built in a Week — Realistic Timelines",
+    "meta_description": "Why a strong website cannot be delivered in five to seven days: the real stages of development, common mistakes, and how to build something that sells — not just exists.",
+    "tags": ["timelines", "deadlines", "digital"]
+  },
+  "crm-blog-12": {
+    "slug": "landing-page-effectiveness-without-wasted-spend",
+    "title": "Single-Page Sites (Landing Pages): Effectiveness Without Wasted Spend",
+    "excerpt": "When budget is tight and you need results yesterday, a landing page looks ideal. Cheap shortcuts backfire — but a focused one-page site, built like a sniper rifle, hits the target. At early stages, an affordable custom landing can be a solid lead-generation tool.",
+    "meta_title": "Landing Pages: Effectiveness Without Wasted Spend",
+    "meta_description": "When budget is tight, a landing page looks ideal — but copy-paste pages do not convert. Learn when a focused single-page site is the right investment for leads and paid traffic.",
+    "tags": ["web development"]
+  },
+  "crm-blog-10": {
+    "slug": "conversion-psychology-what-makes-customers-click-buy",
+    "title": "Conversion Psychology: What Really Makes a Customer Click “Buy”?",
+    "excerpt": "Site analytics often hide the human behind each bounce. Modern web winners build trust faster than competitors — even a single-page site can sell early on, because purchase decisions blend speed, design, and psychological triggers.",
+    "meta_title": "Conversion Psychology: What Makes Customers Click Buy?",
+    "meta_description": "Beyond analytics: speed, trust, social proof, and UX patterns that turn visitors into buyers — for European B2B and e-commerce sites.",
+    "tags": ["SEO", "UI/UX", "Architecture"]
+  },
+  "crm-blog-11": {
+    "slug": "wordpress-vs-custom-cms-what-pays-off-for-business-in-2026",
+    "title": "WordPress or a Custom CMS: What Actually Pays Off for Business in 2026?",
+    "excerpt": "The “WordPress or custom?” debate often starts with upfront price. After a decade in delivery, we have seen template experiments turn into endless paid firefighting. Here we compare total cost — not preach one stack over another.",
+    "meta_title": "WordPress vs Custom CMS: What Pays Off for Business in 2026?",
+    "meta_description": "WordPress or custom CMS: when starter savings become long-term loss, and why clean architecture is an ROI tool — not a developer luxury.",
+    "tags": ["Architecture", "CMS", "WordPress"]
+  },
+  "crm-blog-21": {
+    "slug": "what-is-seo-and-how-to-optimise-it",
+    "title": "What Is SEO and How to Optimise It",
+    "excerpt": "When you launch a product or business, the first question is where clients come from. Paid ads work fast but cost every day. SEO is slower at first, then becomes a channel that brings people without daily ad spend.",
+    "meta_title": "What Is SEO and How to Optimise It | MeowMatrix",
+    "meta_description": "SEO explained plainly: what it is, how the pieces fit together, and how to optimise your site for organic traffic.",
+    "tags": ["SEO optimisation", "SEO"]
+  },
+  "crm-blog-24": {
+    "slug": "quick-wins-why-you-need-single-page-landings",
+    "title": "Quick Wins: Why Single-Page Landings Exist",
+    "excerpt": "Seasonal stock, a two-week promo, or a brand-new niche — building a huge store for that is a tactical mistake. By the time every section is designed, the moment has passed. Landings exist for fast tests and sharp marketing.",
+    "meta_title": "Why Single-Page Landings Matter | MeowMatrix",
+    "meta_description": "When one landing page beats a full website for fast launches, paid traffic, and lead capture.",
+    "tags": ["sales-focused website", "landing page creation"]
+  },
+  "crm-blog-13": {
+    "slug": "why-pay-for-support-when-the-site-works-perfect-code-and-care",
+    "title": "“Why Pay If the Site Works?” Perfect Code Still Needs Technical Care",
+    "excerpt": "“The site runs fine — why pay for support?” We unpack the myth. A real case where skipping roughly $400 a month in care cost $12,000 — and why digital products need regular maintenance.",
+    "meta_title": "Why Your Site Needs Support Even When It Runs Perfectly | MeowMatrix",
+    "meta_description": "Why a polished site still needs ongoing support: updates, security, speed, and a $12,000 lesson from skipping maintenance.",
+    "tags": ["website development", "site structure", "website conversion", "business website", "web development", "support", "maintenance", "operations"]
+  },
+  "crm-blog-40": {
+    "slug": "what-is-headless-development-architecture-benefits",
+    "title": "What Is Headless Development? Architecture Features and Benefits",
+    "excerpt": "Modern e-commerce demands flexibility and fast-loading experiences. Headless development changes how teams ship storefronts and content without monolithic limits.",
+    "meta_title": "What Is Headless Development and Its Benefits | MeowMatrix",
+    "meta_description": "What headless architecture is, how it differs from monoliths, and when teams choose it for scale and e-commerce.",
+    "tags": ["web development", "backend development"]
+  },
+  "crm-blog-27": {
+    "slug": "what-is-an-api-and-how-it-works-digitalisation-explained",
+    "title": "What Is an API and How Does It Work? Digitalisation in Plain Language",
+    "excerpt": "Ever wondered how taxi or hotel aggregators pull hundreds of offers in a second? You pick a date, tap search — and prices appear. Nobody is typing them in by hand. APIs are the bridge.",
+    "meta_title": "What Is an API and How It Works | MeowMatrix",
+    "meta_description": "APIs explained simply: what they are, how they work, and why integration matters for modern business automation.",
+    "tags": ["backend development", "Laravel API", "digital development"]
+  }
+}

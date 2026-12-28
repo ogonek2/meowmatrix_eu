@@ -1,0 +1,412 @@
+[
+  {
+    "source_key": "demo-portfolio-pl-1",
+    "slug": "demo-pl-nordknit-store",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "BLIK (scenario)",
+      "Parcel lockers"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 101,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-nordknit-store.jpg",
+    "image": "images/demos/demo-pl-nordknit-store.jpg",
+    "title": "NordKnit Outfitters — sklep D2C z dzianiną (demo)",
+    "description": "Fikcyjny sklep marki dzianinowej na Polskę — płatność BLIK, dostawa do Paczkomatu i katalog, który może działać obok Allegro.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny sklep marki dzianinowej na Polskę — płatność BLIK, dostawa do Paczkomatu i katalog, który może działać obok Allegro.</p>\n<p>Sklep D2C z dzianiną na rynek polski: czytelna historia produktów, dostawa do paczkomatów i ścieżka zakupowa z BLIK-iem.</p>\n<p>Ten case to oznaczony koncept na rynek polski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Sklep D2C z dzianiną na rynek polski: czytelna historia produktów, dostawa do paczkomatów i ścieżka zakupowa z BLIK-iem.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>ukończenie zakupu (scenariusz):</strong> +18% względem bazowego wireframe’u konceptu — wyłącznie ilustracyjny scenariusz</li><li><strong>udział wysyłek do paczkomatów:</strong> 42% (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo PL)",
+    "results": {
+      "checkout_completion_scenario": "+18% względem bazowego wireframe’u konceptu",
+      "locker_share_of_shipments": "42% (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "NordKnit Outfitters — sklep D2C z dzianiną (demo) | Demo",
+    "meta_description": "Fikcyjny sklep marki dzianinowej na Polskę — BLIK, Paczkomat i katalog obok Allegro."
+  },
+  {
+    "source_key": "demo-portfolio-pl-2",
+    "slug": "demo-pl-craftloop-b2b",
+    "category": "portal",
+    "technologies": [
+      "Laravel",
+      "Filament",
+      "B2B pricing"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 102,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-craftloop-b2b.jpg",
+    "image": "images/demos/demo-pl-craftloop-b2b.jpg",
+    "title": "CraftLoop Supplies — portal B2B do ponownych zamówień (demo)",
+    "description": "Fikcyjny portal B2B dla dostawców artykułów rękodzielniczych w Polsce — ceny konta, listy zamówień i faktury PLN w jednym miejscu.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny portal B2B dla dostawców artykułów rękodzielniczych w Polsce — ceny konta, listy zamówień i faktury PLN w jednym miejscu.</p>\n<p>Hurtowy portal zamówień: ceny netto per konto, zapisane listy i historia zamówień gotowa do faktury dla polskich nabywców B2B.</p>\n<p>Ten case to oznaczony koncept na rynek polski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Hurtowy portal zamówień: ceny netto per konto, zapisane listy i historia zamówień gotowa do faktury dla polskich nabywców B2B.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>czas ponownego zamówienia (scenariusz):</strong> −35% kliknięć względem zamówień e-mail (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo PL)",
+    "results": {
+      "repeat_order_time_scenario": "−35% kliknięć względem zamówień e-mail (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "CraftLoop Supplies — portal B2B do ponownych zamówień (demo) | Demo",
+    "meta_description": "Fikcyjny portal B2B dla dostawców rękodzieła w Polsce — ceny konta, listy zamówień i faktury PLN."
+  },
+  {
+    "source_key": "demo-portfolio-pl-3",
+    "slug": "demo-pl-clinicbook-landing",
+    "category": "marketing",
+    "technologies": [
+      "Landing page",
+      "Forms",
+      "GA4 events"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 103,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-clinicbook-landing.jpg",
+    "image": "images/demos/demo-pl-clinicbook-landing.jpg",
+    "title": "ClinicBook Dental — landing kampanii (demo)",
+    "description": "Fikcyjny landing kampanii dla klinik stomatologicznych w polskich miastach — rezerwacja wizyt, pakiety zabiegów i treści budujące zaufanie.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny landing kampanii dla klinik stomatologicznych w polskich miastach — rezerwacja wizyt, pakiety zabiegów i treści budujące zaufanie.</p>\n<p>Landing kampanii skupiony na jednej akcji: umów wizytę stomatologiczną, z jasnymi ofertami i dowodami dla lokalnego marketingu kliniki.</p>\n<p>Ten case to oznaczony koncept na rynek polski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Landing kampanii skupiony na jednej akcji: umów wizytę stomatologiczną, z jasnymi ofertami i dowodami dla lokalnego marketingu kliniki.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>wypełnienie formularza lead (scenariusz):</strong> 27% sesji (ilustracyjny scenariusz) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo PL)",
+    "results": {
+      "lead_form_completion_scenario": "27% sesji (ilustracyjny scenariusz)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "ClinicBook Dental — landing kampanii (demo) | Demo",
+    "meta_description": "Fikcyjny landing dla klinik stomatologicznych — rezerwacja, pakiety zabiegów i treści budujące zaufanie."
+  },
+  {
+    "source_key": "demo-portfolio-nl-4",
+    "slug": "demo-nl-fietsgrid-shop",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "iDEAL/Wero awareness",
+      "Vue.js"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 104,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-fietsgrid-shop.jpg",
+    "image": "images/demos/demo-nl-fietsgrid-shop.jpg",
+    "title": "FietsGrid Parts — holenderski sklep z częściami rowerowymi (demo)",
+    "description": "Fikcyjny sklep z częściami rowerowymi — katalog i checkout zaplanowane pod iDEAL i wysyłkę w UE.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny sklep z częściami rowerowymi — katalog i checkout zaplanowane pod iDEAL i wysyłkę w UE.</p>\n<p>Sklep z częściami rowerowymi dla nabywców z Holandii: szybkie przeglądanie katalogu, checkout z iDEAL i czytelne statusy dostawy.</p>\n<p>Ten case to oznaczony koncept na rynek holenderski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Sklep z częściami rowerowymi dla nabywców z Holandii: szybkie przeglądanie katalogu, checkout z iDEAL i czytelne statusy dostawy.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>udział zakupów mobilnych (scenariusz):</strong> 61% sesji testowych konceptu (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo NL)",
+    "results": {
+      "mobile_checkout_share_scenario": "61% sesji testowych konceptu (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "FietsGrid Parts — holenderski sklep rowerowy (demo) | Demo",
+    "meta_description": "Fikcyjny sklep z częściami rowerowymi — katalog i checkout pod iDEAL oraz wysyłkę w UE."
+  },
+  {
+    "source_key": "demo-portfolio-nl-5",
+    "slug": "demo-nl-harbour-light-donate",
+    "category": "nonprofit",
+    "technologies": [
+      "Laravel",
+      "Multilingual",
+      "Donations"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 105,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-harbour-light-donate.jpg",
+    "image": "images/demos/demo-nl-harbour-light-donate.jpg",
+    "title": "Harbour Light Fund — wielojęzyczny przepływ darowizn (demo)",
+    "description": "Fikcyjna strona darowizn holenderskiej fundacji — opcje EN/NL, darowizny cykliczne i spokojny formularz nastawiony na dostępność.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjna strona darowizn holenderskiej fundacji — opcje EN/NL, darowizny cykliczne i spokojny formularz nastawiony na dostępność.</p>\n<p>Wielojęzyczny przepływ darowizn dla fundacji z Holandii: przełącznik języka, opcje cykliczne i formularz, który da się dokończyć na mobile.</p>\n<p>Ten case to oznaczony koncept na rynek holenderski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Wielojęzyczny przepływ darowizn dla fundacji z Holandii: przełącznik języka, opcje cykliczne i formularz, który da się dokończyć na mobile.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>zgoda na darowiznę cykliczną (scenariusz):</strong> 22% darczyńców w prototypowym scenariuszu — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo NL)",
+    "results": {
+      "recurring_opt_in_scenario": "22% darczyńców w prototypowym scenariuszu"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "Harbour Light Fund — przepływ darowizn (demo) | Demo",
+    "meta_description": "Fikcyjna strona darowizn — EN/NL, darowizny cykliczne i formularz przyjazny dostępności."
+  },
+  {
+    "source_key": "demo-portfolio-nl-6",
+    "slug": "demo-nl-atelier-cms",
+    "category": "website",
+    "technologies": [
+      "CMS",
+      "Tailwind CSS",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 106,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-atelier-cms.jpg",
+    "image": "images/demos/demo-nl-atelier-cms.jpg",
+    "title": "Atelier Noord — strona marki + CMS (demo)",
+    "description": "Fikcyjna strona studia projektowego z Rotterdamu — moduły case’ów i pola CMS, które redaktorzy mogą bezpiecznie edytować.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjna strona studia projektowego z Rotterdamu — moduły case’ów i pola CMS, które redaktorzy mogą bezpiecznie edytować.</p>\n<p>Strona marki z modułami portfolio i modelem treści bezpiecznym dla redakcji, dla holenderskiego studia kreatywnego.</p>\n<p>Ten case to oznaczony koncept na rynek holenderski. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Strona marki z modułami portfolio i modelem treści bezpiecznym dla redakcji, dla holenderskiego studia kreatywnego.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>LCP (scenariusz):</strong> 1,8 s na referencyjnym profilu mobile (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo NL)",
+    "results": {
+      "lcp_scenario": "1,8 s na referencyjnym profilu mobile (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "Atelier Noord — strona marki + CMS (demo) | Demo",
+    "meta_description": "Fikcyjna strona studia z Rotterdamu — moduły case’ów i bezpieczne pola CMS dla redakcji."
+  },
+  {
+    "source_key": "demo-portfolio-ie-7",
+    "slug": "demo-ie-atlantic-goods",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Stripe-class payments",
+      "Multi-zone shipping"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 107,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-atlantic-goods.jpg",
+    "image": "images/demos/demo-ie-atlantic-goods.jpg",
+    "title": "Atlantic Goods Co. — sklep Irlandia→UK/UE (demo)",
+    "description": "Fikcyjna marka D2C z Irlandii sprzedająca na Irlandię, Wielką Brytanię i UE — checkout w EUR z jasną komunikacją dostaw transgranicznych.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjna marka D2C z Irlandii sprzedająca na Irlandię, Wielką Brytanię i UE — checkout w EUR z jasną komunikacją dostaw transgranicznych.</p>\n<p>Sklep specjalistyczny transgraniczny: rynek irlandzki plus wysyłka UK/UE, z uczciwym copy checkoutu i dostawy.</p>\n<p>Ten case to oznaczony koncept na rynek irlandzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Sklep specjalistyczny transgraniczny: rynek irlandzki plus wysyłka UK/UE, z uczciwym copy checkoutu i dostawy.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>udział zamówień transgranicznych (scenariusz):</strong> 44% zamówień konceptu spoza IE (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo IE)",
+    "results": {
+      "cross_border_share_scenario": "44% zamówień konceptu spoza IE (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "Atlantic Goods Co. — sklep Irlandia→UK/UE (demo) | Demo",
+    "meta_description": "Fikcyjna marka D2C z Irlandii — EUR w kasie i jasna komunikacja dostaw transgranicznych."
+  },
+  {
+    "source_key": "demo-portfolio-ie-8",
+    "slug": "demo-ie-greenledger-saas",
+    "category": "saas",
+    "technologies": [
+      "Next.js-ready UI",
+      "Laravel API notes",
+      "Forms"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 108,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-greenledger-saas.jpg",
+    "image": "images/demos/demo-ie-greenledger-saas.jpg",
+    "title": "GreenLedger — mikrostona SaaS o zrównoważeniu dla MŚP (demo)",
+    "description": "Fikcyjna strona marketingowa irlandzkiego SaaS — opis produktu, ścieżka prośby o demo, bez wymyślonych cen pakietów.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjna strona marketingowa irlandzkiego SaaS — opis produktu, ścieżka prośby o demo, bez wymyślonych cen pakietów.</p>\n<p>Mikrostona SaaS o zrównoważeniu dla irlandzkich MŚP: narracja funkcji i prosta ścieżka „poproś o demo”.</p>\n<p>Ten case to oznaczony koncept na rynek irlandzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Mikrostona SaaS o zrównoważeniu dla irlandzkich MŚP: narracja funkcji i prosta ścieżka „poproś o demo”.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>współczynnik próśb o demo (scenariusz):</strong> 3,4% wizyt (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo IE)",
+    "results": {
+      "demo_request_rate_scenario": "3,4% wizyt (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "GreenLedger — mikrostona SaaS (demo) | Demo",
+    "meta_description": "Fikcyjna strona irlandzkiego SaaS — historia produktu i prośba o demo bez wymyślonych cen."
+  },
+  {
+    "source_key": "demo-portfolio-ie-9",
+    "slug": "demo-ie-harbour-b2b",
+    "category": "portal",
+    "technologies": [
+      "B2B portal",
+      "Roles",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 109,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-harbour-b2b.jpg",
+    "image": "images/demos/demo-ie-harbour-b2b.jpg",
+    "title": "Harbour Wholesale — portal handlowy (demo)",
+    "description": "Fikcyjny hurtowy portal z Irlandii — loginy handlowe, listy cen netto i historia zamówień.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny hurtowy portal z Irlandii — loginy handlowe, listy cen netto i historia zamówień.</p>\n<p>Portal handlowy dla irlandzkich nabywców hurtowych: uwierzytelnione ceny, ponowne zamówienia i spokojniejsza alternatywa dla wątków e-mail.</p>\n<p>Ten case to oznaczony koncept na rynek irlandzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Portal handlowy dla irlandzkich nabywców hurtowych: uwierzytelnione ceny, ponowne zamówienia i spokojniejsza alternatywa dla wątków e-mail.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>od oferty do zamówienia (scenariusz):</strong> 1,6× szybciej niż baseline e-mail (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo IE)",
+    "results": {
+      "quote_to_order_scenario": "1,6× szybciej niż baseline e-mail (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "Harbour Wholesale — portal handlowy (demo) | Demo",
+    "meta_description": "Fikcyjny portal hurtowy z Irlandii — loginy handlowe, ceny netto i historia zamówień."
+  },
+  {
+    "source_key": "demo-portfolio-se-10",
+    "slug": "demo-se-fjallcart",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Swish (scenario)",
+      "Invoice payments"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 110,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-fjallcart.jpg",
+    "image": "images/demos/demo-se-fjallcart.jpg",
+    "title": "FjällCart Outdoor — szwedzka kasa e-commerce (demo)",
+    "description": "Fikcyjny szwedzki retailer outdoorowy — Swish i faktura w kasie oraz czytelny wybór dostawy.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny szwedzki retailer outdoorowy — Swish i faktura w kasie oraz czytelny wybór dostawy.</p>\n<p>Kasa e-commerce outdoor dla Szwecji: Swish, faktura tam, gdzie ma sens, i opcje dostawy, których oczekują kupujący.</p>\n<p>Ten case to oznaczony koncept na rynek szwedzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Kasa e-commerce outdoor dla Szwecji: Swish, faktura tam, gdzie ma sens, i opcje dostawy, których oczekują kupujący.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>udział Swish (scenariusz):</strong> 38% checkoutów konceptu (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo SE)",
+    "results": {
+      "swish_share_scenario": "38% checkoutów konceptu (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "FjällCart Outdoor — szwedzka kasa e-commerce (demo) | Demo",
+    "meta_description": "Fikcyjny sklep outdoorowy — Swish, faktura i czytelny wybór dostawy w kasie."
+  },
+  {
+    "source_key": "demo-portfolio-se-11",
+    "slug": "demo-se-norrportal",
+    "category": "portal",
+    "technologies": [
+      "B2B",
+      "Multi-currency display",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 111,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-norrportal.jpg",
+    "image": "images/demos/demo-se-norrportal.jpg",
+    "title": "NorrPortal — nordycki portal B2B dla klientów (demo)",
+    "description": "Fikcyjny portal szwedzkiego producenta dla nabywców nordyckich — ceny konta, SEK/EUR i moduły wdrażane fazami.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjny portal szwedzkiego producenta dla nabywców nordyckich — ceny konta, SEK/EUR i moduły wdrażane fazami.</p>\n<p>Nordycki portal B2B: ceny per konto, notatki o walutach i moduły uruchamiane etapami.</p>\n<p>Ten case to oznaczony koncept na rynek szwedzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Nordycki portal B2B: ceny per konto, notatki o walutach i moduły uruchamiane etapami.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>samodzielne ponowne zamówienie (scenariusz):</strong> 55% linii powtarzalnych w prototypie (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo SE)",
+    "results": {
+      "self_serve_reorder_scenario": "55% linii powtarzalnych w prototypie (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "NorrPortal — nordycki portal B2B (demo) | Demo",
+    "meta_description": "Fikcyjny portal producenta — ceny konta, SEK/EUR i moduły wdrażane fazami."
+  },
+  {
+    "source_key": "demo-portfolio-se-12",
+    "slug": "demo-se-lagom-content",
+    "category": "portal",
+    "technologies": [
+      "Education portal",
+      "Roles",
+      "CMS modules"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 112,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-lagom-content.jpg",
+    "image": "images/demos/demo-se-lagom-content.jpg",
+    "title": "Lagom Content Hub — portal w stylu edukacyjnym (demo)",
+    "description": "Fikcyjne szwedzkie centrum nauki — role uczestników, kursy i biblioteka zasobów.",
+    "content": "<p><strong>Demo / projekt koncepcyjny.</strong> Fikcyjne szwedzkie centrum nauki — role uczestników, kursy i biblioteka zasobów.</p>\n<p>Portal treści edukacyjnych: role dla uczących się, karty kursów i spokojna biblioteka materiałów.</p>\n<p>Ten case to oznaczony koncept na rynek szwedzki. To nie jest współpraca z klientem.</p>\n<h2>Fokus scenariusza</h2>\n<p>Portal treści edukacyjnych: role dla uczących się, karty kursów i spokojna biblioteka materiałów.</p>\n<h2>Ilustracyjne liczby scenariuszowe</h2>\n<ul><li><strong>aktywni uczący się tygodniowo (scenariusz):</strong> 1,2 tys. w syntetycznym zbiorze danych (ilustracyjnie) — wyłącznie ilustracyjny scenariusz</li></ul>\n<p>Nie traktuj tych liczb jako obietnic ani wyników z przeszłości.</p>",
+    "client_name": "Fikcyjna marka (demo SE)",
+    "results": {
+      "weekly_active_learners_scenario": "1,2 tys. w syntetycznym zbiorze danych (ilustracyjnie)"
+    },
+    "demo_label": "Demo / projekt koncepcyjny",
+    "demo_disclaimer": "To fikcyjne demo / projekt koncepcyjny służący ilustracji na krajowych witrynach meowmatrix.eu. Nazwy marek są wymyślone. Wszelkie metryki to ilustracyjne liczby scenariuszowe, a nie osiągnięte wyniki klientów. Nie przedstawiamy opinii klientów.",
+    "challenges": "Pokazać lokalne wzorce rynkowe w sklepie lub portalu, bez sugerowania realnego sukcesu u klienta.",
+    "solutions": "Utrzymać widoczną etykietę demo, użyć fikcyjnej marki i oznaczyć każdą metrykę jako ilustracyjny scenariusz.",
+    "meta_title": "Lagom Content Hub — portal edukacyjny (demo) | Demo",
+    "meta_description": "Fikcyjne centrum nauki — role uczestników, kursy i biblioteka zasobów."
+  }
+]

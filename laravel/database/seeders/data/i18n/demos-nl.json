@@ -1,0 +1,412 @@
+[
+  {
+    "source_key": "demo-portfolio-pl-1",
+    "slug": "demo-pl-nordknit-store",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Vue.js",
+      "BLIK (scenario)",
+      "Parcel lockers"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 101,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-nordknit-store.jpg",
+    "image": "images/demos/demo-pl-nordknit-store.jpg",
+    "title": "NordKnit Outfitters — D2C-breiwinkel (demo)",
+    "description": "Een fictieve breimerk-webshop voor Polen — afrekenen met BLIK, Paczkomat-levering en een catalogus die naast Allegro kan staan.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve breimerk-webshop voor Polen — afrekenen met BLIK, Paczkomat-levering en een catalogus die naast Allegro kan staan.</p>\n<p>Brei-D2C-winkel voor de Poolse markt: duidelijke productverhalen, locker-vriendelijke levering en een checkout met BLIK.</p>\n<p>Deze case is een gelabeld concept voor de Poolse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Brei-D2C-winkel voor de Poolse markt: duidelijke productverhalen, locker-vriendelijke levering en een checkout met BLIK.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>checkout-voltooiing (scenario):</strong> +18% t.o.v. basisconcept-wireframe — alleen illustratief scenario</li><li><strong>aandeel lockerzendingen:</strong> 42% (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo PL)",
+    "results": {
+      "checkout_completion_scenario": "+18% t.o.v. basisconcept-wireframe",
+      "locker_share_of_shipments": "42% (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "NordKnit Outfitters — D2C-breiwinkel (demo) | Demo",
+    "meta_description": "Fictieve breimerk-webshop voor Polen — BLIK, Paczkomat en catalogus naast Allegro."
+  },
+  {
+    "source_key": "demo-portfolio-pl-2",
+    "slug": "demo-pl-craftloop-b2b",
+    "category": "portal",
+    "technologies": [
+      "Laravel",
+      "Filament",
+      "B2B pricing"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 102,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-craftloop-b2b.jpg",
+    "image": "images/demos/demo-pl-craftloop-b2b.jpg",
+    "title": "CraftLoop Supplies — B2B-herbestelportaal (demo)",
+    "description": "Een fictief B2B-portaal voor hobbygroothandels in Polen — accountprijzen, herbestellijsten en PLN-facturen op één plek.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictief B2B-portaal voor hobbygroothandels in Polen — accountprijzen, herbestellijsten en PLN-facturen op één plek.</p>\n<p>Groothandel-herbestelportaal: nettoprijzen per account, opgeslagen lijsten en factuurklare orderhistorie voor Poolse B2B-kopers.</p>\n<p>Deze case is een gelabeld concept voor de Poolse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Groothandel-herbestelportaal: nettoprijzen per account, opgeslagen lijsten en factuurklare orderhistorie voor Poolse B2B-kopers.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>herbesteltijd (scenario):</strong> −35% klikken t.o.v. e-mailbestelling-baseline (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo PL)",
+    "results": {
+      "repeat_order_time_scenario": "−35% klikken t.o.v. e-mailbestelling-baseline (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "CraftLoop Supplies — B2B-herbestelportaal (demo) | Demo",
+    "meta_description": "Fictief B2B-portaal voor hobbygroothandels in Polen — accountprijzen, lijsten en PLN-facturen."
+  },
+  {
+    "source_key": "demo-portfolio-pl-3",
+    "slug": "demo-pl-clinicbook-landing",
+    "category": "marketing",
+    "technologies": [
+      "Landing page",
+      "Forms",
+      "GA4 events"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "pl",
+      "eu"
+    ],
+    "sort_order": 103,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-pl-clinicbook-landing.jpg",
+    "image": "images/demos/demo-pl-clinicbook-landing.jpg",
+    "title": "ClinicBook Dental — campagnelandingspagina (demo)",
+    "description": "Een fictieve landingspagina voor tandartspraktijken in Poolse steden — afspraakboeken, behandelpakketten en vertrouwen opbouwen.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve landingspagina voor tandartspraktijken in Poolse steden — afspraakboeken, behandelpakketten en vertrouwen opbouwen.</p>\n<p>Campagnelandingspagina met één doel: een tandartsbezoek boeken, met duidelijke aanbiedingen en bewijs voor lokale praktijkmarketing.</p>\n<p>Deze case is een gelabeld concept voor de Poolse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Campagnelandingspagina met één doel: een tandartsbezoek boeken, met duidelijke aanbiedingen en bewijs voor lokale praktijkmarketing.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>leadformulier-voltooiing (scenario):</strong> 27% van de sessies (illustratief scenario) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo PL)",
+    "results": {
+      "lead_form_completion_scenario": "27% van de sessies (illustratief scenario)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "ClinicBook Dental — campagnelandingspagina (demo) | Demo",
+    "meta_description": "Fictieve landingspagina voor tandartsen — afspraken, pakketten en vertrouwenscontent."
+  },
+  {
+    "source_key": "demo-portfolio-nl-4",
+    "slug": "demo-nl-fietsgrid-shop",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "iDEAL/Wero awareness",
+      "Vue.js"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 104,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-fietsgrid-shop.jpg",
+    "image": "images/demos/demo-nl-fietsgrid-shop.jpg",
+    "title": "FietsGrid Parts — Nederlandse fietsonderdelenwinkel (demo)",
+    "description": "Een fictieve Nederlandse fietsonderdelenwinkel — catalogus-UX en checkout rond iDEAL en EU-verzending.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve Nederlandse fietsonderdelenwinkel — catalogus-UX en checkout rond iDEAL en EU-verzending.</p>\n<p>Fietsonderdelen-webshop voor Nederlandse kopers: snel door de catalogus, iDEAL-gerichte checkout en duidelijke verzendstatussen.</p>\n<p>Deze case is een gelabeld concept voor de Nederlandse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Fietsonderdelen-webshop voor Nederlandse kopers: snel door de catalogus, iDEAL-gerichte checkout en duidelijke verzendstatussen.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>mobiel checkout-aandeel (scenario):</strong> 61% van conceptsessies (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo NL)",
+    "results": {
+      "mobile_checkout_share_scenario": "61% van conceptsessies (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "FietsGrid Parts — Nederlandse fietswinkel (demo) | Demo",
+    "meta_description": "Fictieve fietsonderdelenwinkel — catalogus en checkout rond iDEAL en EU-verzending."
+  },
+  {
+    "source_key": "demo-portfolio-nl-5",
+    "slug": "demo-nl-harbour-light-donate",
+    "category": "nonprofit",
+    "technologies": [
+      "Laravel",
+      "Multilingual",
+      "Donations"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 105,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-harbour-light-donate.jpg",
+    "image": "images/demos/demo-nl-harbour-light-donate.jpg",
+    "title": "Harbour Light Fund — meertalige doneerflow (demo)",
+    "description": "Een fictieve doneerervaring voor een Nederlandse stichting — EN/NL, terugkerende giften en een rustig, toegankelijk formulier.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve doneerervaring voor een Nederlandse stichting — EN/NL, terugkerende giften en een rustig, toegankelijk formulier.</p>\n<p>Meertalige doneerflow voor een fonds in Nederland: taalwissel, terugkerende opties en een formulier dat op mobiel af te ronden is.</p>\n<p>Deze case is een gelabeld concept voor de Nederlandse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Meertalige doneerflow voor een fonds in Nederland: taalwissel, terugkerende opties en een formulier dat op mobiel af te ronden is.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>opt-in voor terugkerend schenken (scenario):</strong> 22% van donateurs in prototypescenario — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo NL)",
+    "results": {
+      "recurring_opt_in_scenario": "22% van donateurs in prototypescenario"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "Harbour Light Fund — meertalige doneerflow (demo) | Demo",
+    "meta_description": "Fictieve doneerervaring — EN/NL, terugkerende giften en toegankelijk formulier."
+  },
+  {
+    "source_key": "demo-portfolio-nl-6",
+    "slug": "demo-nl-atelier-cms",
+    "category": "website",
+    "technologies": [
+      "CMS",
+      "Tailwind CSS",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "nl",
+      "eu"
+    ],
+    "sort_order": 106,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-nl-atelier-cms.jpg",
+    "image": "images/demos/demo-nl-atelier-cms.jpg",
+    "title": "Atelier Noord — merksite + CMS (demo)",
+    "description": "Een fictieve site voor een ontwerpstudio in Rotterdam — gestructureerde casemodules en CMS-velden die redacteuren veilig kunnen bijwerken.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve site voor een ontwerpstudio in Rotterdam — gestructureerde casemodules en CMS-velden die redacteuren veilig kunnen bijwerken.</p>\n<p>Merksite met portfoliomodules en een redacteurveilig contentmodel voor een Nederlands creatief bureau.</p>\n<p>Deze case is een gelabeld concept voor de Nederlandse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Merksite met portfoliomodules en een redacteurveilig contentmodel voor een Nederlands creatief bureau.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>LCP-scenario:</strong> 1,8s op referentie-mobielprofiel (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo NL)",
+    "results": {
+      "lcp_scenario": "1,8s op referentie-mobielprofiel (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "Atelier Noord — merksite + CMS (demo) | Demo",
+    "meta_description": "Fictieve site uit Rotterdam — casemodules en veilig bij te werken CMS-velden."
+  },
+  {
+    "source_key": "demo-portfolio-ie-7",
+    "slug": "demo-ie-atlantic-goods",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Stripe-class payments",
+      "Multi-zone shipping"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 107,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-atlantic-goods.jpg",
+    "image": "images/demos/demo-ie-atlantic-goods.jpg",
+    "title": "Atlantic Goods Co. — winkel Ierland→VK/EU (demo)",
+    "description": "Een fictief Iers D2C-merk dat verkoopt in Ierland, het VK en de EU — checkout in EUR met heldere grensoverschrijdende leveringscopy.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictief Iers D2C-merk dat verkoopt in Ierland, het VK en de EU — checkout in EUR met heldere grensoverschrijdende leveringscopy.</p>\n<p>Grensoverschrijdende speciaalzaak: Ierse thuismarkt plus VK/EU-verzending, met eerlijke checkout- en leveringsteksten.</p>\n<p>Deze case is een gelabeld concept voor de Ierse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Grensoverschrijdende speciaalzaak: Ierse thuismarkt plus VK/EU-verzending, met eerlijke checkout- en leveringsteksten.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>aandeel grensoverschrijdend (scenario):</strong> 44% van conceptorders buiten IE (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo IE)",
+    "results": {
+      "cross_border_share_scenario": "44% van conceptorders buiten IE (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "Atlantic Goods Co. — winkel Ierland→VK/EU (demo) | Demo",
+    "meta_description": "Fictief Iers D2C-merk — EUR-checkout en heldere grensoverschrijdende levering."
+  },
+  {
+    "source_key": "demo-portfolio-ie-8",
+    "slug": "demo-ie-greenledger-saas",
+    "category": "saas",
+    "technologies": [
+      "Next.js-ready UI",
+      "Laravel API notes",
+      "Forms"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 108,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-greenledger-saas.jpg",
+    "image": "images/demos/demo-ie-greenledger-saas.jpg",
+    "title": "GreenLedger — duurzaamheids-microsite voor mkb (demo)",
+    "description": "Een fictieve Ierse SaaS-marketingsite — productverhaal, demo-aanvraagflow en geen verzonnen pakketprijzen.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve Ierse SaaS-marketingsite — productverhaal, demo-aanvraagflow en geen verzonnen pakketprijzen.</p>\n<p>Duurzaamheids-SaaS-microsite voor Iers mkb: featureverhaal en een eenvoudig pad om een demo aan te vragen.</p>\n<p>Deze case is een gelabeld concept voor de Ierse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Duurzaamheids-SaaS-microsite voor Iers mkb: featureverhaal en een eenvoudig pad om een demo aan te vragen.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>demo-aanvraagratio (scenario):</strong> 3,4% van bezoeken (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo IE)",
+    "results": {
+      "demo_request_rate_scenario": "3,4% van bezoeken (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "GreenLedger — SaaS-microsite (demo) | Demo",
+    "meta_description": "Fictieve Ierse SaaS-site — productverhaal en demo-aanvraag zonder verzonnen prijzen."
+  },
+  {
+    "source_key": "demo-portfolio-ie-9",
+    "slug": "demo-ie-harbour-b2b",
+    "category": "portal",
+    "technologies": [
+      "B2B portal",
+      "Roles",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "ie",
+      "eu"
+    ],
+    "sort_order": 109,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-ie-harbour-b2b.jpg",
+    "image": "images/demos/demo-ie-harbour-b2b.jpg",
+    "title": "Harbour Wholesale — handelsportaal (demo)",
+    "description": "Een fictief Iers groothandelportaal — handelslogins, nettoprijslijsten en orderhistorie.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictief Iers groothandelportaal — handelslogins, nettoprijslijsten en orderhistorie.</p>\n<p>Handelsportaal voor Ierse groothandelskopers: geauthenticeerde prijzen, herbestellingen en een rustiger alternatief voor e-mailthreads.</p>\n<p>Deze case is een gelabeld concept voor de Ierse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Handelsportaal voor Ierse groothandelskopers: geauthenticeerde prijzen, herbestellingen en een rustiger alternatief voor e-mailthreads.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>offerte-naar-order (scenario):</strong> 1,6× sneller dan e-mailthread-baseline (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo IE)",
+    "results": {
+      "quote_to_order_scenario": "1,6× sneller dan e-mailthread-baseline (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "Harbour Wholesale — handelsportaal (demo) | Demo",
+    "meta_description": "Fictief Iers groothandelportaal — handelslogins, nettoprijzen en orderhistorie."
+  },
+  {
+    "source_key": "demo-portfolio-se-10",
+    "slug": "demo-se-fjallcart",
+    "category": "ecommerce",
+    "technologies": [
+      "Laravel",
+      "Swish (scenario)",
+      "Invoice payments"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 110,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-fjallcart.jpg",
+    "image": "images/demos/demo-se-fjallcart.jpg",
+    "title": "FjällCart Outdoor — Zweedse e-commerce-checkout (demo)",
+    "description": "Een fictieve Zweedse outdoor-retailer — Swish en factuurbetalingen met duidelijke leveringskeuze in de checkout.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictieve Zweedse outdoor-retailer — Swish en factuurbetalingen met duidelijke leveringskeuze in de checkout.</p>\n<p>Outdoor e-commerce-checkout voor Zweden: Swish, factuur waar relevant, en leveropties die shoppers verwachten.</p>\n<p>Deze case is een gelabeld concept voor de Zweedse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Outdoor e-commerce-checkout voor Zweden: Swish, factuur waar relevant, en leveropties die shoppers verwachten.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>Swish-aandeel (scenario):</strong> 38% van concept-checkouts (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo SE)",
+    "results": {
+      "swish_share_scenario": "38% van concept-checkouts (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "FjällCart Outdoor — Zweedse checkout (demo) | Demo",
+    "meta_description": "Fictieve outdoor-winkel — Swish, factuur en duidelijke leveringskeuze in de checkout."
+  },
+  {
+    "source_key": "demo-portfolio-se-11",
+    "slug": "demo-se-norrportal",
+    "category": "portal",
+    "technologies": [
+      "B2B",
+      "Multi-currency display",
+      "Laravel"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 111,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-norrportal.jpg",
+    "image": "images/demos/demo-se-norrportal.jpg",
+    "title": "NorrPortal — Noordelijk B2B-klantportaal (demo)",
+    "description": "Een fictief portaal van een Zweedse fabrikant voor Noordse kopers — accountprijzen, SEK/EUR-weergave en gefaseerde modules.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictief portaal van een Zweedse fabrikant voor Noordse kopers — accountprijzen, SEK/EUR-weergave en gefaseerde modules.</p>\n<p>Noordelijk B2B-klantportaal: accountprijzen, valutanotities en modules die gefaseerd live kunnen.</p>\n<p>Deze case is een gelabeld concept voor de Zweedse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Noordelijk B2B-klantportaal: accountprijzen, valutanotities en modules die gefaseerd live kunnen.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>zelfbedienings-herbestelling (scenario):</strong> 55% van herhaalregels in prototype (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo SE)",
+    "results": {
+      "self_serve_reorder_scenario": "55% van herhaalregels in prototype (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "NorrPortal — Noordelijk B2B-portaal (demo) | Demo",
+    "meta_description": "Fictief fabrikantportaal — accountprijzen, SEK/EUR en gefaseerde modules."
+  },
+  {
+    "source_key": "demo-portfolio-se-12",
+    "slug": "demo-se-lagom-content",
+    "category": "portal",
+    "technologies": [
+      "Education portal",
+      "Roles",
+      "CMS modules"
+    ],
+    "is_featured": false,
+    "is_demo": true,
+    "markets": [
+      "se",
+      "eu"
+    ],
+    "sort_order": 112,
+    "is_active": true,
+    "project_url": null,
+    "image_url": "images/demos/demo-se-lagom-content.jpg",
+    "image": "images/demos/demo-se-lagom-content.jpg",
+    "title": "Lagom Content Hub — educatieportaal (demo)",
+    "description": "Een fictief Zweeds leerplatform — rollen voor cursisten, cursussen en een resourcebibliotheek.",
+    "content": "<p><strong>Demo / conceptproject.</strong> Een fictief Zweeds leerplatform — rollen voor cursisten, cursussen en een resourcebibliotheek.</p>\n<p>Educatief contentportaal: rollen voor leerlingen, cursuskaarten en een rustige bibliotheek met materialen.</p>\n<p>Deze case is een gelabeld concept voor de Zweedse markt. Het is geen klantopdracht.</p>\n<h2>Scenariocus</h2>\n<p>Educatief contentportaal: rollen voor leerlingen, cursuskaarten en een rustige bibliotheek met materialen.</p>\n<h2>Illustratieve scenariocijfers</h2>\n<ul><li><strong>wekelijks actieve leerlingen (scenario):</strong> 1,2k in synthetische dataset (illustratief) — alleen illustratief scenario</li></ul>\n<p>Beschouw deze cijfers niet als beloftes of prestaties uit het verleden.</p>",
+    "client_name": "Fictief merk (demo SE)",
+    "results": {
+      "weekly_active_learners_scenario": "1,2k in synthetische dataset (illustratief)"
+    },
+    "demo_label": "Demo / conceptproject",
+    "demo_disclaimer": "Dit is een fictief demo- / conceptproject ter illustratie op de landensites van meowmatrix.eu. Merknamen zijn verzonnen. Alle cijfers zijn illustratieve scenariogegevens, geen behaalde klantresultaten. Er worden geen klantgetuigenissen geclaimd.",
+    "challenges": "Lokale marktpatronen in een webshop of portaal tonen zonder een echte klantcase te suggereren.",
+    "solutions": "Houd het demo-label zichtbaar, gebruik een fictief merk en markeer elke metric als illustratief scenariocijfer.",
+    "meta_title": "Lagom Content Hub — educatieportaal (demo) | Demo",
+    "meta_description": "Fictief leerplatform — cursistenrollen, cursussen en resourcebibliotheek."
+  }
+]
