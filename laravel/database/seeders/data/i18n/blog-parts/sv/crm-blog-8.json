@@ -1,0 +1,8 @@
+{
+  "source_key": "crm-blog-8",
+  "title": "Vad är Laravel, varför vi använder det och varför det passar e-handel",
+  "excerpt": "Laravel är ett av de mest använda PHP-ramverken för moderna webbappar, CRM och nätbutiker. Vi förklarar vad det är, affärsnyttan och varför det är starkt för skalbar e-handel.",
+  "meta_title": "Vad är Laravel? Varför ramverket passar e-handel",
+  "meta_description": "Laravel för webbappar, CRM och nätbutiker: vad det är, affärsfördelar och varför det är ett starkt val för skalbar e-handel.",
+  "content": "<p>I digital produktleverans är teknikvalet en stor framgångsfaktor — särskilt för nätbutiker där hastighet, säkerhet, skala och stabilitet räknas dagligen.</p>\n<p><strong>Laravel</strong> är ett av de mest använda PHP-ramverken för CRM, marknadsplatser, SaaS och detaljhandel.</p>\n<h2>Vad är Laravel?</h2>\n<p>Modernt <strong>open source PHP-ramverk</strong> med <strong>MVC</strong>, routing, ORM, auth, köer, cache, API:er och Blade.</p>\n<h2>Varför populärt</h2>\n<p>Läsbar struktur i skala, stort ekosystem, regelbundna säkerhetsuppdateringar.</p>\n<h2>Fördelar för e-handel</h2>\n<ul>\n<li><strong>Skala:</strong> cache, köer, API-integrationer.</li>\n<li><strong>Säkerhet:</strong> skydd mot SQLi, XSS, CSRF.</li>\n<li><strong>Flex:</strong> filter, varukorg, rabatter, betalningar — inga plugin-gränser.</li>\n<li><strong>Leverans:</strong> migrationer, auth-scaffolding, snabbare komplexa builds.</li>\n</ul>\n<h2>Moderna frontends</h2>\n<p>Vue, React, Next, Nuxt — snabbt UI och konvertering.</p>\n<h2>Vs CMS-butiker</h2>\n<p>Mindre plugin-sprawl och attackyta; <strong>skräddarsydda</strong> system för stora program.</p>\n<h2>Slutsats</h2>\n<p>Laravel är en stark grund för krävande e-handel under belastning.</p>"
+}
